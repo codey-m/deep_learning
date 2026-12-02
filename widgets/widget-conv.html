@@ -7,7 +7,7 @@
 :root{color-scheme:light;--ink:#0C0C0D;--ink-2:#40464C;--body:#212326;--muted:#626A73;--line:#DDE1E6;--rule:#E6E9EE;--ground:#F3F4F8;--red:#750014;--red-dark:#5A0010;--button-line:#B8C2CC;
   --win:#216044;--over:#B45309;--lose:#A31F34;
   --a-base:#37A584;--a-body:#83C7B3;--a-neck:#28775F;--a-darks:#3D6868;--a-line:#047854;--a-wash:#C8E8DE;
-  --land:#F3F9F6;--water:#DDEFE8;--reed:#B5DDD0;--gold:#E9A83C;--gold-dark:#8F5B0A;--gold-wash:#FDF3E1;--art-ink:#111827;--frame:#CBD2DB}
+  --land:#F3F9F6;--water:#DDEFE8;--reed:#B5DDD0;--gold:#E9A83C;--gold-dark:#8F5B0A;--edge-end:#17677F;--gold-wash:#FDF3E1;--art-ink:#111827;--frame:#CBD2DB}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--body);font:16px/1.55 "neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif}
 a{color:var(--red);text-underline-offset:3px}button,input{font:inherit}button,summary{cursor:pointer}
@@ -69,7 +69,7 @@ body.embedded .gamebar,body.embedded .review-about{display:none}body.embedded ma
 .badge circle{stroke:#fff;stroke-width:1.5}.badge.ok circle{fill:var(--win)}.badge.guessed circle{fill:var(--over)}.badge.missed circle,.badge.shared circle{fill:var(--lose)}.badge path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .share-link{stroke:var(--lose);stroke-width:2.4}
 /* What the floors find during a scan: the current floor strong, earlier floors faint */
-.find-edge{fill:none;stroke:var(--gold-dark);stroke-width:2.6;stroke-linecap:square}
+.find-edge{fill:none;stroke:var(--gold-dark);stroke-width:2.6;stroke-linecap:square}.find-edge.end,.iso-edge.end{stroke:var(--edge-end)}
 .find-part{fill:none;stroke:var(--gold-dark);stroke-width:2.2}
 .find-whole{fill:none;stroke:var(--gold-dark);stroke-width:2.6}
 .find-edge.before{opacity:.35;stroke-dasharray:4 4}.find-part.before,.find-whole.before{opacity:.6;stroke-width:1.6;stroke-dasharray:5 4}
@@ -140,7 +140,12 @@ body.free-only .gamewrap{grid-template-columns:1fr}body.free-only main{padding:1
 .seg{display:flex;align-items:center;gap:10px}.seg-name{font-size:14px;font-weight:600;color:var(--body)}
 .seg-buttons{display:flex;gap:6px}.seg-buttons button{min-width:44px;padding:6px 12px;font-variant-numeric:tabular-nums}
 .seg-buttons button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-.free-stage{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:10px}
+.free-stage{display:grid;grid-template-columns:1fr 104px 1fr;gap:18px;align-items:start;margin-bottom:10px}
+.f-kernel-fig{align-self:center}.f-kgrid{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+.f-kgrid text{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;text-anchor:middle;dominant-baseline:central}
+.f-knote{margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--muted);text-align:center}
+.f-key{margin-top:8px}.f-key-bar{display:block;height:10px;border-radius:2px;border:1px solid var(--line)}
+.f-key-labels{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:3px}
 .free-stage figure{margin:0}.free-stage figcaption{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px;text-align:center}
 .f-grid{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--land);cursor:crosshair}
 .f-px{shape-rendering:crispEdges}.f-lines{fill:none;stroke:#fff;stroke-width:1;opacity:.7}
@@ -150,7 +155,7 @@ body.free-only .gamewrap{grid-template-columns:1fr}body.free-only main{padding:1
 .growth{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:#fff}.chip b{color:var(--gold-dark)}
 .free-actions{display:flex;gap:10px;flex-wrap:wrap}.free-actions button{display:inline-flex;align-items:center;gap:8px}.free-actions svg{width:20px;height:20px}
 .free-note{font-size:13px;color:var(--muted);margin:12px 0 0}
-@media(max-width:560px){.free-stage{grid-template-columns:1fr}.freeplay{padding:16px 12px}}
+@media(max-width:560px){.free-stage{grid-template-columns:1fr}.f-kernel-fig{max-width:140px;margin:0 auto}.freeplay{padding:16px 12px}}
 
 /* The explainer is a drop-down. Arcade: closed under the game from the start, whatever the round, so the page always
    carries it. Course: no summary row; it stays hidden until play and then opens, as before. */
@@ -211,16 +216,18 @@ body.course details.explainer>summary{display:none}
     <!-- Course only: the original widget's free play, in its own frame on the course page (?view=free). -->
     <section class="freeplay course-only" id="freeplay" aria-labelledby="free-title">
       <h2 id="free-title">Free play: one convolution layer</h2>
-      <p class="free-sub">Pick a kernel size, stride and padding, then select any output cell to see the input patch it reads. Stack the layer to watch the receptive field grow.</p>
+      <p class="free-sub">Pick a kernel size, stride and padding, then select any output cell to see the input patch it reads. Stack the layer to watch the receptive field grow. Switch the weights to see what the same sliding window finds.</p>
       <div class="free-controls">
         <div class="seg"><span class="seg-name" id="fk-label">Kernel K</span><span class="seg-buttons" role="group" aria-labelledby="fk-label" id="f-k"></span></div>
         <div class="seg"><span class="seg-name" id="fs-label">Stride S</span><span class="seg-buttons" role="group" aria-labelledby="fs-label" id="f-s"></span></div>
         <div class="seg"><span class="seg-name" id="fp-label">Padding P</span><span class="seg-buttons" role="group" aria-labelledby="fp-label" id="f-p"></span></div>
+        <div class="seg"><span class="seg-name" id="fw-label">Weights</span><span class="seg-buttons" role="group" aria-labelledby="fw-label" id="f-w"></span></div>
         <div class="seg"><span class="seg-name" id="fd-label">Layers stacked</span><span class="stepper" role="group" aria-labelledby="fd-label"><button type="button" id="fd-down" aria-label="One layer fewer">−</button><output id="fd-out" aria-live="off">1</output><button type="button" id="fd-up" aria-label="One layer more">+</button></span></div>
       </div>
       <div class="free-stage">
         <figure><figcaption>Input (16 × 16)</figcaption><svg id="f-in" class="f-grid" viewBox="0 0 288 288" role="img" aria-label="Sixteen by sixteen input with a heron" aria-describedby="f-summary"><g id="f-in-px"></g><g id="f-in-patch"></g></svg></figure>
-        <figure><figcaption>Feature map (a fixed averaging kernel)</figcaption><svg id="f-out" class="f-grid" viewBox="0 0 288 288" tabindex="0" role="img" aria-label="Feature map; use the arrow keys to move the selected cell" aria-describedby="f-summary"><g id="f-out-px"></g><g id="f-out-sel"></g></svg></figure>
+        <figure class="f-kernel-fig"><figcaption>Kernel weights</figcaption><svg id="f-kernel" class="f-kgrid" viewBox="0 0 100 100" role="img" aria-describedby="f-kernel-note"><g id="f-kernel-px"></g></svg><p class="f-knote" id="f-kernel-note"></p></figure>
+        <figure><figcaption id="f-out-cap">Feature map</figcaption><svg id="f-out" class="f-grid" viewBox="0 0 288 288" tabindex="0" role="img" aria-label="Feature map; use the arrow keys to move the selected cell" aria-describedby="f-summary"><g id="f-out-px"></g><g id="f-out-sel"></g></svg><div class="f-key" id="f-key" aria-hidden="true"><span class="f-key-bar" id="f-key-bar"></span><span class="f-key-labels" id="f-key-labels"></span></div></figure>
       </div>
       <div class="free-readout" id="f-readout" role="status" aria-live="polite"></div>
       <div class="growth" id="f-growth" aria-label="Receptive field after each stacked layer"></div>
@@ -241,7 +248,7 @@ body.course details.explainer>summary{display:none}
   </div>
   <details class="explainer" id="takeaway"><summary>The idea behind the game</summary><div class="explainer-body">
     <h2 id="takeaway-title">Bigger features need wider views</h2>
-    <p>Every floor looks for things across the whole photo. A first-floor lookout sees 3 × 3 pixels, enough for an edge or a bill. A second-floor lookout combines 3 × 3 first-floor lookouts, so it covers 5 × 5 pixels, enough for a head or a leg. Each floor adds a ring to the view and finds bigger things than the floor below, until whole birds fit. After a halving floor the rings are twice as wide and the floors above run a quarter as many lookouts, which is how a tower sees whole birds cheaply.</p>
+    <p>Every floor looks for things across the whole photo. A first-floor lookout sees 3 × 3 pixels, enough for an edge or a bill. A second-floor lookout combines 3 × 3 first-floor lookouts, so it covers 5 × 5 pixels, enough for a head or a leg. Floor 1's edges have a sign: gold where a bird starts, reading left to right or top to bottom, and blue where it ends. Each floor adds a ring to the view and finds bigger things than the floor below, until whole birds fit. After a halving floor the rings are twice as wide and the floors above run a quarter as many lookouts, which is how a tower sees whole birds cheaply.</p>
     <p>A lookout can only use what is inside its view. One telltale part is enough to tell what bird it is, but an outline needs all of it, and a part that several birds share tells nothing. Halving has a price too: top-floor squares get wider, so two birds standing close can land in one square, and a lookout off a bird's middle needs a wider view.</p>
     <p class="arcade-only">The tower is a stack of convolution layers. Each floor is a layer with a 3 × 3 kernel, the things a floor finds are its features, a halving floor is a layer with stride 2, and a lookout's view is its receptive field. These are the ideas of Deep Learning (6.7960.3x) Unit 1, Convolutional Networks for Grids.</p>
     <p class="course-only">In convolution terms, each floor is a convolutional layer with a 3 × 3 kernel and padding 1, and its grid of lookouts is a feature map. A halving floor has stride 2, so its feature map is half as wide each way. A lookout's view is its receptive field: each layer widens it by (K − 1) times the product of the strides below that layer, which is why stride-2 layers make it grow faster. The parts each floor finds are its features. The top floor's squares are the cells of the last feature map, and making the cell that holds an object's centre report it is how grid detectors such as YOLO assign objects.</p>
@@ -476,14 +483,17 @@ body.course details.explainer>summary{display:none}
     return kinds;
   }
   function birdPixels(b){const s=new Set();M.KINDS[b.kind].art.forEach((row,dy)=>[...row].forEach((ch,dx)=>{if(ch!=='.')s.add((b.x+dx)+','+(b.y+dy));}));return s;}
-  // The silhouette's boundary, which is what floor 1 finds as edges.
-  function edgePath(b){
-    const s=birdPixels(b);let d='';
+  // The silhouette's boundary, which is what floor 1 finds as edges, split by sign as a pair of edge kernels
+  // (left to right, top to bottom) would report it: "start" where the bird begins (its left and top sides),
+  // "end" where it stops (its right and bottom sides). seg(x0,y0,x1,y1) draws one pixel side.
+  function edgeSides(b,seg){
+    const s=birdPixels(b),out={start:'',end:''};
     for(const k of s){const [x,y]=k.split(',').map(Number);
-      if(!s.has(x+','+(y-1)))d+=`M${x*PX} ${y*PX}h${PX}`;if(!s.has(x+','+(y+1)))d+=`M${x*PX} ${(y+1)*PX}h${PX}`;
-      if(!s.has((x-1)+','+y))d+=`M${x*PX} ${y*PX}v${PX}`;if(!s.has((x+1)+','+y))d+=`M${(x+1)*PX} ${y*PX}v${PX}`;}
-    return d;
+      if(!s.has(x+','+(y-1)))out.start+=seg(x,y,x+1,y);if(!s.has((x-1)+','+y))out.start+=seg(x,y,x,y+1);
+      if(!s.has(x+','+(y+1)))out.end+=seg(x,y+1,x+1,y+1);if(!s.has((x+1)+','+y))out.end+=seg(x+1,y,x+1,y+1);}
+    return out;
   }
+  const photoSeg=(x0,y0,x1,y1)=>`M${x0*PX} ${y0*PX}L${x1*PX} ${y1*PX}`;
   function drawPhoto(){
     const t=terrain(),paths={land:'',water:'',reed:''};
     for(let y=0;y<M.W;y++)for(let x=0;x<M.W;x++)paths[t[y][x]]+=sq(x,y);
@@ -509,7 +519,7 @@ body.course details.explainer>summary{display:none}
     return [...by].map(([k,n])=>n>1?`whole ${M.KINDS[k].plural}`:`a whole ${M.KINDS[k].name}`);
   }
   function partNames(f){return M.PARTS.filter(n=>f.parts.some(p=>p.part===n)).map(n=>M.PART_PLURAL[n]);}
-  function findsLong(f){return (f.edges?['edges']:[]).concat(partNames(f),wholeWords(f.whole));}
+  function findsLong(f){return (f.edges?['edges (where each bird starts and where it ends)']:[]).concat(partNames(f),wholeWords(f.whole));}
   function floorLine(f){
     const t=M.tower(F,H).floors[f.floor-1],list=findsLong(f);
     return `Floor ${f.floor}: each lookout sees ${f.view} × ${f.view} pixels${list.length?` and finds ${joinList(list)}`:' and finds nothing new'}.${t.halving?' The squares above are twice as wide.':''}`;
@@ -519,7 +529,7 @@ body.course details.explainer>summary{display:none}
     if(!feats)return;
     feats.filter(f=>f.floor<=upTo).forEach(f=>{
       const cls=f.floor===upTo?'now':'before';
-      if(f.edges)marsh.birds.forEach(b=>el('path',{class:'find-edge '+cls,d:edgePath(b)},g));
+      if(f.edges)marsh.birds.forEach(b=>{const e=edgeSides(b,photoSeg);el('path',{class:'find-edge start '+cls,d:e.start},g);el('path',{class:'find-edge end '+cls,d:e.end},g);});
       f.parts.forEach(p=>el('rect',{class:'find-part '+cls,x:p.box[0]*PX+1.5,y:p.box[1]*PX+1.5,width:(p.box[2]-p.box[0]+1)*PX-3,height:(p.box[3]-p.box[1]+1)*PX-3,rx:2},g));
       f.whole.forEach(i=>{const b=marsh.birds[i];el('rect',{class:'find-whole '+cls,x:b.x*PX-2,y:b.y*PX-2,width:b.w*PX+4,height:b.h*PX+4,rx:3},g);});
     });
@@ -571,10 +581,9 @@ body.course details.explainer>summary{display:none}
       if(on&&feats){
         // What this floor found, drawn at this floor's scale.
         const fd=feats[f.floor-1],cls=f.floor===lit&&running?' now':'',m=X=>onFloor(X,S);
-        if(fd.edges){let e='';marsh.birds.forEach(b=>{const s=birdPixels(b);for(const k of s){const [x,y]=k.split(',').map(Number);
-          if(!s.has(x+','+(y-1)))e+=isoLine(m(x),m(y),m(x+1),m(y),n,z);if(!s.has(x+','+(y+1)))e+=isoLine(m(x),m(y+1),m(x+1),m(y+1),n,z);
-          if(!s.has((x-1)+','+y))e+=isoLine(m(x),m(y),m(x),m(y+1),n,z);if(!s.has((x+1)+','+y))e+=isoLine(m(x+1),m(y),m(x+1),m(y+1),n,z);}});
-          el('path',{class:'iso-edge'+cls,d:e},g);}
+        if(fd.edges){const e={start:'',end:''},isoSeg=(x0,y0,x1,y1)=>isoLine(m(x0),m(y0),m(x1),m(y1),n,z);
+          marsh.birds.forEach(b=>{const s=edgeSides(b,isoSeg);e.start+=s.start;e.end+=s.end;});
+          el('path',{class:'iso-edge start'+cls,d:e.start},g);el('path',{class:'iso-edge end'+cls,d:e.end},g);}
         fd.parts.forEach(p=>el('path',{class:'iso-part'+cls,d:isoRect(m(p.box[0]),m(p.box[1]),m(p.box[2]+1),m(p.box[3]+1),n,z)},g));
         fd.whole.forEach(i=>{const b=marsh.birds[i];el('path',{class:'iso-whole'+cls,d:isoRect(m(b.x),m(b.y),m(b.x+b.w),m(b.y+b.h),n,z)},g);});
       }
@@ -797,25 +806,52 @@ body.course details.explainer>summary{display:none}
 
   /* ---------- Course: the original widget's free play ----------
      One convolution layer on a 16 x 16 input, with the original's controls: kernel K (3 or 5), stride S (1 or 2),
-     padding P (0 or 1) and how many times the layer is stacked (1 to 5). The feature map uses a fixed averaging kernel,
-     as the original did. Selecting an output cell outlines the input patch it reads; the chips show the receptive
+     padding P (0 or 1) and how many times the layer is stacked (1 to 5). Weights: the original's averaging kernel, or
+     a Sobel edge kernel (left to right) whose signed response gets a diverging colour scale. Selecting an output cell outlines the input patch it reads; the chips show the receptive
      field after each stacked layer. */
   function freePlay(){
-    const N=16,CELL=288/N,FP={K:3,S:1,P:1,depth:1,sel:{i:0,j:0},revealed:Infinity,anim:null};
+    const N=16,CELL=288/N,FP={K:3,S:1,P:1,W:'avg',depth:1,sel:{i:0,j:0},revealed:Infinity,anim:null};
     // The input: a heron on a plain ground, as values 0 to 1 for the averaging kernel.
     const heron=M.KINDS.heron,img=Array.from({length:N},()=>Array(N).fill(0)),colour=Array.from({length:N},()=>Array(N).fill(null));
     heron.art.forEach((row,dy)=>[...row].forEach((ch,dx)=>{if(ch!=='.'){img[3+dy][5+dx]=1;colour[3+dy][5+dx]=M.COLOURS[ch];}}));
     const outSize=()=>Math.floor((N-FP.K+2*FP.P)/FP.S)+1;
-    function value(oi,oj){let s=0;for(let a=0;a<FP.K;a++)for(let b=0;b<FP.K;b++){const r=oi*FP.S-FP.P+a,c=oj*FP.S-FP.P+b;if(r>=0&&r<N&&c>=0&&c<N)s+=img[r][c];}return s/(FP.K*FP.K);}
+    // Weights as integers and a divisor, so the panel can print them. Edge is Sobel x (smoothing down the column,
+    // difference across it); its divisor is the sum of the positive weights, so the response runs from -1 to +1.
+    function weights(){
+      if(FP.W==='avg')return {w:Array.from({length:FP.K},()=>Array(FP.K).fill(1)),div:FP.K*FP.K};
+      const sm=FP.K===3?[1,2,1]:[1,4,6,4,1],df=FP.K===3?[-1,0,1]:[-1,-2,0,2,1];
+      return {w:sm.map(a=>df.map(b=>a*b)),div:FP.K===3?4:48};
+    }
+    function value(oi,oj){const {w,div}=weights();let s=0;for(let a=0;a<FP.K;a++)for(let b=0;b<FP.K;b++){const r=oi*FP.S-FP.P+a,c=oj*FP.S-FP.P+b;if(r>=0&&r<N&&c>=0&&c<N)s+=img[r][c]*w[a][b];}return s/div;}
+    // Averages run 0 to 1 on one ramp; edge responses are signed, so white is zero and each sign gets its own hue.
+    const LAND=[243,249,246],TEAL=[40,119,95],ZERO=[250,250,247],AMBER=[143,91,10],ENDS=[23,103,127];
+    const mix=(a,b,t)=>`rgb(${a.map((x,k)=>Math.round(x+(b[k]-x)*t)).join(',')})`;
+    const tone=v=>FP.W==='avg'?mix(LAND,TEAL,Math.max(0,Math.min(1,v))):v>=0?mix(ZERO,AMBER,Math.min(1,v)):mix(ZERO,ENDS,Math.min(1,-v));
+    const fmt=v=>FP.W==='avg'?v.toFixed(2):(Math.abs(v)<.005?'0.00':(v>0?'+':'−')+Math.abs(v).toFixed(2));
+    function drawKernel(){
+      const {w,div}=weights(),K=FP.K,c=100/K,g=clear('f-kernel-px'),max=Math.max(...w.flat().map(Math.abs));
+      w.forEach((row,a)=>row.forEach((x,b)=>{
+        const t=FP.W==='avg'?.35:x/max;
+        el('rect',{x:b*c,y:a*c,width:c,height:c,fill:FP.W==='avg'?mix(LAND,TEAL,.35):tone(t),stroke:'#fff','stroke-width':1},g);
+        const txt=el('text',{x:b*c+c/2,y:a*c+c/2,fill:Math.abs(t)>.6&&FP.W==='edge'?'#fff':'#111827','font-size':K===3?15:11},g);
+        txt.textContent=x>0&&FP.W==='edge'?'+'+x:x<0?'−'+(-x):String(x);
+      }));
+      $('f-kernel').setAttribute('aria-label',`${K} by ${K} kernel weights, ${FP.W==='avg'?'all 1':'Sobel edge, negative on the left column, positive on the right'}, divided by ${div}`);
+      $('f-kernel-note').textContent=FP.W==='avg'?`Each weight 1/${div}: a cell is the share of its patch the heron covers.`:`Divided by ${div}. Left column subtracts, right column adds.`;
+      $('f-out-cap').textContent=FP.W==='avg'?'Feature map (averaging)':'Feature map (edge, left to right)';
+      $('f-key-bar').style.background=FP.W==='avg'?`linear-gradient(90deg,${mix(LAND,TEAL,0)},${mix(LAND,TEAL,1)})`:`linear-gradient(90deg,${mix(ZERO,ENDS,1)},${mix(ZERO,ENDS,0)},${mix(ZERO,AMBER,1)})`;
+      $('f-key-labels').innerHTML=FP.W==='avg'?'<span>0: no heron</span><span>1: all heron</span>':'<span>−1: heron ends</span><span>0: no change</span><span>+1: heron starts</span>';
+    }
     function growth(){const out=[];let rf=1,jump=1;for(let l=1;l<=5;l++){rf+=(FP.K-1)*jump;jump*=FP.S;out.push(rf);}return out;}
     function seg(id,values,key){
       const host=$(id);host.innerHTML='';
-      values.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.dataset.v=v;b.setAttribute('aria-pressed',String(FP[key]===v));
-        b.addEventListener('click',()=>{stop();FP[key]=v;FP.revealed=Infinity;host.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.v)===v)));draw();});host.appendChild(b);});
+      values.forEach(item=>{const [v,label]=Array.isArray(item)?item:[item,item];const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.v=v;b.setAttribute('aria-pressed',String(FP[key]===v));
+        b.addEventListener('click',()=>{stop();FP[key]=v;FP.revealed=Infinity;host.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===String(v))));draw();});host.appendChild(b);});
     }
     function draw(){
       const Mo=outSize(),cell=288/Mo;
-      FP.sel={i:Math.min(FP.sel.i,Mo-1),j:Math.min(FP.sel.j,Mo-1)};
+      FP.sel={i:Math.min(FP.sel.i,Mo-1),j:Math.min(FP.sel.j,Mo-1)};drawKernel();
+      const sv=value(FP.sel.i,FP.sel.j),meaning=FP.W==='avg'?'':sv>.005?', the heron starts here':sv<-.005?', the heron ends here':', no change across the patch';
       const gin=clear('f-in-px');
       for(let r=0;r<N;r++)for(let c=0;c<N;c++)el('rect',{x:c*CELL,y:r*CELL,width:CELL,height:CELL,class:'f-px',fill:colour[r][c]||'#F3F9F6'},gin);
       const r0=FP.sel.i*FP.S-FP.P,c0=FP.sel.j*FP.S-FP.P;
@@ -823,17 +859,16 @@ body.course details.explainer>summary{display:none}
       const gout=clear('f-out-px');
       for(let i=0;i<Mo;i++)for(let j=0;j<Mo;j++){
         if(i*Mo+j>=FP.revealed)continue;
-        const g=Math.round(245-200*value(i,j));
-        el('rect',{x:j*cell,y:i*cell,width:cell,height:cell,class:'f-px',fill:`rgb(${g},${g},${Math.min(255,g+4)})`},gout);
+        el('rect',{x:j*cell,y:i*cell,width:cell,height:cell,class:'f-px',fill:tone(value(i,j))},gout);
       }
       let d='';for(let k=1;k<Mo;k++)d+=`M${k*cell} 0V288M0 ${k*cell}H288`;
       el('path',{class:'f-lines',d},gout);
       el('rect',{class:'f-sel',x:FP.sel.j*cell,y:FP.sel.i*cell,width:cell,height:cell},clear('f-out-sel'));
       $('fd-out').textContent=FP.depth;$('fd-down').disabled=FP.depth<=1;$('fd-up').disabled=FP.depth>=5;
-      $('f-readout').innerHTML=`Output size = ⌊(W − K + 2P) / S⌋ + 1 = ⌊(16 − ${FP.K} + ${2*FP.P}) / ${FP.S}⌋ + 1 = <b>${Mo}</b> per side, from a 16 × 16 input.<br>The selected output cell reads a <b>${FP.K} × ${FP.K}</b> patch of the input: rows ${r0+1} to ${r0+FP.K}, columns ${c0+1} to ${c0+FP.K}${r0<0||c0<0||r0+FP.K>N||c0+FP.K>N?', counting padding outside the input':''}. That is its receptive field for one layer.<br>Stacking this layer ${FP.depth} ${plural(FP.depth,'time','times')} grows the receptive field:`;
+      $('f-readout').innerHTML=`Output size = ⌊(W − K + 2P) / S⌋ + 1 = ⌊(16 − ${FP.K} + ${2*FP.P}) / ${FP.S}⌋ + 1 = <b>${Mo}</b> per side, from a 16 × 16 input.<br>The selected output cell reads a <b>${FP.K} × ${FP.K}</b> patch of the input: rows ${r0+1} to ${r0+FP.K}, columns ${c0+1} to ${c0+FP.K}${r0<0||c0<0||r0+FP.K>N||c0+FP.K>N?', counting padding outside the input':''}. That is its receptive field for one layer. Its value is <b>${fmt(sv)}</b>${meaning}.<br>Stacking this layer ${FP.depth} ${plural(FP.depth,'time','times')} grows the receptive field:`;
       const sizes=growth();
       $('f-growth').innerHTML=sizes.slice(0,FP.depth).map((v,l)=>`<span class="chip">layer ${l+1}: <b>${v} × ${v}</b></span>`).join('');
-      $('f-summary').textContent=`Output grid ${Mo} by ${Mo}. Selected output row ${FP.sel.i+1}, column ${FP.sel.j+1} reads input rows ${r0+1} to ${r0+FP.K} and columns ${c0+1} to ${c0+FP.K}. Receptive field after ${FP.depth} ${plural(FP.depth,'layer','layers')}: ${sizes[FP.depth-1]} by ${sizes[FP.depth-1]}.`;
+      $('f-summary').textContent=`${FP.W==='avg'?'Averaging':'Edge'} kernel. Output grid ${Mo} by ${Mo}. Selected output value ${fmt(sv)}${meaning}. Selected output row ${FP.sel.i+1}, column ${FP.sel.j+1} reads input rows ${r0+1} to ${r0+FP.K} and columns ${c0+1} to ${c0+FP.K}. Receptive field after ${FP.depth} ${plural(FP.depth,'layer','layers')}: ${sizes[FP.depth-1]} by ${sizes[FP.depth-1]}.`;
     }
     function stop(){if(FP.anim){clearTimeout(FP.anim);FP.anim=null;}$('f-slide').querySelector('span').textContent='Slide the kernel';}
     $('f-out').addEventListener('click',e=>{
@@ -858,8 +893,8 @@ body.course details.explainer>summary{display:none}
       const step=()=>{FP.sel={i:Math.floor(k/Mo),j:k%Mo};FP.revealed=k+1;draw();k++;if(k>=total){FP.anim=null;stop();return;}FP.anim=setTimeout(step,per);};
       step();
     });
-    $('f-reset').addEventListener('click',()=>{stop();Object.assign(FP,{K:3,S:1,P:1,depth:1,sel:{i:0,j:0},revealed:Infinity});setup();});
-    function setup(){seg('f-k',[3,5],'K');seg('f-s',[1,2],'S');seg('f-p',[0,1],'P');draw();}
+    $('f-reset').addEventListener('click',()=>{stop();Object.assign(FP,{K:3,S:1,P:1,W:'avg',depth:1,sel:{i:0,j:0},revealed:Infinity});setup();});
+    function setup(){seg('f-k',[3,5],'K');seg('f-s',[1,2],'S');seg('f-p',[0,1],'P');seg('f-w',[['avg','Average'],['edge','Edge']],'W');draw();}
     setup();
   }
   if(COURSE){
