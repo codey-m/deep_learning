@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What counts as a neighbor?</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{--ink:#1d292b;--muted:#5a676a;--line:#cfd7d5;--paper:#f7f8f5;--a:#a31f34;
+        --tone:#245a7a;--wash:#e4eef5;--edge:#c3ccca;
+        --fs-s:12px;--fs-m:14px;--fs-b:16px;--fs-l:20px}
+  body{margin:0;padding:18px 16px 26px;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+  main{max-width:840px;margin:auto}
+  button{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}
+  button:focus-visible,h2:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+  [hidden]{display:none!important}
+  .eyebrow{margin:0 0 3px;color:var(--a);font-size:var(--fs-s);font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+  h1{margin:0 0 14px;font:500 clamp(28px,5vw,38px)/1.1 Georgia,"Times New Roman",serif}
+  .stage{padding:20px 20px 18px;border:1px solid var(--line);border-top:5px solid var(--tone);border-radius:8px;background:#fff}
+  .prompt{margin:0 0 10px;font:var(--fs-l)/1.32 Georgia,"Times New Roman",serif}
+  .names{margin:0 0 4px;font-size:var(--fs-b)}
+  .names b{font:700 var(--fs-b) "Courier New",monospace;letter-spacing:.04em}
+  .names.after{color:var(--tone)}
+  .changed{margin:12px 0 4px;padding:12px 14px;border-left:5px solid var(--tone);background:var(--wash);font:var(--fs-b)/1.42 Georgia,"Times New Roman",serif}
+  .changed b{display:block;margin-bottom:2px;color:var(--tone);font:700 var(--fs-s) Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+  .changed p{margin:0}
+  .act{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 8px}
+  .go{min-height:52px;padding:8px 18px;border:2px solid var(--tone);border-radius:7px;background:var(--tone);color:#fff;font-size:var(--fs-b);font-weight:700}
+  .again{min-height:44px;padding:8px 12px;border:1px solid #8a9694;border-radius:6px;background:#fff;color:var(--ink);font-size:var(--fs-m)}
+  .again[aria-pressed="true"]{border-color:var(--tone);background:var(--wash);font-weight:700}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .pair{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}
+  @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}#g-fig{max-width:440px;margin:0 auto}}
+  #g-fig{display:block;width:100%;height:auto}
+  #g-fig text{font-family:Arial,Helvetica,sans-serif}
+  #g-fig .e{stroke:var(--edge);stroke-width:1.3}
+  #g-fig .ef{stroke:var(--tone);stroke-width:3.2;stroke-linecap:round}
+  #g-fig .n circle{fill:#fff;stroke:#7d898b;stroke-width:1.8}
+  #g-fig .n.nb circle{fill:var(--wash);stroke:var(--tone);stroke-width:2.6}
+  #g-fig .n.f circle{fill:var(--tone);stroke:var(--tone);stroke-width:2.6}
+  #g-fig .n text{font-size:16px;font-weight:700;fill:var(--ink)}
+  #g-fig .n.f text{fill:#fff}
+  #g-fig .tag{font-size:12px;fill:var(--tone);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;transition:opacity 260ms ease}
+  #g-fig.moved .tag{opacity:0}
+  .key{margin:6px 0 0;color:var(--muted);font-size:var(--fs-m)}
+  @media(max-width:640px){body{padding:12px 8px 22px}.stage{padding:15px 11px}.prompt{font-size:var(--fs-b)}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Unit 1 synthesis</p>
+  <h1>What counts as a neighbor?</h1>
+  <section class="stage">
+    <div class="pair">
+      <div>
+        <svg id="g-fig" viewBox="0 0 440 440" role="img" aria-labelledby="g-alt">
+          <title id="g-alt"></title>
+          <g id="g-edges"></g><g id="g-fedges"></g><g id="g-nodes"></g><g id="g-tags" aria-hidden="true"></g>
+        </svg>
+        <p class="key">F is filled. Its neighbors are shaded and joined to F by thick lines. Thin lines are the other connections.</p>
+      </div>
+      <div>
+        <p class="names" id="names-before">On the grid, F's neighbors are <b id="list-before"></b>.</p>
+        <p class="prompt">The nodes are about to be moved around the page. Every connection stays. Which nodes will still feed F's next update?</p>
+        <div class="act" id="act-motion">
+          <button type="button" class="go" id="move">Move the nodes</button>
+          <button type="button" class="again" id="back" hidden>Back to the grid</button>
+        </div>
+        <div class="act" id="act-static" role="group" aria-label="Layout" hidden>
+          <button type="button" class="again" id="show-grid" aria-pressed="true">Grid layout</button>
+          <button type="button" class="again" id="show-moved" aria-pressed="false">Moved layout</button>
+        </div>
+        <p class="names after" id="names-after" hidden>After the move, F's neighbors are <b id="list-after"></b>.</p>
+        <p class="sr" role="status" aria-live="polite" id="status"></p>
+        <div id="changed" hidden>
+          <div class="changed"><b>What changed</b><p>The same eight nodes feed F. A graph keeps who is connected to whom and drops where they sit on the page, so the layout can be anything.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="graph-data">
+{
+  "labels": "ABCDEFGHIJKLMNOP",
+  "center": "F",
+  "radius": 20,
+  "grid": {"A":[70,70],"B":[170,70],"C":[270,70],"D":[370,70],
+           "E":[70,170],"F":[170,170],"G":[270,170],"H":[370,170],
+           "I":[70,270],"J":[170,270],"K":[270,270],"L":[370,270],
+           "M":[70,370],"N":[170,370],"O":[270,370],"P":[370,370]},
+  "moved": {"A":[267,389],"B":[304,243],"C":[45,234],"D":[280,45],
+            "E":[242,139],"F":[213,214],"G":[121,121],"H":[69,310],
+            "I":[159,45],"J":[45,155],"K":[132,380],"L":[395,255],
+            "M":[45,60],"N":[203,318],"O":[319,320],"P":[395,343]},
+  "tags": {"A":"up-left","B":"up","C":"up-right","E":"left","G":"right","I":"down-left","J":"down","K":"down-right"}
+}
+</script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var NS="http://www.w3.org/2000/svg";
+  var D=JSON.parse($("graph-data").textContent);
+  var L=D.labels.split(""), C=D.center, R=D.radius;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // One adjacency list drives both layouts and every text list: the 8-neighborhood on the 4 x 4 grid.
+  var edges=[];
+  L.forEach(function(a,i){var r=Math.floor(i/4),c=i%4;
+    [[0,1],[1,0],[1,1],[1,-1]].forEach(function(d){var rr=r+d[0],cc=c+d[1];
+      if(rr>=0&&rr<4&&cc>=0&&cc<4)edges.push([a,L[rr*4+cc]]);});});
+  var nbrs=edges.filter(function(e){return e[0]===C||e[1]===C})
+                .map(function(e){return e[0]===C?e[1]:e[0]}).sort();
+  function listText(){return nbrs.slice(0,-1).join(", ")+" and "+nbrs[nbrs.length-1]}
+  window.__neighbors=function(){return nbrs.slice()};
+
+  function el(tag,attrs,parent){var n=document.createElementNS(NS,tag);
+    for(var k in attrs)n.setAttribute(k,attrs[k]);parent.appendChild(n);return n}
+  var lines=[], nodes={}, tags={};
+  edges.forEach(function(e){var f=e[0]===C||e[1]===C;
+    lines.push({a:e[0],b:e[1],n:el("line",{"class":f?"ef":"e"},$(f?"g-fedges":"g-edges"))});});
+  L.forEach(function(k){
+    var g=el("g",{"class":"n"+(k===C?" f":nbrs.indexOf(k)>=0?" nb":"")},$("g-nodes"));
+    el("circle",{r:R,cx:0,cy:0},g);
+    var t=el("text",{x:0,y:6,"text-anchor":"middle"},g);t.textContent=k;
+    nodes[k]=g;
+    if(D.tags[k]){var tg=el("text",{"class":"tag","text-anchor":"middle"},$("g-tags"));tg.textContent=D.tags[k];tags[k]=tg}
+  });
+
+  var pos={};
+  function draw(){
+    L.forEach(function(k){nodes[k].setAttribute("transform","translate("+pos[k][0].toFixed(1)+" "+pos[k][1].toFixed(1)+")")});
+    lines.forEach(function(l){var a=pos[l.a],b=pos[l.b];
+      l.n.setAttribute("x1",a[0].toFixed(1));l.n.setAttribute("y1",a[1].toFixed(1));
+      l.n.setAttribute("x2",b[0].toFixed(1));l.n.setAttribute("y2",b[1].toFixed(1));});
+  }
+  // Each tag sits on the side of its node away from F, so no tag covers an edge from F.
+  function placeTags(){Object.keys(tags).forEach(function(k){
+    var x=D.grid[k][0],y=D.grid[k][1],dy=Math.sign(y-D.grid[C][1]),dx=Math.sign(x-D.grid[C][0]),t=tags[k];
+    if(dy<0){t.setAttribute("x",x);t.setAttribute("y",y-R-7)}
+    else if(dy>0){t.setAttribute("x",x);t.setAttribute("y",y+R+16)}
+    else{t.setAttribute("x",x+dx*(R+6));t.setAttribute("y",y+4);t.setAttribute("text-anchor",dx<0?"end":"start")}})}
+  function setLayout(name){L.forEach(function(k){pos[k]=D[name][k].slice()});draw()}
+
+  $("list-before").textContent=listText();
+  $("list-after").textContent=listText();
+  var ALT={grid:"A 4 by 4 grid of nodes A to P. F is highlighted. Its neighbors on the grid are "+listText()+", each tagged with its direction from F.",
+           moved:"The same nodes scattered across the page with every connection kept. F's neighbors are still "+listText()+". There are no direction tags."};
+
+  function show(state,announce){
+    var moved=state==="moved";
+    $("g-fig").classList.toggle("moved",moved);
+    $("g-alt").textContent=ALT[state];
+    $("g-fig").setAttribute("data-state",state);
+    $("names-after").hidden=!moved;
+    $("changed").hidden=!moved;
+    $("show-grid").setAttribute("aria-pressed",String(!moved));
+    $("show-moved").setAttribute("aria-pressed",String(moved));
+    if(announce)$("status").textContent=moved
+      ?"The nodes have moved. F's neighbors are still "+listText()+". The direction tags are gone."
+      :"Back on the grid. F's neighbors are "+listText()+".";
+  }
+
+  var busy=false;
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function animate(from,to,done){
+    busy=true;var t0=null,dur=1100;
+    function step(ts){if(t0===null)t0=ts;
+      var p=Math.min(1,Math.max(0,(ts-t0)/dur)),q=ease(p);   // clamp: Chrome can hand rAF a timestamp before t0
+      L.forEach(function(k){var a=D[from][k],b=D[to][k];pos[k]=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q]});
+      draw();
+      if(p<1)requestAnimationFrame(step);else{busy=false;done()}}
+    requestAnimationFrame(step);
+  }
+
+  placeTags();setLayout("grid");show("grid",false);
+
+  if(reduce){
+    $("act-motion").hidden=true;$("act-static").hidden=false;
+    $("show-grid").addEventListener("click",function(){setLayout("grid");show("grid",true)});
+    $("show-moved").addEventListener("click",function(){setLayout("moved");show("moved",true)});
+  }else{
+    $("move").addEventListener("click",function(){if(busy)return;
+      $("move").disabled=true;$("g-fig").classList.add("moved");
+      animate("grid","moved",function(){show("moved",true);$("move").hidden=true;$("back").hidden=false;$("back").focus()});});
+    $("back").addEventListener("click",function(){if(busy)return;
+      $("back").disabled=true;$("names-after").hidden=true;$("changed").hidden=true;
+      animate("moved","grid",function(){show("grid",true);$("back").hidden=true;$("back").disabled=false;
+        $("move").hidden=false;$("move").disabled=false;$("move").focus()});});
+  }
+})();
+</script>
+</body>
+</html>

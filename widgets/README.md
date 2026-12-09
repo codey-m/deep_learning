@@ -32,6 +32,7 @@ the lesson.
 | --- | --- | --- |
 | [Find the beak](https://codey-m.github.io/deep_learning/widgets/widget-find-the-beak.html) | Unit 1 overview | A small window slides across a picture of a bird to find its beak, using either a separate window for every spot or one window reused everywhere |
 | [Lookout Tower](https://codey-m.github.io/deep_learning/widgets/widget-conv.html) | Unit 1, Lec. 1: Convolutional Networks for Grids | Lookout Tower: convolution and the receptive field |
+| [What counts as a neighbor?](https://codey-m.github.io/deep_learning/widgets/unit-summary-what-counts-as-a-neighbor.html) | Unit 1, Lec. 3: Graph Neural Networks | Unit 1 synthesis: what counts as a neighbor? |
 | [How far can a link reach?](https://codey-m.github.io/deep_learning/widgets/widget-how-far-a-link-reaches.html) | Unit 2 overview | The link between two words in a sentence as the gap between them grows |
 | [Scaled dot-product attention](https://codey-m.github.io/deep_learning/widgets/widget-attention.html) | Unit 2, Lec. 2: Transformers for Sets/Sequences |  |
 | [6.7960x — Glossary](https://codey-m.github.io/deep_learning/widgets/glossary-module3.html) | Glossary tab | Module 3 Glossary |
