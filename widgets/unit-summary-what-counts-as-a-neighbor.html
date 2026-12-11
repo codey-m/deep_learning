@@ -1,86 +1,293 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What counts as a neighbor?</title>
 <style>
-  *,*::before,*::after{box-sizing:border-box}
-  :root{--ink:#1d292b;--muted:#5a676a;--line:#cfd7d5;--paper:#f7f8f5;--a:#a31f34;
-        --tone:#245a7a;--wash:#e4eef5;--edge:#c3ccca;
-        --fs-s:12px;--fs-m:14px;--fs-b:16px;--fs-l:20px}
-  body{margin:0;padding:18px 16px 26px;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
-  main{max-width:840px;margin:auto}
-  button{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}
-  button:focus-visible,h2:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
-  [hidden]{display:none!important}
-  .eyebrow{margin:0 0 3px;color:var(--a);font-size:var(--fs-s);font-weight:700;letter-spacing:.11em;text-transform:uppercase}
-  h1{margin:0 0 14px;font:500 clamp(28px,5vw,38px)/1.1 Georgia,"Times New Roman",serif}
-  .stage{padding:20px 20px 18px;border:1px solid var(--line);border-top:5px solid var(--tone);border-radius:8px;background:#fff}
-  .prompt{margin:0 0 10px;font:var(--fs-l)/1.32 Georgia,"Times New Roman",serif}
-  .names{margin:0 0 4px;font-size:var(--fs-b)}
-  .names b{font:700 var(--fs-b) "Courier New",monospace;letter-spacing:.04em}
-  .names.after{color:var(--tone)}
-  .changed{margin:12px 0 4px;padding:12px 14px;border-left:5px solid var(--tone);background:var(--wash);font:var(--fs-b)/1.42 Georgia,"Times New Roman",serif}
-  .changed b{display:block;margin-bottom:2px;color:var(--tone);font:700 var(--fs-s) Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase}
-  .changed p{margin:0}
-  .act{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 8px}
-  .go{min-height:52px;padding:8px 18px;border:2px solid var(--tone);border-radius:7px;background:var(--tone);color:#fff;font-size:var(--fs-b);font-weight:700}
-  .again{min-height:44px;padding:8px 12px;border:1px solid #8a9694;border-radius:6px;background:#fff;color:var(--ink);font-size:var(--fs-m)}
-  .again[aria-pressed="true"]{border-color:var(--tone);background:var(--wash);font-weight:700}
-  .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .pair{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}
-  @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}#g-fig{max-width:440px;margin:0 auto}}
-  #g-fig{display:block;width:100%;height:auto}
-  #g-fig text{font-family:Arial,Helvetica,sans-serif}
-  #g-fig .e{stroke:var(--edge);stroke-width:1.3}
-  #g-fig .ef{stroke:var(--tone);stroke-width:3.2;stroke-linecap:round}
-  #g-fig .n circle{fill:#fff;stroke:#7d898b;stroke-width:1.8}
-  #g-fig .n.nb circle{fill:var(--wash);stroke:var(--tone);stroke-width:2.6}
-  #g-fig .n.f circle{fill:var(--tone);stroke:var(--tone);stroke-width:2.6}
-  #g-fig .n text{font-size:16px;font-weight:700;fill:var(--ink)}
-  #g-fig .n.f text{fill:#fff}
-  #g-fig .tag{font-size:12px;fill:var(--tone);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;transition:opacity 260ms ease}
-  #g-fig.moved .tag{opacity:0}
-  .key{margin:6px 0 0;color:var(--muted);font-size:var(--fs-m)}
-  @media(max-width:640px){body{padding:12px 8px 22px}.stage{padding:15px 11px}.prompt{font-size:var(--fs-b)}}
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  * { box-sizing: border-box; }
+  :root {
+    --paper: #f7f8f5; --ink: #1d292b; --muted: #5a676a; --line: #cfd7d5; --burgundy: #a31f34;
+    --tone: #245a7a; --wash: #e4eef5; --serif: Georgia, "Times New Roman", serif;
+  }
+  body { margin: 0; padding: 18px 16px 26px; color: var(--ink); background: var(--paper); font: 1rem/1.45 Arial, Helvetica, sans-serif; }
+  main { max-width: 840px; margin: 0 auto; }
+  header { margin-bottom: 14px; }
+  .eyebrow { margin: 0 0 3px; color: var(--burgundy); font-size: .75rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+  h1 { margin: 0 0 6px; font: 500 clamp(28px, 5vw, 38px)/1.1 var(--serif); }
+  .question { margin: 0; color: var(--muted); font: italic 1rem/1.4 var(--serif); }
+  h2 { margin: 0 0 6px; font: 500 clamp(24px, 4vw, 32px)/1.18 var(--serif); scroll-margin-top: 12px; }
+  p { margin: 0 0 12px; }
+  .beat { margin: 0 0 4px; color: var(--muted); font: italic 1rem/1.4 var(--serif); }
+  .prompt { margin: 0 0 10px; font: clamp(1rem, 2.5vw, 1.2rem)/1.35 var(--serif); }
+  [data-tone="filter"] { --tone: #245a7a; --wash: #e4eef5; }
+  [data-tone="channels"] { --tone: #1b6d74; --wash: #e3f2f3; }
+  [data-tone="pool"] { --tone: #5d6b16; --wash: #f0f3df; }
+  [data-tone="neighbors"] { --tone: #245a7a; --wash: #e4eef5; }
+  [data-tone="rounds"] { --tone: #9a3d16; --wash: #fbebe3; }
+  [data-tone="shuffle"] { --tone: #703d66; --wash: #f2e9f1; }
+  .stage { background: white; padding: 18px 18px 14px; border: 1px solid var(--line); border-top: 5px solid var(--tone); border-radius: 8px; }
+  .steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .steps button { display: grid; justify-items: center; align-content: center; gap: 1px; padding: 4px 2px;
+    border: 1px solid var(--line); border-top: 4px solid var(--tone); border-radius: 4px; background: white; color: var(--ink); font-size: .875rem; }
+  .steps button b { color: var(--tone); font: 700 .75rem "Courier New", monospace; }
+  .steps button[aria-selected="true"] { background: var(--wash); border-color: var(--tone); }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  .credit { margin: 10px 0 0; color: var(--muted); font-size: .875rem; }
+  .pager button, .controls button[aria-pressed], #end-states button { background: white; color: var(--tone); }
+  .controls button[aria-pressed="true"], #end-states button[aria-pressed="true"] { background: var(--wash); }
+  figure { margin: 12px 0 16px; }
+  table { width: 100%; table-layout: fixed; border-spacing: 3px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 650; padding-bottom: 5px; }
+  td { text-align: center; height: 32px; border: 1px solid #69808d; border-radius: 4px; background: #edf5fb; }
+  .bird { background: #263e53; color: white; }
+  .window td { background: #fff3d6; border-color: #95631a; }
+  td.empty { background: transparent; border-color: transparent; }
+  .active { outline: 2px solid #9c5600; outline-offset: -2px; }
+  .positive { background: #cbecdf; color: #124334; }
+  .negative { background: #f7dbe7; color: #64243c; }
+  button { min-height: 44px; cursor: pointer; border: 1px solid var(--tone); border-radius: 7px; padding: 8px 14px; background: var(--tone); color: white; font: inherit; font-weight: 650; }
+  button[aria-disabled="true"] { cursor: default; }
+  button:disabled { cursor: default; opacity: .75; }
+  button:focus-visible, h2:focus-visible, summary:focus-visible { outline: 3px solid #9c5600; outline-offset: 3px; }
+  .takeaway { min-height: 5.6rem; margin: 10px 0 0; padding: 7px 10px; border-left: 4px solid transparent; }
+  .takeaway.revealed { border-color: var(--tone); background: var(--wash); }
+  .takeaway-label { display: block; color: var(--tone); font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .takeaway:not(.revealed) .takeaway-label { visibility: hidden; }
+  .takeaway p { margin: 2px 0 0; font: 1rem/1.4 var(--serif); }
+  .filter-notes { min-height: 34px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; width: fit-content; }
+  ol { padding-left: 28px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table-scroll { min-width: 0; overflow-x: auto; }
+  .maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; margin: 16px 0; }
+  .map { border-spacing: 1px; font-size: .75rem; }
+  .map td { height: clamp(19px, 3.5vw, 30px); padding: 0; border-radius: 2px; }
+  .map caption { font-size: .875rem; }
+  .map .strong { border: 2px solid currentColor; }
+  .map .outline { background: #263e53; color: white; }
+  .window-mark { outline: 2px solid #9c5600; outline-offset: -2px; background: #fff3d6; color: #5c3300; }
+  .graph { position: relative; max-width: 380px; aspect-ratio: 2 / 1; margin: 16px auto; }
+  .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .graph line { stroke: #69808d; stroke-width: 1.8; }
+  .node { position: absolute; display: grid; place-items: center; transform: translate(-50%, -50%);
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid #355b70; background: white; font-weight: 650; }
+  .node.focus-node { background: #263e53; color: white; }
+  .node.reached { background: #cbecdf; border-width: 2px; }
+  .node span { position: absolute; top: 100%; white-space: nowrap; font-size: .75rem; color: #172d3d; }
+  .node-results { width: auto; margin: 12px auto; }
+  .node-results th, .node-results td { padding: 2px 6px; }
+  .matrix { max-width: 366px; margin: 10px auto; }
+  .matrix td.one { background: #cbecdf; color: #124334; font-weight: 700; }
+  .matrix th { font-weight: 700; }
+  [hidden] { display: none !important; }
+  .controls { min-height: 44px; }
+  .channel-stage { width: min(100%, 500px); margin: 12px auto; gap: 8px 12px; }
+  .channel-stage caption { height: 38px; vertical-align: bottom; line-height: 1.15; }
+  .channel-stage td, .pool-stage td { height: 18px; line-height: 1; }
+  .channel-stage .withheld { visibility: hidden; }
+  .pipeline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: .875rem; margin: 8px 0; }
+  .pipeline strong { border: 1px solid #365963; border-radius: 5px; padding: 2px 6px; background: #e1eff0; }
+  .pool-stage { width: min(100%, 470px); margin: 12px auto; min-height: 188px; }
+  .pool-stage .pooled td { height: 36px; }
+  .pool-stage td.pooled-placeholder { background: #edf0f1; border-color: #a2b4be; }
+  .neighbor-graph { width: min(100%, 350px); aspect-ratio: 1 / 1; }
+  .neighbor-graph .node { width: 23px; height: 23px; font-size: .75rem; }
+  .neighbor-graph .node span, #shuffle-graph .node span, #round-graph .node span {
+    background: white; padding-inline: 2px; border-radius: 2px;
+  }
+  .neighbor-graph line { vector-effect: non-scaling-stroke; stroke-width: 2; }
+  .shuffle-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px; align-items: center; max-width: 600px; margin: 12px auto; }
+  .shuffle-stage .graph { width: 100%; margin: 0; }
+  .shuffle-stage .matrix td { height: 19px; line-height: 1; }
+  .shuffle-stage .node { width: 21px; height: 21px; font-size: .75rem; }
+  .pulse { position: absolute; left: 0; top: 0; width: 9px; height: 9px; border-radius: 50%;
+    background: #a13c16; border: 1px solid white; z-index: 2; pointer-events: none; }
+  #round-graph { --trail: #703d66; }
+  #round-graph line { stroke-width: 2; vector-effect: non-scaling-stroke; }
+  #round-graph line.h-trail { stroke: var(--trail); stroke-width: 4; }
+  #round-graph .node.h-front { outline: 3px solid var(--trail); outline-offset: 2px; }
+  #round-graph .h-pulse { width: 14px; height: 14px; border-radius: 2px; background: var(--trail); z-index: 3; }
+  .trail-readout { margin: 0; font-weight: 700; text-align: center; color: #703d66; }
+  @media (max-width: 560px) {
+    body { padding: 12px 8px 22px; }
+    .stage { padding: 12px 11px; }
+    .steps { gap: 4px; }
+    .steps button { font-size: .75rem; }
+    .takeaway { min-height: 7rem; }
+    #round-graph .node span { display: none; }
+    .shuffle-stage { grid-template-columns: 1fr; }
+    .shuffle-stage .graph { width: min(100%, 255px); justify-self: center; }
+    .shuffle-stage .matrix { width: min(100%, 250px); margin: 0 auto; }
+  }
+  @media (max-width: 355px) {
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Unit 1 synthesis</p>
-  <h1>What counts as a neighbor?</h1>
-  <section class="stage">
-    <div class="pair">
-      <div>
-        <svg id="g-fig" viewBox="0 0 440 440" role="img" aria-labelledby="g-alt">
-          <title id="g-alt"></title>
-          <g id="g-edges"></g><g id="g-fedges"></g><g id="g-nodes"></g><g id="g-tags" aria-hidden="true"></g>
-        </svg>
-        <p class="key">F is filled. Its neighbors are shaded and joined to F by thick lines. Thin lines are the other connections.</p>
-      </div>
-      <div>
-        <p class="names" id="names-before">On the grid, F's neighbors are <b id="list-before"></b>.</p>
-        <p class="prompt">The nodes are about to be moved around the page. Every connection stays. Which nodes will still feed F's next update?</p>
-        <div class="act" id="act-motion">
-          <button type="button" class="go" id="move">Move the nodes</button>
-          <button type="button" class="again" id="back" hidden>Back to the grid</button>
-        </div>
-        <div class="act" id="act-static" role="group" aria-label="Layout" hidden>
-          <button type="button" class="again" id="show-grid" aria-pressed="true">Grid layout</button>
-          <button type="button" class="again" id="show-moved" aria-pressed="false">Moved layout</button>
-        </div>
-        <p class="names after" id="names-after" hidden>After the move, F's neighbors are <b id="list-after"></b>.</p>
-        <p class="sr" role="status" aria-live="polite" id="status"></p>
-        <div id="changed" hidden>
-          <div class="changed"><b>What changed</b><p>The same eight nodes feed F. A graph keeps who is connected to whom and drops where they sit on the page, so the layout can be anything.</p></div>
-        </div>
+  <header>
+    <p class="eyebrow">Unit 1 synthesis</p>
+    <h1>What counts as a neighbor?</h1>
+    <p class="question">On a grid, a filter reads nearby pixels. On a graph, what makes two nodes neighbors?</p>
+  </header>
+  <nav class="steps" id="slide-navigation" role="tablist" aria-label="Six steps" hidden>
+    <button type="button" id="tab-filter" data-tone="filter" data-slide="filter-slide" role="tab" aria-controls="filter-slide" aria-selected="true"><b>1</b>Filter</button>
+    <button type="button" id="tab-channels" data-tone="channels" data-slide="channels" role="tab" aria-controls="channels" aria-selected="false" tabindex="-1"><b>2</b>Channels</button>
+    <button type="button" id="tab-pool" data-tone="pool" data-slide="pool-slide" role="tab" aria-controls="pool-slide" aria-selected="false" tabindex="-1"><b>3</b>Pool</button>
+    <button type="button" id="tab-neighbors" data-tone="neighbors" data-slide="neighbor-slide" role="tab" aria-controls="neighbor-slide" aria-selected="false" tabindex="-1"><b>4</b>Neighbors</button>
+    <button type="button" id="tab-rounds" data-tone="rounds" data-slide="round-slide" role="tab" aria-controls="round-slide" aria-selected="false" tabindex="-1"><b>5</b>Rounds</button>
+    <button type="button" id="tab-shuffle" data-tone="shuffle" data-slide="shuffle-slide" role="tab" aria-controls="shuffle-slide" aria-selected="false" tabindex="-1"><b>6</b>Shuffle</button>
+  </nav>
+  <section class="stage" data-tone="filter" id="filter-slide" role="tabpanel" aria-labelledby="tab-filter">
+    <h2 id="slide-title" tabindex="-1">Slide the filter</h2>
+    <p class="beat">A bird fills part of this row. The filter reads just three pixels at a time.</p>
+    <p class="prompt">Where will the filter respond as it crosses the bird?</p>
+    <div class="controls">
+      <button id="run" type="button" hidden>Slide the filter</button>
+      <div id="end-states" hidden>
+        <button id="before" type="button" aria-pressed="true">Before</button>
+        <button id="after" type="button" aria-pressed="false">After</button>
       </div>
     </div>
+    <figure>
+      <table><caption>One row of the image <span>(0 sky, 1 bird)</span></caption><tbody><tr id="pixels"></tr></tbody></table>
+      <table class="window"><caption>Filter weights</caption><tbody><tr id="weights"></tr></tbody></table>
+      <table class="window"><caption>Pixel × weight</caption><tbody><tr id="products"></tr></tbody></table>
+      <table><caption>Filter outputs, from left to right</caption><tbody><tr id="outputs"></tr></tbody></table>
+    </figure>
+    <div class="takeaway"><span class="takeaway-label">What changed</span>
+      <p id="result"></p>
+    </div>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <div class="filter-notes">
+    <details id="arithmetic" hidden>
+      <summary>Read each filter calculation</summary>
+      <ol id="calculations"></ol>
+    </details>
+    </div>
+    <noscript>
+      <details><summary>Show how the filter responds</summary>
+        <p>The image row is 0, 0, 0, 1, 1, 1, 1, 1, 0, 0. Subtract the left pixel from the right pixel in each group of three. The eight outputs are 0, 1, 1, 0, 0, 0, −1, −1.</p>
+      </details>
+    </noscript>
   </section>
+  <section class="stage" data-tone="channels" id="channels" role="tabpanel" aria-labelledby="tab-channels" hidden>
+    <h2 id="channel-title" tabindex="-1">Add a channel</h2>
+    <p class="beat">One filter picked up the bird’s sides.</p>
+    <p class="prompt">How can we pick up its back and belly?</p>
+    <div class="controls">
+      <button id="add-channel" type="button">Add a second filter</button>
+      <div id="channel-states" hidden>
+        <button id="channel-before" type="button" aria-pressed="true">One channel</button>
+        <button id="channel-after" type="button" aria-pressed="false">Two channels</button>
+      </div>
+    </div>
+    <div class="maps channel-stage">
+      <table class="map" id="image-grid"><caption>Bird image</caption><tbody></tbody></table>
+      <table class="map" id="vertical-map"><caption>Channel 1 · side edges</caption><tbody></tbody></table>
+      <table class="map" id="horizontal-map"><caption>Channel 2 · top and bottom</caption><tbody></tbody></table>
+      <table class="map" id="edge-overlay"><caption>Combined outline · display only</caption><tbody></tbody></table>
+    </div>
+    <div class="takeaway"><span class="takeaway-label">What changed</span>
+      <p id="channel-reveal">One filter gives one map of signed responses.</p>
+    </div>
+    <p id="channel-status" class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <section class="stage" data-tone="pool" id="pool-slide" role="tabpanel" aria-labelledby="tab-pool" hidden>
+    <h2 id="pool-title" tabindex="-1">Pool a window</h2>
+    <div class="pipeline" role="group" aria-label="Network steps">
+      <span>Bird image</span><span aria-hidden="true">→</span><span>Filter + ReLU</span>
+      <span aria-hidden="true">→</span><strong>Max-pool</strong><span aria-hidden="true">→</span><span>Classifier</span>
+    </div>
+    <p class="beat">A one-pixel shift changes where the strong responses sit.</p>
+    <p class="prompt">What can the next layer keep from each window?</p>
+    <div class="controls">
+      <button type="button" id="pool-action">Max-pool 2 × 2</button>
+      <div id="pool-states" hidden>
+        <button type="button" id="pool-before" aria-pressed="true">Before pooling</button>
+        <button type="button" id="pool-after" aria-pressed="false">After pooling</button>
+      </div>
+    </div>
+    <div class="maps pool-stage">
+      <table class="map" id="unshifted"><caption>Before shift · 8 × 8</caption><tbody></tbody></table>
+      <table class="map" id="shifted"><caption>After shift · 8 × 8</caption><tbody></tbody></table>
+    </div>
+    <div class="takeaway"><span class="takeaway-label">What changed</span>
+      <p id="pool-reveal">These are the side-edge activations after the filter and ReLU.</p>
+    </div>
+    <p id="pool-status" class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <section class="stage" data-tone="neighbors" id="neighbor-slide" role="tabpanel" aria-labelledby="tab-neighbors" hidden>
+    <h2 id="neighbor-title" tabindex="-1">From a grid to a graph</h2>
+    <p class="beat">A grid filter can ask for the node above F.</p>
+    <p class="prompt">Once the grid is gone, how can F find its neighbors?</p>
+    <div class="controls">
+      <button id="neighbor-action" type="button">Remove the grid</button>
+      <div id="neighbor-states" hidden>
+        <button id="neighbor-before" type="button" aria-pressed="true">Grid</button>
+        <button id="neighbor-after" type="button" aria-pressed="false">Connections</button>
+      </div>
+    </div>
+    <div class="graph neighbor-graph" id="neighbor-graph" aria-hidden="true"></div>
+    <div class="takeaway"><span class="takeaway-label">What changed</span>
+      <p id="neighbor-readout"></p>
+    </div>
+    <p id="neighbor-status" class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <section class="stage" data-tone="rounds" id="round-slide" role="tabpanel" aria-labelledby="tab-rounds" hidden>
+    <h2 id="round-title" tabindex="-1">Reach a distant node</h2>
+    <p class="beat">A has heard from its own neighbors.</p>
+    <p class="prompt">How many more rounds will it take for a message from H to reach A?</p>
+    <div class="controls">
+    <button type="button" id="round-action">Run another round</button>
+    <div id="round-states" role="group" aria-label="Message passing round" hidden>
+      <button type="button" data-round="1">Round 1</button>
+      <button type="button" data-round="2">Round 2</button>
+      <button type="button" data-round="3">Round 3</button>
+    </div>
+    </div>
+    <div class="graph" id="round-graph" aria-hidden="true"></div>
+    <p class="trail-readout" id="h-trail-readout"></p>
+    <div class="takeaway"><span class="takeaway-label">What changed</span>
+      <p id="round-readout"></p>
+    </div>
+    <p id="round-status" class="sr-only" role="status" aria-live="polite"></p>
+    <details>
+      <summary>Read who each node has heard from</summary>
+      <table class="node-results"><thead><tr><th scope="col">Node</th><th scope="col">Heard from</th></tr></thead><tbody id="round-table"></tbody></table>
+    </details>
+  </section>
+  <section class="stage" data-tone="shuffle" id="shuffle-slide" role="tabpanel" aria-labelledby="tab-shuffle" hidden>
+    <h2 id="shuffle-title" tabindex="-1">Change the node order</h2>
+    <p class="beat">The table indexes each node by its number.</p>
+    <p class="prompt">What happens if we give the same nodes new numbers?</p>
+    <div class="controls">
+      <button type="button" id="shuffle-action">Renumber the nodes</button>
+      <div id="shuffle-states" hidden>
+        <button type="button" id="shuffle-before" aria-pressed="true">Original order</button>
+        <button type="button" id="shuffle-after" aria-pressed="false">New order</button>
+      </div>
+    </div>
+    <div class="shuffle-stage">
+      <div class="graph" id="shuffle-graph" role="img" aria-label="Graph with nodes A to H. The adjacency table lists every connection."></div>
+      <table class="map matrix" id="adjacency"><caption>Adjacency table</caption><thead></thead><tbody></tbody></table>
+    </div>
+    <div class="takeaway"><span class="takeaway-label">What changed</span>
+      <p id="graph-result"></p>
+    </div>
+    <p id="shuffle-status" class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+  <nav class="pager" id="slide-pager" aria-label="Previous and next slide" hidden>
+    <button type="button" id="previous-slide">Previous</button>
+    <button type="button" id="next-slide">Next</button>
+  </nav>
+  <footer class="credit">Storyboard and visual design by Mindy.</footer>
 </main>
-<script type="application/json" id="graph-data">
+<script type="application/json" id="grid-layouts">
 {
   "labels": "ABCDEFGHIJKLMNOP",
   "center": "F",
@@ -96,100 +303,706 @@
   "tags": {"A":"up-left","B":"up","C":"up-right","E":"left","G":"right","I":"down-left","J":"down","K":"down-right"}
 }
 </script>
+<script type="application/json" id="summary-data">
+{
+  "bird": [
+    "..........",
+    "......###.",
+    ".....####.",
+    ".#..#####.",
+    ".########.",
+    "..#######.",
+    "...#####..",
+    "....###...",
+    ".....#....",
+    ".........."
+  ],
+  "filter": [
+    -1,
+    0,
+    1
+  ],
+  "horizontalFilter": [
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      -1,
+      -1
+    ]
+  ],
+  "poolWindow": {
+    "row": 2,
+    "column": 0
+  },
+  "edges": [
+    "AB",
+    "AC",
+    "BC",
+    "AE",
+    "CD",
+    "EF",
+    "FG",
+    "FH"
+  ],
+  "shuffledOrder": "ECGABHFD"
+}
+</script>
 <script>
-(function(){
-  "use strict";
-  var $=function(id){return document.getElementById(id)};
-  var NS="http://www.w3.org/2000/svg";
-  var D=JSON.parse($("graph-data").textContent);
-  var L=D.labels.split(""), C=D.center, R=D.radius;
-  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // One adjacency list drives both layouts and every text list: the 8-neighborhood on the 4 x 4 grid.
-  var edges=[];
-  L.forEach(function(a,i){var r=Math.floor(i/4),c=i%4;
-    [[0,1],[1,0],[1,1],[1,-1]].forEach(function(d){var rr=r+d[0],cc=c+d[1];
-      if(rr>=0&&rr<4&&cc>=0&&cc<4)edges.push([a,L[rr*4+cc]]);});});
-  var nbrs=edges.filter(function(e){return e[0]===C||e[1]===C})
-                .map(function(e){return e[0]===C?e[1]:e[0]}).sort();
-  function listText(){return nbrs.slice(0,-1).join(", ")+" and "+nbrs[nbrs.length-1]}
-  window.__neighbors=function(){return nbrs.slice()};
-
-  function el(tag,attrs,parent){var n=document.createElementNS(NS,tag);
-    for(var k in attrs)n.setAttribute(k,attrs[k]);parent.appendChild(n);return n}
-  var lines=[], nodes={}, tags={};
-  edges.forEach(function(e){var f=e[0]===C||e[1]===C;
-    lines.push({a:e[0],b:e[1],n:el("line",{"class":f?"ef":"e"},$(f?"g-fedges":"g-edges"))});});
-  L.forEach(function(k){
-    var g=el("g",{"class":"n"+(k===C?" f":nbrs.indexOf(k)>=0?" nb":"")},$("g-nodes"));
-    el("circle",{r:R,cx:0,cy:0},g);
-    var t=el("text",{x:0,y:6,"text-anchor":"middle"},g);t.textContent=k;
-    nodes[k]=g;
-    if(D.tags[k]){var tg=el("text",{"class":"tag","text-anchor":"middle"},$("g-tags"));tg.textContent=D.tags[k];tags[k]=tg}
+  const data = JSON.parse(document.getElementById("summary-data").textContent);
+  const bird = data.bird.map(row => Array.from(row, pixel => Number(pixel === "#")));
+  const birdRow = bird[6];
+  const filter = data.filter;
+  const steps = birdRow.slice(filter.length - 1).map((_, start) => {
+    const pixels = birdRow.slice(start, start + filter.length);
+    const products = filter.map((weight, offset) => weight * pixels[offset]);
+    return { pixels, products, sum: products.reduce((total, product) => total + product, 0) };
   });
 
-  var pos={};
-  function draw(){
-    L.forEach(function(k){nodes[k].setAttribute("transform","translate("+pos[k][0].toFixed(1)+" "+pos[k][1].toFixed(1)+")")});
-    lines.forEach(function(l){var a=pos[l.a],b=pos[l.b];
-      l.n.setAttribute("x1",a[0].toFixed(1));l.n.setAttribute("y1",a[1].toFixed(1));
-      l.n.setAttribute("x2",b[0].toFixed(1));l.n.setAttribute("y2",b[1].toFixed(1));});
-  }
-  // Each tag sits on the side of its node away from F, so no tag covers an edge from F.
-  function placeTags(){Object.keys(tags).forEach(function(k){
-    var x=D.grid[k][0],y=D.grid[k][1],dy=Math.sign(y-D.grid[C][1]),dx=Math.sign(x-D.grid[C][0]),t=tags[k];
-    if(dy<0){t.setAttribute("x",x);t.setAttribute("y",y-R-7)}
-    else if(dy>0){t.setAttribute("x",x);t.setAttribute("y",y+R+16)}
-    else{t.setAttribute("x",x+dx*(R+6));t.setAttribute("y",y+4);t.setAttribute("text-anchor",dx<0?"end":"start")}})}
-  function setLayout(name){L.forEach(function(k){pos[k]=D[name][k].slice()});draw()}
+  const byId = id => document.getElementById(id);
+  const signed = value => value < 0 ? "−" + Math.abs(value) : String(value);
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  const run = byId("run");
+  let running = false;
 
-  $("list-before").textContent=listText();
-  $("list-after").textContent=listText();
-  var ALT={grid:"A 4 by 4 grid of nodes A to P. F is highlighted. Its neighbors on the grid are "+listText()+", each tagged with its direction from F.",
-           moved:"The same nodes scattered across the page with every connection kept. F's neighbors are still "+listText()+". There are no direction tags."};
-
-  function show(state,announce){
-    var moved=state==="moved";
-    $("g-fig").classList.toggle("moved",moved);
-    $("g-alt").textContent=ALT[state];
-    $("g-fig").setAttribute("data-state",state);
-    $("names-after").hidden=!moved;
-    $("changed").hidden=!moved;
-    $("show-grid").setAttribute("aria-pressed",String(!moved));
-    $("show-moved").setAttribute("aria-pressed",String(moved));
-    if(announce)$("status").textContent=moved
-      ?"The nodes have moved. F's neighbors are still "+listText()+". The direction tags are gone."
-      :"Back on the grid. F's neighbors are "+listText()+".";
+  function markTakeaway(id, revealed) {
+    byId(id).closest(".takeaway").classList.toggle("revealed", revealed);
   }
 
-  var busy=false;
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-  function animate(from,to,done){
-    busy=true;var t0=null,dur=1100;
-    function step(ts){if(t0===null)t0=ts;
-      var p=Math.min(1,Math.max(0,(ts-t0)/dur)),q=ease(p);   // clamp: Chrome can hand rAF a timestamp before t0
-      L.forEach(function(k){var a=D[from][k],b=D[to][k];pos[k]=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q]});
-      draw();
-      if(p<1)requestAnimationFrame(step);else{busy=false;done()}}
-    requestAnimationFrame(step);
+  function makeCells(row, length) {
+    return Array.from({ length }, () => row.insertCell());
   }
 
-  placeTags();setLayout("grid");show("grid",false);
-
-  if(reduce){
-    $("act-motion").hidden=true;$("act-static").hidden=false;
-    $("show-grid").addEventListener("click",function(){setLayout("grid");show("grid",true)});
-    $("show-moved").addEventListener("click",function(){setLayout("moved");show("moved",true)});
-  }else{
-    $("move").addEventListener("click",function(){if(busy)return;
-      $("move").disabled=true;$("g-fig").classList.add("moved");
-      animate("grid","moved",function(){show("moved",true);$("move").hidden=true;$("back").hidden=false;$("back").focus()});});
-    $("back").addEventListener("click",function(){if(busy)return;
-      $("back").disabled=true;$("names-after").hidden=true;$("changed").hidden=true;
-      animate("moved","grid",function(){show("grid",true);$("back").hidden=true;$("back").disabled=false;
-        $("move").hidden=false;$("move").disabled=false;$("move").focus()});});
+  const pixels = makeCells(byId("pixels"), birdRow.length);
+  const weights = makeCells(byId("weights"), birdRow.length);
+  const products = makeCells(byId("products"), birdRow.length);
+  const outputStrip = makeCells(byId("outputs"), birdRow.length);
+  for (const cell of [outputStrip[0], outputStrip.at(-1)]) {
+    cell.className = "empty";
+    cell.setAttribute("aria-hidden", "true");
   }
-})();
+  const outputs = outputStrip.slice(1, -1);
+
+  function showWindow(start, showProducts) {
+    pixels.forEach((cell, index) => {
+      const offset = index - start;
+      const inWindow = offset >= 0 && offset < filter.length;
+      cell.textContent = birdRow[index];
+      cell.classList.toggle("bird", birdRow[index] === 1);
+      cell.classList.toggle("active", inWindow);
+      weights[index].classList.toggle("empty", !inWindow);
+      products[index].classList.toggle("empty", !inWindow);
+      weights[index].textContent = inWindow ? signed(filter[offset]) : "";
+      products[index].textContent = inWindow && showProducts ? signed(steps[start].products[offset]) : "";
+    });
+  }
+
+  function showOutput(index) {
+    const value = steps[index].sum;
+    outputs[index].textContent = signed(value);
+    outputs[index].classList.toggle("positive", value > 0);
+    outputs[index].classList.toggle("negative", value < 0);
+  }
+
+  function reset() {
+    showWindow(0, false);
+    for (const cell of outputs) {
+      cell.textContent = "·";
+      cell.className = "";
+    }
+    byId("result").textContent = "";
+    markTakeaway("result", false);
+    byId("arithmetic").hidden = true;
+    byId("arithmetic").open = false;
+  }
+
+  function finish() {
+    steps.forEach((_, index) => showOutput(index));
+    showWindow(steps.length - 1, true);
+    byId("result").textContent = "The same three weights read every position. A positive output marks a step up from 0 to 1, into the bird. A negative output marks a step down from 1 to 0, out of the bird.";
+    markTakeaway("result", true);
+    byId("arithmetic").hidden = false;
+    byId("status").textContent = "Filter outputs: " + steps.map(step => signed(step.sum)).join(", ") + ".";
+  }
+
+  for (const step of steps) {
+    const item = document.createElement("li");
+    const terms = step.pixels.map((pixel, index) => "(" + pixel + " × " + signed(filter[index]) + ")");
+    item.textContent = terms.join(" + ") + " = " + signed(step.sum);
+    byId("calculations").append(item);
+  }
+
+  const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+  run.addEventListener("click", async () => {
+    if (running) return;
+    running = true;
+    run.setAttribute("aria-disabled", "true");
+    byId("status").textContent = "";
+    reset();
+
+    for (let index = 0; index < steps.length && !preference.matches; index++) {
+      showWindow(index, true);
+      await pause(410);
+      if (preference.matches) break;
+      showOutput(index);
+      await pause(180);
+    }
+
+    finish();
+    run.textContent = "Slide again";
+    run.removeAttribute("aria-disabled");
+    running = false;
+    updateMotionControls();
+  });
+
+  for (const id of ["before", "after"]) {
+    byId(id).addEventListener("click", () => {
+      byId("before").setAttribute("aria-pressed", String(id === "before"));
+      byId("after").setAttribute("aria-pressed", String(id === "after"));
+      byId("status").textContent = "";
+      if (id === "before") reset();
+      else finish();
+    });
+  }
+
+  function updateMotionControls() {
+    run.hidden = preference.matches && !running;
+    byId("end-states").hidden = !preference.matches || running;
+    const after = !byId("arithmetic").hidden;
+    byId("before").setAttribute("aria-pressed", String(!after));
+    byId("after").setAttribute("aria-pressed", String(after));
+  }
+
+  preference.addEventListener("change", updateMotionControls);
+  reset();
+  updateMotionControls();
+
+  function convolve(image, kernel) {
+    return image.slice(2).map((row, y) => row.slice(2).map((_, x) =>
+      kernel.reduce((sum, weights, dy) =>
+        weights.reduce((subtotal, weight, dx) => subtotal + weight * image[y + dy][x + dx], sum), 0)
+    ));
+  }
+
+  const sideEdges = convolve(bird, [filter, filter, filter]);
+  const topBottomEdges = convolve(bird, data.horizontalFilter);
+  const strongEdge = value => Math.abs(value) >= 2;
+  const outline = sideEdges.map((row, y) =>
+    row.map((value, x) => strongEdge(value) || strongEdge(topBottomEdges[y][x]))
+  );
+
+  function renderMap(id, values, formatCell) {
+    const body = byId(id).tBodies[0];
+    for (const valuesInRow of values) {
+      const row = body.insertRow();
+      for (const value of valuesInRow) formatCell(row.insertCell(), value);
+    }
+  }
+
+  function responseCell(cell, value) {
+    cell.textContent = value > 0 ? "+" + value : signed(value);
+    cell.classList.toggle("positive", value > 0);
+    cell.classList.toggle("negative", value < 0);
+    cell.classList.toggle("strong", strongEdge(value));
+  }
+
+  renderMap("image-grid", bird, (cell, value) => {
+    cell.textContent = value;
+    cell.classList.toggle("bird", value === 1);
+  });
+  renderMap("vertical-map", sideEdges, responseCell);
+  renderMap("horizontal-map", topBottomEdges, responseCell);
+  renderMap("edge-overlay", outline, (cell, edge) => {
+    const symbol = document.createElement("span");
+    symbol.textContent = edge ? "×" : "·";
+    symbol.setAttribute("aria-hidden", "true");
+    const description = document.createElement("span");
+    description.className = "sr-only";
+    description.textContent = edge ? "Strong response" : "Below threshold";
+    cell.append(symbol, description);
+    cell.classList.toggle("outline", edge);
+  });
+
+  const addChannel = byId("add-channel");
+  const channelBefore = byId("channel-before");
+  const channelAfter = byId("channel-after");
+  const channelReveal = byId("channel-reveal");
+
+  function showSecondChannel(show) {
+    for (const id of ["horizontal-map", "edge-overlay"]) {
+      const table = byId(id);
+      table.classList.toggle("withheld", !show);
+      table.setAttribute("aria-hidden", String(!show));
+    }
+    channelReveal.textContent = show
+      ? "The second filter picks up top and bottom edges. The outline marks strong responses from either channel (×)."
+      : "One filter gives one map of signed responses.";
+    markTakeaway("channel-reveal", show);
+    channelBefore.setAttribute("aria-pressed", String(!show));
+    channelAfter.setAttribute("aria-pressed", String(show));
+    addChannel.textContent = show ? "Second filter added" : "Add a second filter";
+    addChannel.setAttribute("aria-disabled", String(show));
+    byId("channel-status").textContent = show ? "Channel 2 and the combined outline are shown." : "";
+  }
+
+  function updateChannelControls() {
+    addChannel.hidden = preference.matches;
+    byId("channel-states").hidden = !preference.matches;
+  }
+
+  addChannel.addEventListener("click", () => {
+    if (addChannel.getAttribute("aria-disabled") !== "true") showSecondChannel(true);
+  });
+  channelBefore.addEventListener("click", () => showSecondChannel(false));
+  channelAfter.addEventListener("click", () => showSecondChannel(true));
+  preference.addEventListener("change", updateChannelControls);
+  updateChannelControls();
+  showSecondChannel(false);
+
+  const rightShiftedBird = bird.map(row => [0, ...row.slice(0, -1)]);
+  const rectified = map => map.map(row => row.map(value => Math.max(0, value)));
+  const beforeShift = rectified(sideEdges);
+  const afterShift = rectified(convolve(rightShiftedBird, [filter, filter, filter]));
+  const poolWindow = data.poolWindow;
+
+  function maxPool(map) {
+    const pooled = [];
+    for (let y = 0; y < map.length; y += 2) {
+      const row = [];
+      for (let x = 0; x < map[y].length; x += 2) {
+        row.push(Math.max(map[y][x], map[y][x + 1], map[y + 1][x], map[y + 1][x + 1]));
+      }
+      pooled.push(row);
+    }
+    return pooled;
+  }
+
+  const pooledBefore = maxPool(beforeShift);
+  const pooledAfter = maxPool(afterShift);
+  const poolAction = byId("pool-action");
+  let poolingShown = false;
+
+  function drawPoolTable(id, caption, source) {
+    const table = byId(id);
+    table.caption.textContent = caption + (poolingShown ? " · 4 × 4" : " · 8 × 8");
+    table.classList.toggle("pooled", poolingShown);
+    table.tBodies[0].replaceChildren();
+    let index = 0;
+    renderMap(id, source, (cell, value) => {
+      const y = Math.floor(index / source.length);
+      const x = index % source.length;
+      const row = poolingShown ? y * 2 : y;
+      const column = poolingShown ? x * 2 : x;
+      const highlighted = row >= poolWindow.row && row < poolWindow.row + 2 &&
+        column >= poolWindow.column && column < poolWindow.column + 2;
+      if (!poolingShown || highlighted) responseCell(cell, value);
+      else cell.classList.add("pooled-placeholder");
+      if (highlighted) {
+        cell.classList.add("window-mark");
+        const description = document.createElement("span");
+        description.className = "sr-only";
+        description.textContent = ", outlined window";
+        cell.append(description);
+      }
+      index++;
+    });
+  }
+
+  function showPooling(show, announce = true) {
+    poolingShown = show;
+    drawPoolTable("unshifted", "Before shift", show ? pooledBefore : beforeShift);
+    drawPoolTable("shifted", "After shift", show ? pooledAfter : afterShift);
+    byId("pool-reveal").textContent = show
+      ? "Each 2 × 2 window feeds one maximum to the next layer. The outlined window keeps the value " +
+        pooledBefore[poolWindow.row / 2][poolWindow.column / 2] + " after the shift."
+      : "These are the side-edge activations after the filter and ReLU.";
+    markTakeaway("pool-reveal", show);
+    byId("pool-before").setAttribute("aria-pressed", String(!show));
+    byId("pool-after").setAttribute("aria-pressed", String(show));
+    poolAction.textContent = show ? "Show the unpooled maps" : "Max-pool 2 × 2";
+    byId("pool-status").textContent = announce && show
+      ? "The outlined window has a maximum of " + pooledBefore[poolWindow.row / 2][poolWindow.column / 2] + " in both maps."
+      : "";
+  }
+
+  let poolingBusy = false;
+  poolAction.addEventListener("click", async () => {
+    if (poolingBusy) return;
+    if (poolingShown || preference.matches) {
+      showPooling(!poolingShown);
+      return;
+    }
+    poolingBusy = true;
+    poolAction.setAttribute("aria-disabled", "true");
+    const animations = [];
+    for (const [id, source] of [["unshifted", beforeShift], ["shifted", afterShift]]) {
+      const rows = byId(id).tBodies[0].rows;
+      for (let y = 0; y < source.length; y += 2) {
+        for (let x = 0; x < source[y].length; x += 2) {
+          const window = [[y, x], [y, x + 1], [y + 1, x], [y + 1, x + 1]];
+          const best = window.reduce((a, b) => source[a[0]][a[1]] >= source[b[0]][b[1]] ? a : b);
+          for (const [row, col] of window) {
+            const cell = rows[row].cells[col];
+            const { width, height } = cell.getBoundingClientRect();
+            const dx = (x + 0.5 - col) * (width + 1);
+            const dy = (y + 0.5 - row) * (height + 1);
+            const chosen = y === poolWindow.row && x === poolWindow.column && row === best[0] && col === best[1];
+            animations.push(cell.animate([
+              { transform: "translate(0, 0)", opacity: 1 },
+              { transform: "translate(" + dx + "px," + dy + "px) scale(.82)", opacity: chosen ? 1 : 0 }
+            ], { duration: 580, easing: "ease-in-out", fill: "forwards" }).finished);
+          }
+        }
+      }
+    }
+    await Promise.allSettled(animations);
+    showPooling(true);
+    poolAction.removeAttribute("aria-disabled");
+    poolingBusy = false;
+  });
+  byId("pool-before").addEventListener("click", () => showPooling(false));
+  byId("pool-after").addEventListener("click", () => showPooling(true));
+  showPooling(false, false);
+
+  const labels = [..."ABCDEFGH"];
+  const edges = data.edges;
+  const points = { A: [25, 48], B: [10, 17], C: [9, 70], D: [24, 87],
+    E: [45, 48], F: [65, 48], G: [82, 79], H: [90, 20] };
+  const adjacent = (a, b) => edges.includes(a + b) || edges.includes(b + a);
+  const neighbors = Object.fromEntries(labels.map(a => [a, labels.filter(b => adjacent(a, b))]));
+  const rounds = [Object.fromEntries(labels.map(label => [label, [label]]))];
+  for (let number = 1; number <= 3; number++) {
+    const previous = rounds[number - 1];
+    rounds.push(Object.fromEntries(labels.map(label => {
+      const heard = new Set([label, ...neighbors[label].flatMap(node => previous[node])]);
+      return [label, labels.filter(node => heard.has(node))];
+    })));
+  }
+
+  function drawGraph(id, layout = points, connections = edges, names = labels) {
+    const graph = byId(id);
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    graph.append(svg);
+    for (const [a, b] of connections) {
+      const line = document.createElementNS(svgNS, "line");
+      line.dataset.edge = a + b;
+      line.setAttribute("x1", layout[a][0]);
+      line.setAttribute("y1", layout[a][1]);
+      line.setAttribute("x2", layout[b][0]);
+      line.setAttribute("y2", layout[b][1]);
+      svg.append(line);
+    }
+
+    return Object.fromEntries(names.map(label => {
+      const node = document.createElement("div");
+      node.className = "node";
+      node.style.left = layout[label][0] + "%";
+      node.style.top = layout[label][1] + "%";
+      node.textContent = label;
+      graph.append(node);
+      return [label, node];
+    }));
+  }
+
+  const roundNodes = drawGraph("round-graph");
+  roundNodes.A.classList.add("focus-node");
+  const roundGraph = byId("round-graph");
+  const roundEdges = [...roundGraph.querySelectorAll("line")];
+  // Walk backward from A through the first round in which each node heard H.
+  const routeToA = ["A"];
+  const arrival = rounds.findIndex(state => state.A.includes("H"));
+  for (let number = arrival; number > 0; number--) {
+    const receiver = routeToA[0];
+    const sender = neighbors[receiver].find(label => rounds[number - 1][label].includes("H"));
+    routeToA.unshift(sender);
+  }
+  const routeLinks = routeToA.slice(1).map((label, index) => [routeToA[index], label]);
+  const roundAction = byId("round-action");
+  const roundButtons = [...byId("round-states").querySelectorAll("button")];
+  let currentRound = 1;
+
+  function rowHeader(row, text, scope) {
+    const header = document.createElement("th");
+    header.scope = scope;
+    header.textContent = text;
+    row.append(header);
+  }
+
+  function showRound(number, announce = true) {
+    currentRound = number;
+    const sources = rounds[number].A.filter(node => node !== "A");
+    const readout = "Round " + number + ". A has heard from " + sources.join(", ") + ".";
+    const traveled = routeToA.slice(0, number + 1);
+    byId("h-trail-readout").textContent = "H’s message: " + traveled.join(" → ");
+    for (const line of roundEdges) {
+      line.classList.toggle("h-trail", routeLinks.slice(0, number).some(([a, b]) =>
+        line.dataset.edge === a + b || line.dataset.edge === b + a));
+    }
+    byId("round-readout").textContent = readout + (number === 3 ? " Each round reaches one step farther." : "");
+    markTakeaway("round-readout", number > 1);
+    byId("round-status").textContent = announce ? readout + " H’s message has traveled through " + traveled.join(", ") + "." : "";
+
+    roundAction.textContent = number < 3 ? "Run another round" : "Every node has reached A";
+    roundAction.setAttribute("aria-disabled", String(number === 3));
+    const table = byId("round-table");
+    table.replaceChildren();
+    for (const label of labels) {
+      roundNodes[label].classList.toggle("h-front", label === traveled.at(-1));
+      roundNodes[label].classList.toggle("reached", sources.includes(label));
+      const heardFrom = rounds[number][label].filter(node => node !== label);
+      if (!roundNodes[label].querySelector("span")) roundNodes[label].append(document.createElement("span"));
+      roundNodes[label].querySelector("span").textContent = heardFrom.join("");
+      const row = table.insertRow();
+      rowHeader(row, label, "row");
+      row.insertCell().textContent = heardFrom.join(", ");
+    }
+    for (const button of roundButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.round) === number));
+    }
+  }
+
+  let roundBusy = false;
+  roundAction.addEventListener("click", async () => {
+    if (currentRound >= 3 || roundBusy) return;
+    roundBusy = true;
+    roundAction.setAttribute("aria-disabled", "true");
+    if (!preference.matches) {
+      const { width, height } = roundGraph.getBoundingClientRect();
+      const [trailFrom, trailTo] = routeLinks[currentRound];
+      const packets = edges.flatMap(([a, b]) => [[a, b], [b, a]]).map(([from, to]) => {
+        const dot = document.createElement("span");
+        dot.className = "pulse";
+        dot.classList.toggle("h-pulse", from === trailFrom && to === trailTo);
+        roundGraph.append(dot);
+        const position = label => "translate(" + (points[label][0] * width / 100) + "px," +
+          (points[label][1] * height / 100) + "px) translate(-50%, -50%)";
+        const animation = dot.animate([{ transform: position(from) }, { transform: position(to) }],
+          { duration: 660, easing: "ease-in-out" });
+        return animation.finished.finally(() => dot.remove());
+      });
+      await Promise.allSettled(packets);
+    }
+    showRound(currentRound + 1);
+    roundBusy = false;
+  });
+  for (const button of roundButtons) {
+    button.addEventListener("click", () => showRound(Number(button.dataset.round)));
+  }
+  showRound(1, false);
+
+  const shuffledOrder = [...data.shuffledOrder];
+  const shuffleNodes = drawGraph("shuffle-graph");
+  const shuffleAction = byId("shuffle-action");
+  let shuffled = false;
+
+  function showShuffle(show, announce = true) {
+    shuffled = show;
+    const order = show ? shuffledOrder : labels;
+    const table = byId("adjacency");
+    const priorCells = new Map([...table.querySelectorAll("[data-cell]")].map(cell =>
+      [cell.dataset.cell, cell.getBoundingClientRect()]));
+    const matrix = order.map(a => order.map(b => Number(adjacent(a, b))));
+    table.tHead.replaceChildren();
+    table.tBodies[0].replaceChildren();
+    const heading = table.tHead.insertRow();
+    heading.insertCell();
+    order.forEach((label, index) => {
+      rowHeader(heading, (index + 1) + " " + label, "col");
+      heading.lastElementChild.dataset.cell = "col" + label;
+    });
+
+    order.forEach((label, y) => {
+      const row = table.tBodies[0].insertRow();
+      rowHeader(row, (y + 1) + " " + label, "row");
+      row.firstElementChild.dataset.cell = "row" + label;
+      for (const [x, entry] of matrix[y].entries()) {
+        const cell = row.insertCell();
+        cell.dataset.cell = label + order[x];
+        cell.textContent = entry;
+        cell.classList.toggle("one", entry === 1);
+      }
+      if (!shuffleNodes[label].querySelector("span")) shuffleNodes[label].append(document.createElement("span"));
+      shuffleNodes[label].querySelector("span").textContent = "#" + (y + 1);
+    });
+    if (announce && !preference.matches) {
+      for (const cell of table.querySelectorAll("[data-cell]")) {
+        const old = priorCells.get(cell.dataset.cell);
+        const now = cell.getBoundingClientRect();
+        if (old) cell.animate([
+          { transform: "translate(" + (old.x - now.x) + "px," + (old.y - now.y) + "px)" },
+          { transform: "translate(0, 0)" }
+        ], { duration: 560, easing: "ease-in-out" });
+      }
+    }
+    byId("graph-result").textContent = show
+      ? "The numbers and table entries moved. The connections stayed the same. A prediction about the whole graph should stay the same, too."
+      : "The graph labels show each node’s current number.";
+    markTakeaway("graph-result", show);
+    byId("shuffle-status").textContent = announce
+      ? "Table order: " + order.join(", ") + ". The connections stayed the same." : "";
+    byId("shuffle-before").setAttribute("aria-pressed", String(!show));
+    byId("shuffle-after").setAttribute("aria-pressed", String(show));
+    shuffleAction.textContent = show ? "Restore the original order" : "Renumber the nodes";
+  }
+
+  shuffleAction.addEventListener("click", () => showShuffle(!shuffled));
+  byId("shuffle-before").addEventListener("click", () => showShuffle(false));
+  byId("shuffle-after").addEventListener("click", () => showShuffle(true));
+  showShuffle(false, false);
+
+  function updateSummaryMotionControls() {
+    byId("neighbor-action").hidden = preference.matches;
+    byId("neighbor-states").hidden = !preference.matches;
+    poolAction.hidden = preference.matches;
+    byId("pool-states").hidden = !preference.matches;
+    roundAction.hidden = preference.matches;
+    byId("round-states").hidden = !preference.matches;
+    shuffleAction.hidden = preference.matches;
+    byId("shuffle-states").hidden = !preference.matches;
+  }
+
+  preference.addEventListener("change", updateSummaryMotionControls);
+  updateSummaryMotionControls();
+
+  const layouts = JSON.parse(byId("grid-layouts").textContent);
+  const gridNodes = [...layouts.labels];
+  const fNeighbors = Object.keys(layouts.tags);
+  const fEdges = fNeighbors.map(label => "F" + label);
+  const asPercent = layout => Object.fromEntries(gridNodes.map(label =>
+    [label, layout[label].map(value => 100 * value / 440)]));
+  const grid = asPercent(layouts.grid);
+  const scattered = asPercent(layouts.moved);
+  const movingNodes = drawGraph("neighbor-graph", grid, fEdges, gridNodes);
+  movingNodes.F.classList.add("focus-node");
+
+  for (const label of fNeighbors) {
+    const tag = document.createElement("span");
+    tag.textContent = layouts.tags[label];
+    movingNodes[label].append(tag);
+    movingNodes[label].classList.add("reached");
+  }
+
+  let removedGrid = false;
+  let neighborBusy = false;
+  const neighborAction = byId("neighbor-action");
+
+  function setNeighborPositions(layout, moved) {
+    for (const label of gridNodes) {
+      movingNodes[label].style.left = layout[label][0] + "%";
+      movingNodes[label].style.top = layout[label][1] + "%";
+      const tag = movingNodes[label].querySelector("span");
+      if (tag) tag.hidden = moved;
+    }
+    for (const line of byId("neighbor-graph").querySelectorAll("line")) {
+      const [a, b] = line.dataset.edge;
+      line.setAttribute("x1", layout[a][0]);
+      line.setAttribute("y1", layout[a][1]);
+      line.setAttribute("x2", layout[b][0]);
+      line.setAttribute("y2", layout[b][1]);
+    }
+  }
+
+  function showNeighbors(moved, announce = true) {
+    removedGrid = moved;
+    setNeighborPositions(moved ? scattered : grid, moved);
+    const neighborList = fNeighbors.join(", ");
+    const summary = moved
+      ? "The direction tags are gone. F still receives from " + neighborList + " because their links stayed."
+      : "On the grid, F’s neighbors can be named by direction: " + neighborList + ".";
+    byId("neighbor-readout").textContent = summary;
+    markTakeaway("neighbor-readout", moved);
+    byId("neighbor-status").textContent = announce ? summary : "";
+    neighborAction.textContent = moved ? "Restore the grid" : "Remove the grid";
+    byId("neighbor-before").setAttribute("aria-pressed", String(!moved));
+    byId("neighbor-after").setAttribute("aria-pressed", String(moved));
+  }
+
+  neighborAction.addEventListener("click", () => {
+    if (neighborBusy) return;
+    if (preference.matches) {
+      showNeighbors(!removedGrid);
+      return;
+    }
+    neighborBusy = true;
+    neighborAction.setAttribute("aria-disabled", "true");
+    const start = removedGrid ? scattered : grid;
+    const end = removedGrid ? grid : scattered;
+    let first;
+    function move(time) {
+      first ??= time;
+      const fraction = Math.min(1, (time - first) / 680);
+      const eased = fraction * fraction * (3 - 2 * fraction);
+      const frame = Object.fromEntries(gridNodes.map(label => [label, start[label].map(
+        (value, axis) => value + eased * (end[label][axis] - value))]));
+      setNeighborPositions(frame, true);
+      if (fraction < 1 && !preference.matches) requestAnimationFrame(move);
+      else {
+        showNeighbors(!removedGrid);
+        neighborBusy = false;
+        neighborAction.removeAttribute("aria-disabled");
+      }
+    }
+    requestAnimationFrame(move);
+  });
+
+  byId("neighbor-before").addEventListener("click", () => showNeighbors(false));
+  byId("neighbor-after").addEventListener("click", () => showNeighbors(true));
+  showNeighbors(false, false);
+
+  const nav = byId("slide-navigation");
+  const slideButtons = [...nav.querySelectorAll("button")];
+  const previous = byId("previous-slide");
+  const next = byId("next-slide");
+  let activeSlide = 0;
+
+  function selectSlide(index, focus) {
+    if (index < 0 || index >= slideButtons.length) return;
+    activeSlide = index;
+    for (const [i, button] of slideButtons.entries()) {
+      const active = i === index;
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+      byId(button.dataset.slide).hidden = !active;
+    }
+    previous.disabled = index === 0;
+    next.disabled = index === slideButtons.length - 1;
+    if (focus === "tab") slideButtons[index].focus();
+    if (focus === "heading") byId(slideButtons[index].dataset.slide).querySelector("h2").focus();
+  }
+
+  slideButtons.forEach((button, index) => button.addEventListener("click", () => selectSlide(index)));
+  nav.addEventListener("keydown", event => {
+    const last = slideButtons.length - 1;
+    const targets = { ArrowLeft: activeSlide === 0 ? last : activeSlide - 1,
+      ArrowRight: activeSlide === last ? 0 : activeSlide + 1, Home: 0, End: last };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    selectSlide(targets[event.key], "tab");
+  });
+  previous.addEventListener("click", () => selectSlide(activeSlide - 1, "heading"));
+  next.addEventListener("click", () => selectSlide(activeSlide + 1, "heading"));
+  for (const table of document.querySelectorAll("table")) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-scroll";
+    table.before(wrapper);
+    wrapper.append(table);
+  }
+  selectSlide(0);
+  nav.hidden = false;
+  byId("slide-pager").hidden = false;
 </script>
 </body>
 </html>
