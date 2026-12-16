@@ -24,6 +24,7 @@ the lesson.
 | [How a deep network turns a loss into an update](https://codey-m.github.io/deep_learning/widgets/unit-summary-train-a-deep-network.html) | Unit 1, Lec. 2: How to Train a Neural Net 2 | Unit 1 synthesis: how a deep network turns a loss into an update |
 | [How many examples do you need?](https://codey-m.github.io/deep_learning/widgets/widget-how-many-examples.html) | Unit 2 overview | Accuracy at telling birds apart against number of labelled photos, training from scratch versus reusing a model trained on something else |
 | [Photo Finish](https://codey-m.github.io/deep_learning/widgets/widget-threshold-metrics.html) | Unit 2, Lec. 5: Evaluation: IID & OOD | Moving the decision threshold |
+| [Will the species detector work at a new camera?](https://codey-m.github.io/deep_learning/widgets/unit-summary-will-the-species-detector-work-at-a-new-camera.html) | Unit 2, Lec. 5: Evaluation: IID & OOD | Unit 2 synthesis: a detector at a new camera |
 | [6.7960x — Glossary](https://codey-m.github.io/deep_learning/widgets/glossary-module2.html) | Glossary tab | Module 2 Glossary |
 
 ## 6.7960.3x Deep Learning: Architectures
@@ -57,6 +58,7 @@ the lesson.
 | --- | --- | --- |
 | [Where would a new one go?](https://codey-m.github.io/deep_learning/widgets/widget-where-would-a-new-one-go.html) | Unit 1 overview | A curved flock of real birds, a round blob fitted over them, and new birds drawn from it |
 | [VAE objective diagnostic practice](https://codey-m.github.io/deep_learning/widgets/practice-vae-diagnostics.html) | Unit 1, Lec. 2: VAEs/GANs | Diagnose a VAE objective |
+| [How do you make a new bird?](https://codey-m.github.io/deep_learning/widgets/unit-summary-how-do-you-make-a-new-bird.html) | Unit 1, Lec. 2: VAEs/GANs | Unit 1 synthesis: generating new birds |
 | [Next Note](https://codey-m.github.io/deep_learning/widgets/widget-one-piece-at-a-time.html) | Unit 2 overview | A sentence generated one word at a time, showing the chance of each word that could come next |
 | [The diffusion forward process](https://codey-m.github.io/deep_learning/widgets/widget-diffusion.html) | Unit 2, Lec. 3: Flows and Diffusion models |  |
 | [Where does the budget go?](https://codey-m.github.io/deep_learning/widgets/widget-where-does-the-budget-go.html) | Unit 2, Lec. 5: Large Language Models | Splitting a fixed compute budget between model size and training data, with the previous budget shown for comparison |
