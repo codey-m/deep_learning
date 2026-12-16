@@ -109,6 +109,15 @@
   .shifts div{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px dashed var(--line);border-radius:6px;font-size:var(--fs-m)}
   .shifts div.hit{border:2px solid var(--tone);background:var(--wash);font-weight:700}
   .shifts span.tag2{margin-left:auto;font:var(--fs-s) "Courier New",monospace;color:var(--tone)}
+  .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+  .seg button .ic{margin-right:6px}
+  #d-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#d-seg button{padding:6px 4px;white-space:nowrap}
+  .ic.big{width:30px;height:30px;color:var(--tone)}
+  .card{display:flex;align-items:center;gap:12px}
+  .fails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+  .fails div{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-left:4px solid var(--bad,#b0362b);border-radius:6px;background:#fff;font-size:var(--fs-m);font-weight:700}
+  .fails .ic{width:22px;height:22px;color:#33464a}
+  .shifts .mini{display:inline-flex;gap:4px;color:var(--muted)}
   .tablewrap{overflow-x:auto}
   .know{width:100%;border-collapse:collapse;margin:4px 0 10px;font:var(--fs-b)/1.4 Georgia,serif}
   .know th{text-align:left;font:700 var(--fs-s) Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--tone);padding:4px 8px;border-bottom:2px solid var(--tone)}
@@ -116,7 +125,23 @@
   .pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
   .pager button{min-height:46px;padding:8px 14px;border:1px solid #8a9694;border-radius:6px;background:#fff;color:var(--ink);font-size:var(--fs-b)}
   .pcount{color:#5b686b;font:var(--fs-s) "Courier New",monospace}
+  .bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"fig ctl" "fig res";grid-template-rows:auto 1fr;gap:6px 18px;align-items:start;margin:4px 0 6px}
+  .bench.top{grid-template-areas:"ctl ctl" "fig res"}.bench.top>.ctl{flex-direction:row;flex-wrap:wrap;align-items:stretch}
+  .bench.top .plain{flex:1 1 150px;padding:4px 10px}
+  .trows .trow{grid-template-columns:8em minmax(0,1fr);gap:2px 10px;padding:5px 8px}.trows .trow .te{grid-column:1/-1}
+  .trows .th{width:60px;height:39px}
+  #c-how{max-width:240px}
+  .bench>.fig{grid-area:fig;min-width:0}.bench>.ctl{grid-area:ctl;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}.bench>.res{grid-area:res;min-width:0}
+  .bench .changed{margin-top:4px}.bench .act{margin:0}
+  .ctl .cards{grid-template-columns:1fr}.ctl .card{min-height:0}
+  .ctl .go,.ctl .again{align-self:flex-start}
+  .bench.even{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.bench.even .mix{margin:6px 0 2px}.bench.even>.fig{max-width:400px}
+  .bench.top .cards{flex:1 1 100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:0 18px;align-items:center}
+  #t-net{max-width:340px;margin:0 auto}#r-photo{max-width:280px}
+  @media(max-width:700px){.bench.top .cards{grid-template-columns:1fr}.bench,.bench.top,.bench.even{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "fig" "res";grid-template-rows:auto}.lead{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:640px){
+    .fails{grid-template-columns:1fr}#d-seg{grid-template-columns:repeat(2,minmax(0,1fr))}
     body{padding:12px 8px 22px}.stage{padding:15px 11px}.problem{font-size:var(--fs-b)}.step{font-size:var(--fs-s)}.wide{display:none}
     .two,.two.wide1{grid-template-columns:1fr}.cards{grid-template-columns:1fr}
     .elabs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -146,30 +171,42 @@
   <section class="stage" id="stage-1" role="tabpanel" aria-labelledby="tab-1" data-tone="pre">
     <p class="kicker">1 · Pretrain</p>
     <h2 tabindex="-1">Pretraining</h2>
-    <p class="thesis">Pretraining learns reusable features from a huge amount of data, mostly without human labels, so a new task needs far fewer labelled examples.</p>
-    <svg class="fig" id="p-arch" viewBox="0 0 430 100" role="img" aria-labelledby="p-arch-d"></svg>
-    <p class="sr" id="p-arch-d">Generic images feed an encoder, drawn in red. Its output, the representation, drawn in green, feeds a task head, drawn in blue.</p>
-    <p class="legend"><span><i style="border-color:#b3261e"></i>encoder</span><span><i style="border-color:#3f8f3a"></i>representation</span><span><i style="border-color:#176ca5"></i>head</span><span>Train with a head on generic images, then keep the encoder.</span></p>
+    <div class="lead">
+      <p class="thesis">Pretraining learns reusable features from a huge amount of data, mostly without human labels, so a new task needs far fewer labelled examples.</p>
+      <div>
+        <svg class="fig" id="p-arch" viewBox="0 0 430 100" role="img" aria-labelledby="p-arch-d"></svg>
+        <p class="sr" id="p-arch-d">Generic images feed an encoder, drawn in red. Its output, the representation, drawn in green, feeds a task head, drawn in blue. Train with a head on generic images, then keep the encoder.</p>
+        <p class="legend"><span><i style="border-color:#b3261e"></i>encoder</span><span><i style="border-color:#3f8f3a"></i>representation</span><span><i style="border-color:#176ca5"></i>head</span></p>
+      </div>
+    </div>
     <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · Targets</button><button type="button" data-part="B" aria-pressed="false">B · Data quality</button></div>
 
     <div class="part" data-part="A">
       <p class="problem">ImageNet required people to label about a million images. How could we use billions of images without asking people to label every one?</p>
-      <div class="trows" id="p-rows"></div>
-      <div class="meter"><span>Images with a target</span><span class="bar"><i id="p-m" style="width:8%"></i></span><span class="val" id="p-mv">about 1 million</span></div>
-      <div class="act"><button type="button" class="go" id="p-go">Let the images set the target</button><button type="button" class="again" id="p-reset" hidden>Start over</button></div>
-      <div class="changed wait" id="p-ch"><b>What changed</b><p>Press the button to see.</p></div>
+      <div class="bench">
+        <div class="ctl"><button type="button" class="go" id="p-go">Let the images set the target</button><button type="button" class="again" id="p-reset" hidden>Start over</button></div>
+        <div class="fig"><div class="trows" id="p-rows"></div></div>
+        <div class="res">
+          <div class="meter"><span>Images with a target</span><span class="bar"><i id="p-m" style="width:8%"></i></span><span class="val" id="p-mv">about 1 million</span></div>
+          <div class="changed wait" id="p-ch"><b>What changed</b><p>Press the button to see.</p></div>
+        </div>
+      </div>
       <details class="notes"><summary>Notes</summary><p>Two views is contrastive learning (SimCLR); hide patches is a masked autoencoder (2.3 S2). ImageNet: about a million human-labelled images; LAION-5B: billions of images with captions (2.3 S2).</p></details>
     </div>
 
     <div class="part" data-part="B" hidden>
       <p class="problem">This crawl is dominated by twelve copies of one deer photo, plus noise. The encoder learns from batches drawn from it.</p>
-      <div class="poolg" id="q-pool" role="img" aria-labelledby="q-pool-d"></div>
-      <p class="sr" id="q-pool-d"></p>
-      <p class="lbl">One batch of 8 the encoder sees: <b id="q-views"></b></p>
-      <div class="batch" id="q-batch" role="img" aria-labelledby="q-batch-d"></div>
-      <p class="sr" id="q-batch-d"></p>
-      <div class="act"><button type="button" class="go" id="q-go">Filter the pool</button><button type="button" class="again" id="q-reset" hidden>Start over</button></div>
-      <div class="changed wait" id="q-ch"><b>What changed</b><p>Press the button to see.</p></div>
+      <div class="bench">
+        <div class="ctl"><button type="button" class="go" id="q-go">Filter the pool</button><button type="button" class="again" id="q-reset" hidden>Start over</button></div>
+        <div class="fig">
+          <div class="poolg" id="q-pool" role="img" aria-labelledby="q-pool-d"></div>
+          <p class="sr" id="q-pool-d"></p>
+          <p class="lbl">One batch of 8 the encoder sees: <b id="q-views"></b></p>
+          <div class="batch" id="q-batch" role="img" aria-labelledby="q-batch-d"></div>
+          <p class="sr" id="q-batch-d"></p>
+        </div>
+        <div class="res"><div class="changed wait" id="q-ch"><b>What changed</b><p>Press the button to see.</p></div></div>
+      </div>
       <details class="notes"><summary>Notes</summary><p>The lecture's tools: oversample sources you trust, filter with heuristics such as upvotes, or score quality with a smaller model (2.3 S3). Removing near-copies is one such filter. What counts as noise depends on the task: memes are useless for a species detector, not for every model.</p></details>
     </div>
     <p class="sr" role="status" aria-live="polite" id="s1-status"></p>
@@ -183,30 +220,32 @@
 
     <div class="part" data-part="A">
       <p class="problem">A few hundred labelled photos. Which weights should they train?</p>
-      <div class="two">
-        <div><svg class="fig" id="t-net" viewBox="0 0 330 240" role="img" aria-labelledby="t-net-d"></svg><p class="sr" id="t-net-d"></p></div>
-        <div>
+      <div class="bench">
+        <div class="ctl"><div class="seg col" role="group" aria-label="How much to train" id="t-seg"><button type="button" data-m="probe" aria-pressed="false">Linear probe</button><button type="button" data-m="lora" aria-pressed="false">Low-rank adaptation</button><button type="button" data-m="full" aria-pressed="false">Full fine-tune</button></div></div>
+        <div class="fig"><svg class="fig" id="t-net" viewBox="0 0 330 240" role="img" aria-labelledby="t-net-d"></svg><p class="sr" id="t-net-d"></p></div>
+        <div class="res">
           <div class="wbar"><span class="lbl" style="margin:0">Weights trained</span><span class="bar"><i id="t-w" style="width:0"></i></span><span class="val" id="t-wv">·</span></div>
           <p class="readout" id="t-read">Pick a way to adapt the model.</p>
+          <div class="changed wait" id="t-ch"><b>What changed</b><p>Try all three.</p></div>
         </div>
       </div>
-      <div class="act"><div class="seg" role="group" aria-label="How much to train" id="t-seg"><button type="button" data-m="probe" aria-pressed="false">Linear probe</button><button type="button" data-m="lora" aria-pressed="false">Low-rank adaptation</button><button type="button" data-m="full" aria-pressed="false">Full fine-tune</button></div></div>
-      <div class="changed wait" id="t-ch"><b>What changed</b><p>Try all three.</p></div>
       <details class="notes"><summary>Notes</summary><p>2.3 S6: freezing the encoder saves compute when updating every weight would cost too much; full fine-tuning often does far better when there is enough data; low-rank adaptation works because the change in the weights is small. The bar uses a log scale. The low-rank count assumes rank 8 on 50 layers of width 512.</p></details>
     </div>
 
     <div class="part" data-part="B" hidden>
       <p class="problem">No one can say for sure what this is. Someone typed “bobcat” as its label. What should training push the detector toward?</p>
-      <div class="two">
-        <div><svg class="fig" id="r-photo" viewBox="0 0 200 130" role="img" aria-label="A blurry photo of a wild cat in fog, too blurred to tell a bobcat from a lynx."></svg></div>
-        <div>
-          <p class="lbl" style="margin:0 0 4px">Training signal</p>
+      <div class="bench">
+        <div class="ctl">
+          <p class="lbl" style="margin:0">Training signal</p>
           <div class="seg col" role="group" aria-label="Training signal" id="r-seg"><button type="button" data-r="label" aria-pressed="true">The typed label</button><button type="button" data-r="exact" aria-pressed="false">Reward: exact species name</button><button type="button" data-r="rubric" aria-pressed="false">Reward: rubric for unclear photos</button></div>
         </div>
+        <div class="fig">
+          <svg class="fig" id="r-photo" viewBox="0 0 200 130" role="img" aria-label="A blurry photo of a wild cat in fog, too blurred to tell a bobcat from a lynx."></svg>
+          <p class="lbl" id="r-what"></p>
+          <div class="resp" id="r-resp"></div>
+        </div>
+        <div class="res"><div class="changed wait" id="r-ch"><b>What changed</b><p>Try each training signal.</p></div></div>
       </div>
-      <p class="lbl" id="r-what"></p>
-      <div class="resp" id="r-resp"></div>
-      <div class="changed wait" id="r-ch"><b>What changed</b><p>Try each training signal.</p></div>
       <details class="notes"><summary>Notes</summary><p>Reinforcement learning trains on a score r(x, y) for the model's own answer y instead of a correct answer per example (2.3 S9). Who gives the score: a person (RLHF), a model applying a written rubric (RLAIF), or a program that checks the answer, as when code runs (RLVR). A species name has no automatic check. Ambiguous labels and “knowing what it doesn't know”: 2.3 S8.</p></details>
     </div>
     <p class="sr" role="status" aria-live="polite" id="s2-status"></p>
@@ -217,16 +256,16 @@
     <h2 tabindex="-1">Inference cost</h2>
     <p class="thesis">Training is paid once, but every prediction is paid again, so we shrink trained models by distilling or compressing them, giving up a little accuracy for a lot of cost.</p>
     <p class="illus">Illustrative numbers. The order of the three lines is not a general ranking.</p>
-    <div class="two wide1">
-      <div><svg class="fig" id="c-plot" viewBox="0 0 400 250" role="img" aria-labelledby="c-plot-d"></svg><p class="sr" id="c-plot-d"></p><div class="clines" id="c-lines" aria-hidden="true"></div></div>
-      <div>
+    <div class="bench top">
+      <div class="ctl"><button type="button" class="plain" data-m="distill" aria-pressed="false">Distill<small>a small student copies the teacher</small></button><button type="button" class="plain" data-m="prune" aria-pressed="false">Prune<small>remove selected weights</small></button><button type="button" class="plain" data-m="quantize" aria-pressed="false">Quantize<small>fewer bits per weight</small></button><button type="button" class="again" id="c-reset" hidden>Start over</button></div>
+      <div class="fig"><svg class="fig" id="c-plot" viewBox="0 0 400 250" role="img" aria-labelledby="c-plot-d"></svg><p class="sr" id="c-plot-d"></p><div class="clines" id="c-lines" aria-hidden="true"></div></div>
+      <div class="res">
         <svg class="fig" id="c-how" viewBox="0 0 240 120" role="img" aria-labelledby="c-how-d" style="border:1px solid var(--line);border-radius:6px"></svg>
         <p class="sr" id="c-how-d"></p>
         <p class="readout" id="c-read"></p>
+        <div class="changed wait" id="c-ch"><b>What changed</b><p>Press one of the three to shrink the model.</p></div>
       </div>
     </div>
-    <div class="act"><button type="button" class="plain" data-m="distill" aria-pressed="false">Distill<small>a small student copies the teacher</small></button><button type="button" class="plain" data-m="prune" aria-pressed="false">Prune<small>remove selected weights</small></button><button type="button" class="plain" data-m="quantize" aria-pressed="false">Quantize<small>fewer bits per weight</small></button><button type="button" class="again" id="c-reset" hidden>Start over</button></div>
-    <div class="changed wait" id="c-ch"><b>What changed</b><p>Press one of the three to shrink the model.</p></div>
     <details class="notes"><summary>Notes</summary><p>Every small model here is made from the trained large one, so its line starts higher: the large model's training plus the shrinking. The plot uses one shrinking cost for all three methods. Cost units are arbitrary (2.4 S1 to S3).</p></details>
     <p class="sr" role="status" aria-live="polite" id="s3-status"></p>
   </section>
@@ -239,21 +278,26 @@
 
     <div class="part" data-part="A">
       <p class="problem">Our detector's accuracy over 740 test frames: <b id="e-big"></b></p>
-      <p class="lbl">Simplified to four classes for this example. Hatched: frames the detector got wrong.</p>
-      <svg class="fig" id="e-bar" viewBox="0 0 700 92" role="img" aria-labelledby="e-bar-d"></svg>
-      <p class="sr" id="e-bar-d"></p>
-      <div class="elabs" id="e-labs" aria-hidden="true"></div>
-      <div class="act"><div class="seg" role="group" aria-label="Weighting"><button type="button" id="e-frame" aria-pressed="true">Weight every frame equally</button><button type="button" id="e-class" aria-pressed="false">Weight every class equally</button></div></div>
-      <div class="changed wait" id="e-ch"><b>What changed</b><p>Switch the weighting to see.</p></div>
+      <div class="bench">
+        <div class="ctl"><div class="seg col" role="group" aria-label="Weighting"><button type="button" id="e-frame" aria-pressed="true">Weight every frame equally</button><button type="button" id="e-class" aria-pressed="false">Weight every class equally</button></div></div>
+        <div class="fig">
+          <p class="lbl">Simplified to four classes for this example. Hatched: frames the detector got wrong.</p>
+          <svg class="fig" id="e-bar" viewBox="0 0 700 92" role="img" aria-labelledby="e-bar-d"></svg>
+          <p class="sr" id="e-bar-d"></p>
+          <div class="elabs" id="e-labs" aria-hidden="true"></div>
+        </div>
+        <div class="res"><div class="changed wait" id="e-ch"><b>What changed</b><p>Switch the weighting to see.</p></div></div>
+      </div>
       <details class="notes"><summary>Notes</summary><p>Weighting every class equally is class-average accuracy (2.5 S3). Here the empty class counts as a class. Averaging only the three animal species would give <span id="e-animal"></span>%.</p></details>
     </div>
 
     <div class="part" data-part="B" hidden>
       <p class="problem">“Our new augmentation beats the baseline by 4 points.” How much of that is the augmentation?</p>
-      <p class="illus">Illustrative reruns</p>
-      <div class="runs" id="f-runs"></div>
-      <div class="act"><button type="button" class="go" id="f-go">Rerun with the next control</button><button type="button" class="again" id="f-reset" hidden>Start over</button></div>
-      <div class="changed wait" id="f-ch"><b>What changed</b><p>Rerun the comparison to see.</p></div>
+      <div class="bench">
+        <div class="ctl"><button type="button" class="go" id="f-go">Rerun with the next control</button><button type="button" class="again" id="f-reset" hidden>Start over</button></div>
+        <div class="fig"><p class="illus">Illustrative reruns</p><div class="runs" id="f-runs"></div></div>
+        <div class="res"><div class="changed wait" id="f-ch"><b>What changed</b><p>Rerun the comparison to see.</p></div></div>
+      </div>
       <details class="notes"><summary>Notes</summary><p>2.5 S4: one widely cited loss function's gain came mostly from a stronger backbone than its baselines used. The lecture's checklist asks what could be controlled for, and whether the baseline got as much tuning. Each rerun here is a new experiment; its gap is not the previous gap minus a fixed amount.</p></details>
     </div>
     <p class="sr" role="status" aria-live="polite" id="s4-status"></p>
@@ -266,36 +310,45 @@
     <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · What changed</button><button type="button" data-part="B" aria-pressed="false">B · What we can do</button><button type="button" data-part="C" aria-pressed="false">C · Back to the question</button></div>
 
     <div class="part" data-part="A">
-      <div class="two">
-        <div>
+      <p class="problem">The same deer passes the new camera. What does the detector call it?</p>
+      <div class="bench even">
+        <div class="ctl">
+          <div class="seg" role="group" aria-label="Conditions at the new camera" id="d-seg"><button type="button" data-c="clear" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Clear</button><button type="button" data-c="fog" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h13M6 12h15M3 16h12M8 20h10"/></svg>Fog</button><button type="button" data-c="night" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></svg>Night</button><button type="button" data-c="snow" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg>Snow</button></div>
+          <button type="button" class="plain" id="d-mixbtn" aria-pressed="false">Use the new camera's species mix</button>
+        </div>
+        <div class="fig">
           <svg class="fig" id="d-frame" viewBox="0 0 200 130" role="img" aria-labelledby="d-frame-d" style="margin:0;border-radius:4px 4px 0 0"></svg>
           <p class="sr" id="d-frame-d"></p>
           <div class="stripc"><span id="d-time"></span><span id="d-temp"></span></div>
-          <div class="act" style="margin-top:4px"><div class="seg" role="group" aria-label="Conditions at the new camera" id="d-seg"><button type="button" data-c="clear" aria-pressed="true">Clear</button><button type="button" data-c="fog" aria-pressed="false">Fog</button><button type="button" data-c="night" aria-pressed="false">Night</button><button type="button" data-c="snow" aria-pressed="false">Snow</button></div></div>
-        </div>
-        <div>
-          <p class="answer" id="d-ans"></p>
-          <div class="pbars" id="d-bars"></div>
           <div class="mix" id="d-mix" aria-hidden="true"></div>
           <p class="sr" id="d-mix-d"></p>
-          <button type="button" class="plain" id="d-mixbtn" aria-pressed="false">Use the new camera's species mix</button>
+        </div>
+        <div class="res">
+          <p class="answer" id="d-ans"></p>
+          <div class="pbars" id="d-bars"></div>
+          <div class="changed wait" id="d-ch"><b>What changed</b><p>Change the conditions, then use the species mix.</p></div>
         </div>
       </div>
-      <div class="changed wait" id="d-ch"><b>What changed</b><p>Change the conditions, then use the species mix.</p></div>
       <details class="notes"><summary>Notes</summary><p>The training deer were mostly photographed in daylight, so daylight did part of the work of saying “deer”: a shortcut (2.5 S9). Covariate shift and subpopulation shift: 2.5 S10. The toy detector scores four features of the drawn frame against each class's training average, weighted by how common each class is.</p></details>
     </div>
 
     <div class="part" data-part="B" hidden>
-      <p class="problem">We saw three failures: the fog deer barely called, the night deer called coyote, the snow deer called empty. Each response aims at different ones.</p>
-      <div class="shifts" id="g-shifts"><div data-s="look">How each animal looks: fog, night, snow<span class="tag2"></span></div><div data-s="mix">How often each species appears: the species mix<span class="tag2"></span></div></div>
-      <div class="cards" id="g-cards">
-        <button type="button" class="card" data-g="collect" aria-pressed="false">Collect data from the new camera<small>Label frames from where the model will run.</small></button>
-        <button type="button" class="card" data-g="prior" aria-pressed="false">Use knowledge about the new location<small>A prior over which species live there.</small></button>
-        <button type="button" class="card" data-g="robust" aria-pressed="false">Train for robustness<small>Train against shifts you can write down in advance.</small></button>
-        <button type="button" class="card" data-g="look" aria-pressed="false">Look for failures first<small>Probe where the model breaks before trusting it.</small></button>
+      <div class="fails" aria-label="Three failures from part A"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h13M6 12h15M3 16h12M8 20h10"/></svg><span>Fog: deer barely called</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></svg><span>Night: deer called coyote</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg><span>Snow: deer called empty</span></div></div><p class="problem">Two shifts caused them. Which shift does each response cover?</p>
+      <div class="bench top">
+        <div class="ctl">
+          <div class="cards" id="g-cards">
+            <button type="button" class="card" data-g="collect" aria-pressed="false"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/></svg><span>Collect data from the new camera</span></button>
+            <button type="button" class="card" data-g="prior" aria-pressed="false"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Use knowledge about the new location</span></button>
+            <button type="button" class="card" data-g="robust" aria-pressed="false"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.3 12l2.6 2.6 4.8-5"/></svg><span>Train for robustness</span></button>
+            <button type="button" class="card" data-g="look" aria-pressed="false"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3l5.7 5.7"/></svg><span>Look for failures first</span></button>
+          </div>
+        </div>
+        <div class="fig">
+          <div class="shifts" id="g-shifts" style="margin-top:0"><div data-s="look"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>How each animal looks</span><span class="mini"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h13M6 12h15M3 16h12M8 20h10"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg></span><span class="tag2"></span></div><div data-s="mix"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3"/></svg><span>How often each species appears</span><span class="tag2"></span></div></div>
+          <p class="readout" id="g-read"></p>
+        </div>
+        <div class="res"><div class="changed wait" id="g-ch"><b>What changed</b><p>Press each response to see what it covers.</p></div></div>
       </div>
-      <p class="readout" id="g-read" style="margin-top:8px"></p>
-      <div class="changed wait" id="g-ch"><b>What changed</b><p>Press each response to see what it covers.</p></div>
     </div>
 
     <div class="part" data-part="C" hidden>
@@ -489,16 +542,16 @@
     $("d-mix-d").textContent="Species frequency in training: "+SP.map(function(k){return k+" "+mx.train[k]+"%"}).join(", ")+"."+(mixOn?" At the new camera: "+SP.map(function(k){return k+" "+mx["new"][k]+"%"}).join(", ")+". The detector now weighs classes by the new camera's mix.":"");
     $("d-mixbtn").setAttribute("aria-pressed",String(mixOn));$("d-mixbtn").textContent=mixOn?"Back to the training mix":"Use the new camera's species mix";
     var seen=Object.keys(dSeen).length>1;
-    if(seen&&mixOn)changed("d-ch","Two things shifted. Conditions change how each animal looks; the species mix changes how often each appears. Using the new mix turns the night call back to deer, but it cannot rescue the snow frame, where the animal's appearance is the problem.");
+    if(seen&&mixOn)changed("d-ch","Two things shifted: how each animal looks, and how often each species appears. The new mix turns the night call back to deer. It cannot rescue the snow frame, where appearance is the problem.");
     else unchanged("d-ch",seen?"Now use the new camera's species mix, and check the night and snow frames.":"Change the conditions, then use the species mix.")}
   Array.from($("d-seg").children).forEach(function(b){b.addEventListener("click",function(){cond=b.dataset.c;dSeen[cond]=true;Array.from($("d-seg").children).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});drawShift();var p=(mixOn?D.predsNew:D.preds)[cond],t=topOf(p);say("s5-status",b.textContent+": the model says "+t+", "+Math.round(p[t]*100)+" percent sure.")})});
   $("d-mixbtn").addEventListener("click",function(){mixOn=!mixOn;drawShift();var p=(mixOn?D.predsNew:D.preds)[cond],t=topOf(p);say("s5-status",(mixOn?"New camera's mix":"Training mix")+": the model says "+t+", "+Math.round(p[t]*100)+" percent sure.")});
   drawShift();
   var pn=Math.round(D.predsNew.night.deer*100);
-  var G={collect:{hit:["look","mix"],read:"Labelled frames from this camera would include its night deer and snow deer, and its own species mix, so they bear on all three failures. The cost is labelling at every new camera (2.5 S11)."},
-    prior:{hit:["mix"],read:"This is the change you made in part A: with the new mix, the night deer was called deer ("+pn+"%). The snow deer stayed empty, because a prior cannot change how an animal looks (2.5 S11)."},
-    robust:{hit:["look"],read:"Had we written down fog, night and snow in advance, we could have trained against them. Shifts nobody foresaw are not covered (2.5 S8, S11)."},
-    look:{hit:[],read:"This is how we found the three failures: by trying fog, night and snow before trusting the detector. It finds problems; it fixes none (2.5 S11)."}},gSeen={};
+  var G={collect:{hit:["look","mix"],read:"Frames from this camera show its fog, night and snow, and its species mix. The cost: labelling at every new camera (2.5 S11)."},
+    prior:{hit:["mix"],read:"Part A did this: the night deer became deer ("+pn+"%). Snow stayed empty; a prior cannot change how an animal looks (2.5 S11)."},
+    robust:{hit:["look"],read:"Covers fog, night and snow only if we wrote them down in advance. Unforeseen shifts are not covered (2.5 S8, S11)."},
+    look:{hit:[],read:"This is how we found the three failures. It finds problems; it fixes none (2.5 S11)."}},gSeen={};
   Array.from($("g-cards").children).forEach(function(b){b.addEventListener("click",function(){var g=b.dataset.g;gSeen[g]=true;Array.from($("g-cards").children).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
     Array.from($("g-shifts").children).forEach(function(d){var h=G[g].hit.indexOf(d.dataset.s)>=0;d.classList.toggle("hit",h);d.querySelector(".tag2").textContent=h?"covered":""});
     $("g-read").textContent=G[g].read;
@@ -514,7 +567,7 @@
     if(POS[n][1])setPart(k,POS[n][1]);
     $("prev").disabled=n===0;$("next").disabled=n===POS.length-1;$("pcount").textContent=(n+1)+" of "+POS.length;
     var nx=POS[n+1],lab=!nx?"Next":nx[0]!==k?"Next: "+NAMES[nx[0]]:"Next: "+nx[2];
-    $("next-label").textContent=window.innerWidth<640&&nx?(nx[0]!==k?NAMES[nx[0]]:"Part "+nx[1]):lab;
+    $("next-label").textContent=window.innerWidth<640&&nx?(nx[0]!==k?NAMES[nx[0]]:nx[2].replace(/^[A-Z] · /,"")):lab;
     $("next").setAttribute("aria-label",lab);
     if(focus)panels[k].querySelector("h2").focus()}
   function first(k){for(var i=0;i<POS.length;i++)if(POS[i][0]===k)return i}
