@@ -11,7 +11,7 @@
         --norm:#9a3d16;--norm-w:#fbebe3;--res:#245a7a;--res-w:#e4eef5;
         --fwd:#3f4d51;--bwd:#b3261e;--theta:#176ca5;--sel:#176ca5;--sel-w:#e3eef7;
         --c-lin:#5a676a;--c-relu:#b3261e;--c-kai:#176ca5;
-        --fs-s:12px;--fs-m:14px;--fs-b:16px;--fs-l:20px}
+        --fs-s:14px;--fs-m:16px;--fs-b:18px;--fs-l:22px}
   body{margin:0;padding:18px 16px 26px;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
   main{max-width:840px;margin:auto}
   button{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}
@@ -61,8 +61,8 @@
   #b-fig .f{fill:#f3dcae;stroke:#9a6a12}#b-fig .f.hl{fill:#f8c96b;stroke:var(--ink);stroke-width:2.5}
   #b-fig .loss{fill:#e5735f;stroke:#8f2a1c}
   #b-fig .th{fill:#2a9fd6;stroke:#0f5f86}
-  #b-fig .lbl{font-size:15px;fill:var(--ink)}#b-fig .lbl.it{font-family:Georgia,serif;font-style:italic}
-  #b-fig .small{font-size:12px;fill:var(--muted)}
+  #b-fig .lbl{font-size:var(--fs-m);fill:var(--ink)}#b-fig .lbl.it{font-family:Georgia,serif;font-style:italic}
+  #b-fig .small{font-size:var(--fs-s);fill:var(--muted)}
   #b-fig .ar{stroke:var(--fwd);stroke-width:1.8;fill:none}
   #b-fig .ar.off{stroke:#d7dddc}#b-fig .bw.off,#b-fig .bwt.off{opacity:0}
   #b-fig .bw .ar{stroke:var(--bwd)}
@@ -101,11 +101,11 @@
   /* slide 3 */
   #i-fig .ax{stroke:#9aa5a3;stroke-width:1}
   #i-fig .grid{stroke:#e6eae9;stroke-width:1}
-  #i-fig .tick{font-size:12px;fill:var(--muted)}
+  #i-fig .tick{font-size:var(--fs-s);fill:var(--muted)}
   #i-fig .ref{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
-  #i-fig .reflab{font-size:12px;fill:var(--ink);font-weight:700}
+  #i-fig .reflab{font-size:var(--fs-s);fill:var(--ink);font-weight:700}
   #i-fig .curve{fill:none;stroke-width:3.5}
-  #i-fig .off{font-size:12px;font-weight:700}
+  #i-fig .off{font-size:var(--fs-s);font-weight:700}
   .task{margin:0 0 10px;font:var(--fs-l)/1.32 Georgia,"Times New Roman",serif}
   .ictl{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:start;margin:4px 0 8px}
   .slider label{display:block;margin:0 0 2px;color:var(--muted);font-size:var(--fs-s);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
@@ -148,7 +148,7 @@
   #c-map{width:100%;height:auto;display:block;touch-action:none}
   #c-map .start{cursor:grab}#c-map .start:focus{outline:none}#c-map .start:focus-visible .ring{stroke:var(--ink);stroke-width:2.5}
   #c-map .leg{stroke-width:1.5;stroke-dasharray:4 3;fill:none}
-  #c-map .tick{font-size:11px;fill:var(--muted)}
+  #c-map .tick{font-size:var(--fs-m);fill:var(--muted)}
   .legend1{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 0;color:var(--muted);font-size:var(--fs-s)}
   .legend1 i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
   /* slide 4 */
@@ -156,15 +156,15 @@
   #n-fig .cell{fill:#fff;stroke:#b9c3c1;cursor:pointer}
   #n-fig .cell.in{fill:#f6c8a8;stroke:var(--norm)}
   #n-fig .cell.mark{fill:var(--norm);stroke:var(--ink);stroke-width:2}
-  #n-fig .lab{font-size:12px;fill:var(--muted)}
-  #n-fig .ttl{font-size:13px;font-weight:700;fill:var(--ink)}
+  #n-fig .lab{font-size:var(--fs-s);fill:var(--muted)}
+  #n-fig .ttl{font-size:var(--fs-m);font-weight:700;fill:var(--ink)}
   #n-fig:focus{outline:none}#n-fig:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .mshape{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
   /* slide 5 */
   .s5g{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
   #r-curve,#r-block{width:100%;height:auto;display:block}
   #r-block .bx{fill:#f3dcae;stroke:#9a6a12}#r-block .bt{font:italic 15px Georgia,serif;fill:var(--ink)}
-  #r-block .small{font-size:12px;fill:var(--muted)}
+  #r-block .small{font-size:var(--fs-s);fill:var(--muted)}
   #r-block .sc{fill:none;stroke:var(--res);stroke-width:3}
   /* story beats: each frame opens on short lines with small figures, then hands over to its activity */
   .intro{display:none}
@@ -190,6 +190,18 @@
     .verdict,.problem{font-size:var(--fs-b)}.step{font-size:var(--fs-s)}.wide{display:none}
     }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  .intro{display:block;margin:0 0 12px}
+  .intro-lines{gap:6px}
+  .intro .ln{opacity:1;transform:none;font:inherit}
+  .intro .ln.bridge{font-style:normal;color:inherit}
+  .update-rule{font-size:var(--fs-b)}
+  .update-options{font-size:var(--fs-b);margin-block:12px}
+  .update-options dt{font-weight:600}
+  .update-options dd{margin:0 0 10px}
+  #c-map{width:100%;display:block}
+  @media(max-width:460px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .diagram-scroll{max-width:100%;overflow-x:auto}
+  .diagram-scroll .fig{min-width:700px}
 </style>
 </head>
 <body>
@@ -198,61 +210,47 @@
   <h1>How a deep network turns a loss into an update</h1>
   <p class="question">How does a network turn a loss into an update, and what keeps that update useful in a deep stack?</p>
   <nav class="steps" role="tablist" aria-label="Five steps">
-    <button class="step" role="tab" id="tab-1" aria-controls="stage-1" data-tone="clip"><b>1</b>Clip</button>
-    <button class="step" role="tab" id="tab-2" aria-controls="stage-2" data-tone="back"><b>2</b>Backprop</button>
-    <button class="step" role="tab" id="tab-3" aria-controls="stage-3" data-tone="init"><b>3</b>Initialize</button>
-    <button class="step" role="tab" id="tab-4" aria-controls="stage-4" data-tone="norm"><b>4</b>Normalize</button>
-    <button class="step" role="tab" id="tab-5" aria-controls="stage-5" data-tone="res"><b>5</b>Shortcut</button>
+    <button class="step" role="tab" id="tab-1" aria-controls="stage-1" data-tone="clip"><b>1</b>Gradient descent</button>
+    <button class="step" role="tab" id="tab-2" aria-controls="stage-2" data-tone="back"><b>2</b>Computing the gradient</button>
+    <button class="step" role="tab" id="tab-3" aria-controls="stage-3" data-tone="init"><b>3</b>Weight initialization</button>
+    <button class="step" role="tab" id="tab-4" aria-controls="stage-4" data-tone="norm"><b>4</b>Activation normalization</button>
+    <button class="step" role="tab" id="tab-5" aria-controls="stage-5" data-tone="res"><b>5</b>Residual connections</button>
   </nav>
 
-  <!-- 1 · Clip -->
   <section class="stage" id="stage-1" role="tabpanel" aria-labelledby="tab-1" data-tone="clip">
-    <p class="kicker">1 · Clip<button type="button" class="replay" hidden>Replay the setup</button></p>
-    <h2 tabindex="-1">Gradient clipping</h2>
-    <div class="intro" aria-live="polite" data-go="Open the map"><div class="intro-lines">
-      <div class="ln"><p>Each step moves the parameters by −η∇<span class="var">J</span>, where η is the learning rate.</p><div class="fig" data-fig="step" aria-hidden="true"></div></div>
-      <div class="ln"><p>Where the loss is steep, ∇<span class="var">J</span> is large, and so is the step.</p><div class="fig" data-fig="steep" aria-hidden="true"></div></div>
-      <div class="ln"><p>Clipping limits each component of the gradient to ±<span class="var">m</span> before the step.</p><div class="fig" data-fig="box" aria-hidden="true"></div></div>
-      <p class="ln bridge">Start on a cliff edge, with η = 0.35 and m = 1.</p>
-    </div><button type="button" class="again intro-skip">Show all</button></div>
-    <p class="prompt">Take one step from the start point, then clip it.</p>
+    <h2 tabindex="-1">Gradient descent</h2>
+    <p class="prompt">The loss J(θ) depends on the parameters θ. Take a step opposite the gradient ∇J(θ), scaled by the learning rate η.</p>
+    <p class="update-rule">θ<sub>next</sub> = θ − η∇J(θ)</p>
     <div class="s1g">
+      <svg id="c-map" viewBox="0 0 360 235" role="img" aria-labelledby="c-map-desc"></svg>
       <div>
-        <svg id="c-map" viewBox="0 0 380 380" role="img" aria-labelledby="c-map-desc"></svg>
-        <p class="sr" id="c-map-desc"></p>
-        <div class="act" style="margin:6px 0 0"><button type="button" class="toggle" id="c-zoombtn" aria-pressed="false">Zoom in on the start point</button></div>
-        <p class="legend1"><span>darker: lower loss</span><span><i style="border-color:#b3261e"></i>step without clipping</span><span id="c-leg2" hidden><i style="border-color:#1b6d74"></i>clipped step</span></p>
-      </div>
-      <div>
-        <div class="mp" id="c-mp" hidden><div id="c-lines"></div></div>
-        <div class="act">
-          <button type="button" class="plain" id="c-step">Take one step</button>
-          <button type="button" class="go" id="c-clip" hidden>Clip each component to m = 1</button>
-          <button type="button" class="again" id="c-reset" hidden>Start over</button>
-        </div>
-        <p class="hint" id="c-hint" hidden>Drag the start point on the full map, or focus it and use the arrow keys, to try other places.</p>
+        <p id="c-map-desc">Loss contours for two parameters. Loss decreases toward the center.</p>
+        <button type="button" class="go" id="c-step" aria-pressed="false">Take one step</button>
+        <p id="c-result" role="status"></p>
+        <dl class="update-options">
+          <dt>Gradient clipping</dt><dd>Limit large gradient components before computing the step.</dd>
+          <dt>Momentum</dt><dd>Combine the previous update direction with the current gradient before stepping.</dd>
+        </dl>
+        <p class="changed" id="c-example" hidden></p>
       </div>
     </div>
-    <div class="changed" id="c-changed" hidden><b>What changed</b><p id="c-changed-t"></p></div>
-    <p class="sr" role="status" aria-live="polite" id="c-status"></p>
   </section>
 
   <!-- 2 · Backprop -->
   <section class="stage" id="stage-2" role="tabpanel" aria-labelledby="tab-2" data-tone="back" hidden>
-    <p class="kicker">2 · Backprop<button type="button" class="replay" hidden>Replay the setup</button></p>
-    <h2 tabindex="-1">Backpropagation</h2>
+        <h2 tabindex="-1">Backpropagation</h2>
     <div class="intro" aria-live="polite" data-go="Open the network"><div class="intro-lines">
-      <div class="ln"><p>Each layer computes <span class="var">Wx</span> + <span class="var">b</span>, with parameters θ = (<span class="var">W</span>, <span class="var">b</span>).</p><div class="fig" data-fig="layer" aria-hidden="true"></div></div>
-      <div class="ln"><p>The loss <span class="var">J</span> is one number at the end of the chain.</p><div class="fig" data-fig="chain" aria-hidden="true"></div></div>
-      <div class="ln"><p>Going back, each layer receives <span class="var">g</span>, the gradient of <span class="var">J</span> with respect to its output, written as a row.</p><div class="fig" data-fig="grow" aria-hidden="true"></div></div>
+      <div class="ln"><p>On this slide, follow one example through affine layers. The input is a column vector with no batch dimension. Each layer computes <span class="var">Wx</span> + <span class="var">b</span>, with parameters θ = (<span class="var">W</span>, <span class="var">b</span>).</p></div>
+      <div class="ln"><p>The loss <span class="var">J</span> is one number at the end of the chain.</p></div>
+      <div class="ln"><p>In the backward pass, each layer receives <span class="var">g</span>, the gradient of <span class="var">J</span> with respect to its output, written as a row.</p></div>
       <p class="ln bridge">How does J change if a weight in the middle changes?</p>
-    </div><button type="button" class="again intro-skip">Show all</button></div>
-    <p class="prompt">Run the network forward, then backward.</p>
+    </div></div>
+    <p class="prompt">Run the network forward first to see the shapes before tracing the gradient backward.</p>
 
-    <div class="figbar"><button type="button" class="toggle" id="b-shapes" aria-pressed="false">Show shapes</button></div>
-    <svg id="b-fig" class="fig" viewBox="0 0 700 256" role="img" aria-labelledby="b-fig-desc"></svg>
+    <div class="figbar"><button type="button" class="toggle" id="b-shapes" aria-pressed="true">Show shapes</button></div>
+    <div class="diagram-scroll" tabindex="0" role="region" aria-label="Network diagram"><svg id="b-fig" class="fig" viewBox="0 0 700 256" role="img" aria-labelledby="b-fig-desc"></svg></div>
     <p class="sr" id="b-fig-desc"></p>
-    <div class="ops" id="b-ops" hidden><span class="h">Forward pass</span><div id="b-lines"></div><div id="b-bsec" hidden><span class="h bh">Backward pass</span><div id="b-blines"></div></div></div>
+    <div class="ops shapes-on" id="b-ops" hidden><span class="h">Forward pass</span><div id="b-lines"></div><div id="b-bsec" hidden><span class="h bh">Backward pass</span><div id="b-blines"></div></div></div>
 
     <div class="act">
       <button type="button" class="plain" id="b-fwd">Forward</button>
@@ -261,7 +259,7 @@
     </div>
     <p class="verdict" id="b-verdict"></p>
 
-    <div class="changed" id="b-changed" hidden><b>What changed</b>
+    <div class="changed" id="b-changed" hidden>
       <p>One backward pass gives every layer its gradients. On the way back each layer multiplies <span class="var">g</span> by its <span class="var">W</span>, so the <span class="var">g</span> that reaches an early layer is a product of every <span class="var">W</span> after it.</p>
     </div>
     <p class="sr" role="status" aria-live="polite" id="b-status"></p>
@@ -269,17 +267,16 @@
 
   <!-- 3 · Initialize -->
   <section class="stage" id="stage-3" role="tabpanel" aria-labelledby="tab-3" data-tone="init" hidden>
-    <p class="kicker">3 · Initialize<button type="button" class="replay" hidden>Replay the setup</button></p>
-    <h2 tabindex="-1">Initialization</h2>
+        <h2 tabindex="-1">Initialization</h2>
     <div class="intro" aria-live="polite" data-go="Open the stack"><div class="intro-lines">
-      <div class="ln"><p>Going back, each layer multiplies <span class="var">g</span> by its <span class="var">W</span>.</p><div class="fig" data-fig="product" aria-hidden="true"></div></div>
-      <div class="ln"><p>So the starting weights decide how big <span class="var">g</span> is when it reaches the first layer.</p><div class="fig" data-fig="fade" aria-hidden="true"></div></div>
+      <div class="ln"><p>Going back, each layer multiplies <span class="var">g</span> by its <span class="var">W</span>.</p></div>
+      <div class="ln"><p>So the starting weights decide how big <span class="var">g</span> is when it reaches the first layer.</p></div>
       <div class="ln"><p>This stack has 20 layers of <span class="var">n</span> = 256 inputs. You choose Var(<span class="var">W</span>), the variance the starting weights are drawn with.</p></div>
       <p class="ln bridge">Keep g level from the output back to the first layer.</p>
-    </div><button type="button" class="again intro-skip">Show all</button></div>
+    </div></div>
     <p class="task" id="i-task"></p>
 
-    <svg id="i-fig" class="fig" viewBox="0 0 700 300" role="img" aria-labelledby="i-fig-desc"></svg>
+    <div class="diagram-scroll" tabindex="0" role="region" aria-label="Gradient scale plot"><svg id="i-fig" class="fig" viewBox="0 0 700 300" role="img" aria-labelledby="i-fig-desc"></svg></div>
     <p class="sr" id="i-fig-desc"></p>
 
     <div class="ictl">
@@ -310,7 +307,7 @@
       <button type="button" class="again" id="i-reset" hidden>Start over</button>
     </div>
     <p class="aside" id="i-aside" hidden>In the opener the multiplier was a slider. Here it is <span class="var">n</span> · Var(<span class="var">W</span>), and ReLU halves it.</p>
-    <div class="changed" id="i-changed" hidden><b>What changed</b>
+    <div class="changed" id="i-changed" hidden>
       <p>Both methods choose the starting variance so that each layer's multiplier is about 1, and the right choice depends on the activation. The lecture follows the signal forward; here we follow the gradient backward. Both give the same ½ in this equal-width network.</p>
     </div>
     <p class="note" id="i-note"></p>
@@ -319,14 +316,13 @@
 
   <!-- 4 · Normalize -->
   <section class="stage" id="stage-4" role="tabpanel" aria-labelledby="tab-4" data-tone="norm" hidden>
-    <p class="kicker">4 · Normalize<button type="button" class="replay" hidden>Replay the setup</button></p>
-    <h2 tabindex="-1">Normalization</h2>
+        <h2 tabindex="-1">Normalization</h2>
     <div class="intro" aria-live="polite" data-go="Open the tensor"><div class="intro-lines">
-      <div class="ln"><p>One learning rate has to suit every weight, so inputs are put on a common scale.</p><div class="fig" data-fig="scales" aria-hidden="true"></div></div>
-      <div class="ln"><p>Each layer's activations are the next layer's input, and their scale drifts as training proceeds.</p><div class="fig" data-fig="drift" aria-hidden="true"></div></div>
-      <div class="ln"><p>A normalization layer subtracts a mean and divides by a standard deviation, then rescales.</p><div class="fig" data-fig="norm" aria-hidden="true"></div></div>
+      <div class="ln"><p>One learning rate has to suit every weight, so inputs are put on a common scale.</p></div>
+      <div class="ln"><p>Each layer's activations are the next layer's input, and their scale drifts as training proceeds.</p></div>
+      <div class="ln"><p>A normalization layer subtracts a mean and divides by a standard deviation, then rescales.</p></div>
       <p class="ln bridge">Which values go into that mean?</p>
-    </div><button type="button" class="again intro-skip">Show all</button></div>
+    </div></div>
     <div class="act" style="margin-top:0"><div class="seg" id="n-kind" role="group" aria-label="Normalization"><button type="button" data-k="batch" aria-pressed="true">Batch norm</button><button type="button" data-k="layer" aria-pressed="false">Layer norm</button></div>
       <div class="seg small" id="n-view" role="group" aria-label="View"><button type="button" data-v="3d" aria-pressed="true">Block</button><button type="button" data-v="grid" aria-pressed="false">Image by image</button></div></div>
     <svg id="n-fig" viewBox="0 0 300 220" role="img" tabindex="0" aria-labelledby="n-fig-desc"></svg>
@@ -337,20 +333,19 @@
       <div class="line"><span class="lhs">mean</span><span class="rhs"><code id="n-code"></code></span></div>
       <div class="line"><span class="lhs">shape of mean</span><span class="rhs mshape" id="n-shape"></span></div>
     </div>
-    <div class="changed" id="n-changed" hidden><b>What changed</b><p>Both normalize the same way; they differ in the axes they average over. Batch norm averages over images and locations for one channel; layer norm averages over channels for one image and location.</p></div>
+    <div class="changed" id="n-changed" hidden><p>Both normalize the same way; they differ in the axes they average over. Batch norm averages over images and locations for one channel; layer norm averages over channels for one image and location.</p></div>
     <p class="sr" role="status" aria-live="polite" id="n-status"></p>
   </section>
 
   <!-- 5 · Shortcut -->
   <section class="stage" id="stage-5" role="tabpanel" aria-labelledby="tab-5" data-tone="res" hidden>
-    <p class="kicker">5 · Shortcut<button type="button" class="replay" hidden>Replay the setup</button></p>
-    <h2 tabindex="-1">Residual connections</h2>
+        <h2 tabindex="-1">Residual connections</h2>
     <div class="intro" aria-live="polite" data-go="Open the block"><div class="intro-lines">
-      <div class="ln"><p>Past about 20 to 30 layers, a deeper plain network does worse, even on its training data.</p><div class="fig" data-fig="degrade" aria-hidden="true"></div></div>
-      <div class="ln"><p>A deeper network could copy a shallower one if its extra layers passed their input straight through.</p><div class="fig" data-fig="copy" aria-hidden="true"></div></div>
+      <div class="ln"><p>Past about 20 to 30 layers, a deeper plain network does worse, even on its training data.</p></div>
+      <div class="ln"><p>A deeper network could copy a shallower one if its extra layers passed their input straight through.</p></div>
       <div class="ln"><p>In the lecture's example, training does not find that solution.</p></div>
       <p class="ln bridge">Try an added block whose weights are all zero.</p>
-    </div><button type="button" class="again intro-skip">Show all</button></div>
+    </div></div>
     <p class="prompt">Both weights stay zero. What output do you expect when we add the shortcut?</p>
     <div class="s5g">
       <div>
@@ -362,8 +357,8 @@
     <div class="act"><button type="button" class="go" id="r-add">Add the identity shortcut</button><button type="button" class="again" id="r-reset" hidden>Start over</button></div>
       </div>
     </div>
-    <div class="changed" id="r-changed" hidden><b>What changed</b><p>When the residual branch contributes zero, the block passes its input through unchanged, so a block that is not needed only has to learn F(x) = 0. On the backward pass, the shortcut also gives the gradient a direct path to the earlier block.</p>
-      <p>Across the page: backprop supplies the gradient, clipping limits each step, initialization sets the gradient's starting scale, normalization keeps inputs on scale, and shortcuts let added depth start from doing nothing.</p></div>
+    <div class="changed" id="r-changed" hidden><p>When the residual branch contributes zero, the block passes its input through unchanged, so a block that is not needed only has to learn F(x) = 0. On the backward pass, the shortcut also gives the gradient a direct path to the earlier block.</p>
+      <p>Across the page: backprop supplies the gradient for each descent step, initialization sets the gradient's starting scale, normalization keeps inputs on scale, and shortcuts let added depth start from doing nothing.</p></div>
     <p class="sr" role="status" aria-live="polite" id="r-status"></p>
   </section>
 
@@ -406,7 +401,7 @@
     dW1:{t:"∂J/∂W₁",d:"4×3",s:"x₀g₁: 4×1 · 1×3 = 4×3. Transposed to W₁'s 3×4 for the update.",b:1},
     db1:{t:"∂J/∂b₁",d:"1×3",s:"g₁ itself, a row. Transposed to b₁'s 3×1 for the update.",b:1}
   };
-  var B={stage:0,shapes:false,timer:[]};
+  var B={stage:0,shapes:true,timer:[]};
   var CELL=9;
   function dims(key){var d=Q[key].d;if(d==="scalar")return [1,1];var m=d.split("×");return [+m[0],+m[1]]}
   function kind(key){return key[0]==="d"?"d":(key[0]==="W"||key[0]==="b")?"W":key[0]==="g"?"g":"x"}
@@ -458,7 +453,7 @@
       arrow(fx-24,190,nextX+16,190,p,"ba");
       q(r[1],nextX,195,p);
       arrow(fx-6,208,fx-24,226,p,"ta");arrow(fx+6,208,fx+24,226,p,"ta");
-      [[r[2],-30,"∂J/∂W"],[r[4],32,"∂J/∂b"]].forEach(function(t){var dg=el("g",{"class":"q"},p);el("text",{x:fx+t[1],y:242,"text-anchor":"middle","class":"lbl it",style:"font-size:13px"},dg,t[2]+SUB[r[3]]);glyph(t[0],fx+t[1],252,dg);bNodes[t[0]]=dg});
+      [[r[2],-30,"∂J/∂W"],[r[4],32,"∂J/∂b"]].forEach(function(t){var dg=el("g",{"class":"q"},p);el("text",{x:fx+t[1],y:242,"text-anchor":"middle","class":"lbl it",style:"font-size:var(--fs-m)"},dg,t[2]+SUB[r[3]]);glyph(t[0],fx+t[1],252,dg);bNodes[t[0]]=dg});
     });
     B.fArrows=fArrows;B.bParts=bParts;
     bLayout();
@@ -498,7 +493,7 @@
     var parts=OPS[k].t.split(" = "),lhs=document.createElement("span");lhs.className="lhs";lhs.textContent=parts[0]+" =";d.appendChild(lhs);
     var rhs=document.createElement("span");rhs.className="rhs";
     parts.slice(1).forEach(function(q,i){var t=document.createElement("span");t.textContent=(i?"= ":"")+q;rhs.appendChild(t)});
-    if(OPS[k].g){var gq=document.createElement("span");gq.className="geq";gq.setAttribute("aria-hidden","true");eqRow(gq,OPS[k].g.map(function(p){return typeof p==="string"?p:p.concat([""])}));rhs.appendChild(gq)}
+    if(OPS[k].g){var shapes=OPS[k].g, eq=shapes.indexOf("=");var ordered=shapes.slice(eq+1).concat(["="],shapes.slice(0,eq));var gq=document.createElement("span");gq.className="geq";gq.setAttribute("aria-hidden","true");eqRow(gq,ordered.map(function(p){return typeof p==="string"?p:p.concat([""])}));rhs.appendChild(gq)}
     d.appendChild(rhs);
     $("b-lines").appendChild(d);
   }
@@ -515,7 +510,7 @@
     var w=document.createElement("span");w.className="who";w.textContent=o.who;d.appendChild(w);
     var box=document.createElement("span");box.className="chips";d.appendChild(box);
     o.chips.forEach(function(c){var ch=document.createElement("span");ch.className="chip "+c[0];var t=document.createElement("span");t.textContent=c[1];ch.appendChild(t);
-      if(c[2]){var gq=document.createElement("span");gq.className="geq";gq.setAttribute("aria-hidden","true");eqRow(gq,c[2].map(function(p){return typeof p==="string"?p:p.concat([""])}));ch.appendChild(gq)}
+      if(c[2]){var gq=document.createElement("span");gq.className="geq";gq.setAttribute("aria-hidden","true");var eq=c[2].indexOf("=");var ordered=c[2].slice(eq+1).concat(["="],c[2].slice(0,eq));eqRow(gq,ordered.map(function(p){return typeof p==="string"?p:p.concat([""])}));ch.appendChild(gq)}
       box.appendChild(ch)});
     $("b-blines").appendChild(d);
   }
@@ -630,102 +625,43 @@
   $("i-reset").addEventListener("click",function(){I=iFresh();$("i-c").value=I.ci;iRender();$("i-c").focus()});
   $("i-c").value=I.ci;iRender();
 
-  /* ---------- slide 1: clipping ---------- */
-  var CL={eta:0.35,m:1,k:10,start:[-2,1.6],st:0,dom:3,t:1,zoom:false};
-  function Jf(a,b){var o=Math.max(0,Math.abs(b)-1);return 0.1*(a-1)*(a-1)+0.5*b*b+CL.k*o*o*o}
-  function gJ(a,b){var o=Math.max(0,Math.abs(b)-1);return [0.2*(a-1),b+3*CL.k*(b<0?-1:1)*o*o]}
-  function clip(v){return Math.max(-CL.m,Math.min(CL.m,v))}
-  var MP={l:20,t:10,w:350,h:350};
-  /* the view: full map, or a window of half-width 0.7 centred on the start point */
-  function view(){return CL.zoom?{cx:CL.start[0],cy:CL.start[1],h:0.7}:{cx:0,cy:0,h:CL.dom}}
-  function mx(a){var v=view();return MP.l+(a-(v.cx-v.h))/(2*v.h)*MP.w}
-  function my(b){var v=view();return MP.t+((v.cy+v.h)-b)/(2*v.h)*MP.h}
-  function f2(v){return (v<0?"−":"")+Math.abs(v).toFixed(2)}
-  function fJ(v){return v<10?v.toFixed(2):v<1000?v.toFixed(1):v.toExponential(1)}
-  var LO=Math.log(Jf(1,0)+0.05),HI=Math.log(Jf(-3,3)+0.05);
-  function cDrawMap(){
-    var s=$("c-map");s.innerHTML="";var defs=el("defs",{},s);
-    [["cr","#b3261e"],["cc","#1b6d74"]].forEach(function(m){var mk=el("marker",{id:m[0],viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",fill:m[1]},mk)});
-    var cp=el("clipPath",{id:"cmap"},defs);el("rect",{x:MP.l,y:MP.t,width:MP.w,height:MP.h},cp);
-    CL.heat=el("g",{"clip-path":"url(#cmap)"},s);
-    el("rect",{x:MP.l,y:MP.t,width:MP.w,height:MP.h,fill:"none",stroke:"#9aa5a3"},s);
-    el("text",{x:MP.l+MP.w/2,y:MP.t+MP.h+16,"text-anchor":"middle","class":"tick"},s,"θ₁ →");
-    el("text",{x:10,y:MP.t+MP.h/2,"text-anchor":"middle","class":"tick",transform:"rotate(-90 10 "+(MP.t+MP.h/2)+")"},s,"θ₂ →");
-    var st=el("g",{"class":"start",tabindex:"0",role:"slider","aria-label":"Start point","aria-valuetext":""},s);CL.sg=st;
-    el("circle",{"class":"ring",cx:0,cy:0,r:9,fill:"none",stroke:"transparent"},st);el("circle",{cx:0,cy:0,r:4.5,fill:"#fff",stroke:"var(--ink)","stroke-width":2},st);
-    CL.layer=el("g",{"clip-path":"url(#cmap)","pointer-events":"none"},s);
-  }
-  function cHeat(){
-    var g=CL.heat;g.innerHTML="";var v=view(),N=CL.zoom?40:70,cw=MP.w/N;
-    for(var i=0;i<N;i++)for(var j=0;j<N;j++){var a=v.cx-v.h+(i+0.5)*2*v.h/N,b=v.cy+v.h-(j+0.5)*2*v.h/N,t=(Math.log(Jf(a,b)+0.05)-LO)/(HI-LO);t=Math.max(0,Math.min(1,t));
-      el("rect",{x:MP.l+i*cw,y:MP.t+j*cw,width:cw+0.4,height:cw+0.4,fill:"rgb("+Math.round(255-(1-t)*190)+","+Math.round(255-(1-t)*130)+","+Math.round(255-(1-t)*125)+")"},g)}
-    if(CL.zoom){var k=0.25;for(var q=Math.ceil((v.cx-v.h)/k)*k;q<=v.cx+v.h;q+=k)el("line",{x1:mx(q),x2:mx(q),y1:MP.t,y2:MP.t+MP.h,stroke:"rgba(255,255,255,.55)"},g);
-      for(var q=Math.ceil((v.cy-v.h)/k)*k;q<=v.cy+v.h;q+=k)el("line",{y1:my(q),y2:my(q),x1:MP.l,x2:MP.l+MP.w,stroke:"rgba(255,255,255,.55)"},g);
-      el("text",{x:MP.l+6,y:MP.t+MP.h-6,"class":"tick"},g,"zoomed in: grid 0.25")}
-    else{el("text",{x:MP.l+6,y:my(1.45),"class":"tick"},g,"cliff");el("text",{x:MP.l+6,y:my(-1.35),"class":"tick"},g,"cliff")}
-    CL.heatKey=(CL.zoom?"z":"f")+(CL.zoom?CL.start.join():"");
-  }
-  function seg(x1,y1,x2,y2,col,parent,o){return el("path",{d:"M"+x1+","+y1+" L"+x2+","+y2,stroke:col,"stroke-width":o&&o.w||2,"stroke-dasharray":o&&o.dash||null,opacity:o&&o.op!=null?o.op:1,fill:"none","marker-end":o&&o.mk?"url(#"+o.mk+")":null},parent)}
-  function cLine(l,r,dim){return '<div class="line'+(dim?" dim":"")+'"><span class="lhs">'+l+'</span><span class="rhs">'+r+'</span></div>'}
-  function cRender(){
-    var a=CL.start[0],b=CL.start[1],v=gJ(a,b),u=[-CL.eta*v[0],-CL.eta*v[1]],cv=[clip(v[0]),clip(v[1])],c=[-CL.eta*cv[0],-CL.eta*cv[1]];
-    var J0=Jf(a,b),Ju=Jf(a+u[0],b+u[1]),Jc=Jf(a+c[0],b+c[1]),hw=CL.eta*CL.m,t=CL.st>=2?CL.t:0;
-    var key=(CL.zoom?"z":"f")+(CL.zoom?CL.start.join():"");if(CL.heatKey!==key)cHeat();
-    CL.sg.setAttribute("transform","translate("+mx(a)+","+my(b)+")");CL.sg.setAttribute("aria-valuetext","θ₁ "+a.toFixed(1)+", θ₂ "+b.toFixed(1));
-    var L=CL.layer;L.innerHTML="";
-    if(CL.st>=2){el("rect",{x:mx(a-hw),y:my(b+hw),width:mx(a+hw)-mx(a-hw),height:my(b-hw)-my(b+hw),fill:"rgba(27,109,116,.08)",stroke:"#1b6d74","stroke-width":1.5,"stroke-dasharray":"4 3"},L);
-      if(CL.zoom)el("text",{x:mx(a+hw)+4,y:my(b+hw)+12,"class":"tick",style:"fill:#1b6d74;font:italic 13px Georgia,serif"},L,"±ηm")}
-    if(CL.st>=1){
-      var col=t>0?"#1b6d74":"#b3261e",hx=u[0]+(c[0]-u[0])*t,vy=u[1]+(c[1]-u[1])*t;
-      if(t>0)seg(mx(a),my(b),mx(a+u[0]),my(b+u[1]),"#b3261e",L,{w:2.5,op:0.3,mk:"cr"});
-      seg(mx(a),my(b),mx(a+hx),my(b),col,L,{dash:"5 3"});
-      seg(mx(a+hx),my(b),mx(a+hx),my(b+vy),col,L,{dash:"5 3"});
-      if(t===0||t>=1)seg(mx(a),my(b),mx(a+(t>=1?c[0]:u[0])),my(b+(t>=1?c[1]:u[1])),t>=1?"#1b6d74":"#b3261e",L,{w:3,mk:t>=1?"cc":"cr"});
-      if(CL.zoom){
-        el("text",{x:(mx(a)+mx(a+hx))/2,y:my(b)+(vy<0?-8:16),"text-anchor":"middle",style:"font:italic 13px Georgia,serif;fill:var(--ink)"},L,f2(hx));
-        var y2=Math.max(MP.t+14,Math.min(MP.t+MP.h-20,(my(b)+Math.max(MP.t-40,Math.min(MP.t+MP.h+40,my(b+vy))))/2));
-        el("text",{x:mx(a+hx)+(hx<0?10:-10),y:y2,"text-anchor":hx<0?"start":"end",style:"font:italic 13px Georgia,serif;fill:var(--ink)"},L,f2(vy));
-      }
-    }
-    var off=Math.abs(a+u[0])>CL.dom||Math.abs(b+u[1])>CL.dom;
-    var h="";
-    if(CL.st>=1){h+=cLine("gradient","∇J = ("+f2(v[0])+", "+f2(v[1])+")");h+=cLine("loss, one step","J: "+fJ(J0)+" → "+fJ(Ju)+(off?" (off the map)":""),CL.st>=2)}
-    if(CL.st>=2)h+=cLine("loss, clipped","J: "+fJ(J0)+" → "+fJ(Jc));
-    $("c-lines").innerHTML=h;
-    var sh=[u[0]!==c[0],u[1]!==c[1]],ct;
-    if(!sh[0]&&!sh[1])ct="Both gradient components are within the limit, so the two steps land together.";
-    else if(sh[0]&&sh[1])ct="Clipping shortens both components of the step. Each coordinate can move by at most ηm = "+hw.toFixed(2)+" in one step.";
-    else ct="Clipping shortens the "+(sh[1]?"vertical":"horizontal")+" step. Both arrows still move the same distance "+(sh[1]?"horizontally":"vertically")+". Each coordinate can move by at most ηm = "+hw.toFixed(2)+" in one step.";
-    $("c-changed-t").textContent=ct;
-    $("c-mp").hidden=CL.st<1;
-    $("c-step").hidden=CL.st>=1;$("c-clip").hidden=CL.st!==1;$("c-reset").hidden=CL.st<1;$("c-hint").hidden=CL.st<2;$("c-changed").hidden=CL.st<2;$("c-leg2").hidden=CL.st<2;
-    $("c-zoombtn").setAttribute("aria-pressed",String(CL.zoom));
-    var d=(CL.zoom?"Zoomed in on the start point. ":"Heat map of the loss over two parameters, with cliffs above θ₂ = 1 and below θ₂ = −1. ")+"Start point at θ₁ "+a.toFixed(1)+", θ₂ "+b.toFixed(1)+", loss "+fJ(J0)+".";
-    if(CL.st>=1)d+=" The step is a horizontal leg of "+f2(u[0])+" plus a vertical leg of "+f2(u[1])+"; the loss becomes "+fJ(Ju)+".";
-    if(CL.st>=2)d+=" A square of half-width ηm = "+hw.toFixed(2)+" surrounds the start point. Clipping cuts each leg at its edge: the legs become "+f2(c[0])+" and "+f2(c[1])+", and the loss becomes "+fJ(Jc)+".";
-    $("c-map-desc").textContent=d;
-    return {J0:J0,Ju:Ju,Jc:Jc,u:u,c:c};
-  }
-  function cAnimate(){
-    if(reduce){CL.t=1;cSay();return}
-    var t0=null;CL.t=0;
-    function frame(ts){if(t0===null)t0=ts;var k=Math.max(0,Math.min(1,(ts-t0)/800));CL.t=k<1?k*k*(3-2*k):1;cRender();if(k<1)requestAnimationFrame(frame);else cSay()}
-    requestAnimationFrame(frame);
-  }
-  function cSay(){var r=cRender();say("c-status",CL.st>=2?"Without clipping the loss goes from "+fJ(r.J0)+" to "+fJ(r.Ju)+". Clipped, it goes to "+fJ(r.Jc)+".":"One step: the loss goes from "+fJ(r.J0)+" to "+fJ(r.Ju)+".")}
-  function cMove(a,b){CL.start=[Math.max(-2.9,Math.min(2.9,a)),Math.max(-2.9,Math.min(2.9,b))];cRender()}
-  cDrawMap();cRender();
-  $("c-step").addEventListener("click",function(){CL.st=1;cSay();$("c-clip").focus()});
-  $("c-clip").addEventListener("click",function(){CL.st=2;cAnimate();$("c-reset").focus()});
-  $("c-reset").addEventListener("click",function(){CL.st=0;CL.t=1;CL.start=[-2,1.6];cRender();$("c-step").focus()});
-  $("c-zoombtn").addEventListener("click",function(){CL.zoom=!CL.zoom;cRender();say("c-status",CL.zoom?"Zoomed in on the start point.":"Full map.")});
-  (function(){var drag=false,s=$("c-map");
-    function pt(e){var r=s.getBoundingClientRect(),x=(e.clientX-r.left)*380/r.width,y=(e.clientY-r.top)*380/r.height,v=view();return [v.cx-v.h+(x-MP.l)/MP.w*2*v.h,v.cy+v.h-(y-MP.t)/MP.h*2*v.h]}
-    CL.sg.addEventListener("pointerdown",function(e){if(CL.zoom)return;drag=true;s.setPointerCapture(e.pointerId);e.preventDefault()});
-    s.addEventListener("pointermove",function(e){if(!drag)return;var p=pt(e);cMove(Math.round(p[0]*10)/10,Math.round(p[1]*10)/10)});
-    s.addEventListener("pointerup",function(){if(drag){drag=false;cSay()}});
-    CL.sg.addEventListener("keydown",function(e){var d={ArrowLeft:[-0.1,0],ArrowRight:[0.1,0],ArrowUp:[0,0.1],ArrowDown:[0,-0.1]}[e.key];if(!d)return;e.preventDefault();cMove(Math.round((CL.start[0]+d[0])*10)/10,Math.round((CL.start[1]+d[1])*10)/10);cSay()});
-  })();
+  /* One gradient descent step on J(a,b) = (a² + 4b²) / 2. */
+  var map=$("c-map"), start=[-2.5,1.7], eta=0.2;
+  function mapX(a){return 180+40*a}
+  function mapY(b){return 117-45*b}
+  function loss(p){return (p[0]**2+4*p[1]**2)/2}
+  [0.5,2,4.5,8,12.5].reverse().forEach(function(level,i){
+    var radius=Math.sqrt(2*level);
+    el("ellipse",{cx:180,cy:117,rx:40*radius,ry:45*radius/2,
+      fill:["#f2f5f6","#e9eff0","#dce7e9","#c9dce0","#b3ced3"][i],stroke:"#71868a"},map);
+  });
+  el("circle",{cx:mapX(start[0]),cy:mapY(start[1]),r:5,fill:"#25363a"},map);
+  var stepMarker=el("marker",{id:"step-arrow",viewBox:"0 0 10 10",refX:9,refY:5,
+    markerWidth:6,markerHeight:6,orient:"auto"},el("defs",{},map));
+  el("path",{d:"M0 0L10 5L0 10Z",fill:"#1b6d74"},stepMarker);
+  var stepArrow=el("line",{stroke:"#1b6d74","stroke-width":3,"marker-end":"url(#step-arrow)"},map);
+  $("c-step").addEventListener("click",function(){
+    var active=this.getAttribute("aria-pressed")==="true";
+    this.setAttribute("aria-pressed",String(!active));
+    this.textContent=active?"Take one step":"Reset the step";
+    $("c-example").hidden=active;
+    if(active){stepArrow.removeAttribute("x1");stepArrow.setAttribute("visibility","hidden");$("c-result").textContent="";return}
+    var gradient=[start[0],4*start[1]];
+    var delta=gradient.map(function(g){return -eta*g});
+    var end=start.map(function(value,i){return value+delta[i]});
+    stepArrow.setAttribute("x1",mapX(start[0]));
+    stepArrow.setAttribute("y1",mapY(start[1]));
+    stepArrow.setAttribute("x2",mapX(end[0]));
+    stepArrow.setAttribute("y2",mapY(end[1]));
+    stepArrow.setAttribute("visibility","visible");
+    function vector(values){return "("+values.map(function(v){return v.toFixed(2)}).join(", ")+")"}
+    $("c-result").textContent="Gradient "+vector(gradient)+" × −"+eta+" gives the step "+vector(delta)+". The loss falls from "+loss(start).toFixed(2)+" to "+loss(end).toFixed(2)+".";
+    var clipped=gradient.map(function(g){return -eta*Math.max(-3,Math.min(3,g))});
+    var previousStep=[0.625,-0.3];
+    var momentum=delta.map(function(v,i){return v+0.5*previousStep[i]});
+    $("c-example").textContent="With components clipped to ±3, the step is "+vector(clipped)+
+      ". With momentum, adding half the previous step "+vector(previousStep)+" gives "+vector(momentum)+".";
+  });
 
   /* ---------- slide 4: normalization ---------- */
   var NM={N:3,C:4,H:2,W:3,kind:"batch",view:"3d",mark:[0,1,2],seen:{batch:true}};
@@ -743,7 +679,7 @@
     el("text",{x:NG.x0-30,y:NG.y0+NM.C*NC/2,"text-anchor":"middle","class":"lab",transform:"rotate(-90 "+(NG.x0-30)+" "+(NG.y0+NM.C*NC/2)+")"},s,"channel");
     el("text",{x:NG.x0+(NM.N*(gw+NG.gap)-NG.gap)/2,y:NG.y0+NM.C*NC+18,"text-anchor":"middle","class":"lab"},s,"each row: the "+HW+" locations (H × W = "+NM.H+" × "+NM.W+") of one channel");
   }
-  /* Tade's block: C across the front, H,W (flattened) down, N back in depth. The front face is image 1. */
+  /* C across the front, H,W (flattened) down, N back in depth. The front face is image 1. */
   function nDraw3D(){
     var s=$("n-fig");s.innerHTML="";var HW=NM.H*NM.W,S=24,dx=18,dy=-13,ox=40,oy=30+(NM.N)*13;
     function cls(n,c,p){return "cell"+(nIn(n,c,p)?" in":"")+((n===NM.mark[0]&&c===NM.mark[1]&&p===NM.mark[2])?" mark":"")}
@@ -828,46 +764,13 @@
   $("r-reset").addEventListener("click",function(){RS.on=false;rRender();$("r-add").focus()});
 
   /* ---------- story beats ---------- */
-  var FIG={
-    step:'<circle cx="30" cy="62" r="5" fill="#fff" stroke="#1d292b" stroke-width="2"/><path d="M34 59 L128 22" stroke="#b3261e" stroke-width="3" marker-end="url(#fa1)"/><text x="98" y="58" class="t">−η∇J</text>',
-    steep:'<path d="M6 74 C40 74 70 72 96 60 C116 50 126 30 132 6" fill="none" stroke="#1d292b" stroke-width="2"/><circle cx="124" cy="38" r="5" fill="#fff" stroke="#1d292b" stroke-width="2"/><path d="M119 40 L14 52" stroke="#b3261e" stroke-width="3" marker-end="url(#fa1)"/><text x="140" y="20" class="t">steep</text>',
-    box:'<rect x="50" y="18" width="56" height="56" fill="rgba(27,109,116,.08)" stroke="#1b6d74" stroke-dasharray="5 3"/><path d="M78 46 L86 74" stroke="#1b6d74" stroke-width="3" marker-end="url(#fa2)"/><path d="M86 74 L96 84" stroke="#b3261e" stroke-width="2" opacity=".35"/><text x="112" y="30" class="t" style="fill:#1b6d74">±m</text>',
-    layer:'<path d="M6 46 L38 46" stroke="#3f4d51" stroke-width="2" marker-end="url(#fa3)"/><text x="6" y="38" class="t">x</text><rect x="42" y="30" width="44" height="32" rx="3" fill="#f3dcae" stroke="#9a6a12"/><text x="64" y="51" text-anchor="middle" class="t">f</text><path d="M90 46 L122 46" stroke="#3f4d51" stroke-width="2" marker-end="url(#fa3)"/><text x="126" y="51" class="t">Wx+b</text><rect x="40" y="70" width="22" height="16" rx="2" fill="#2a9fd6"/><rect x="66" y="70" width="22" height="16" rx="2" fill="#2a9fd6"/><text x="51" y="82" text-anchor="middle" class="t" style="fill:#fff;font-size:11px">W</text><text x="77" y="82" text-anchor="middle" class="t" style="fill:#fff;font-size:11px">b</text>',
-    chain:'<rect x="6" y="32" width="26" height="24" rx="3" fill="#f3dcae" stroke="#9a6a12"/><rect x="44" y="32" width="26" height="24" rx="3" fill="#f3dcae" stroke="#9a6a12"/><rect x="82" y="32" width="26" height="24" rx="3" fill="#f3dcae" stroke="#9a6a12"/><rect x="120" y="32" width="22" height="24" rx="3" fill="#e5735f" stroke="#8f2a1c"/><path d="M32 44 L42 44 M70 44 L80 44 M108 44 L118 44 M142 44 L152 44" stroke="#3f4d51" stroke-width="2"/><text x="156" y="50" class="t">J</text>',
-    grow:'<path d="M150 46 L20 46" stroke="#b3261e" stroke-width="3" marker-end="url(#fa1)"/><g transform="translate(58,58)"><rect width="12" height="12" fill="#f8d3cf" stroke="#b3261e"/><rect x="12" width="12" height="12" fill="#f8d3cf" stroke="#b3261e"/><rect x="24" width="12" height="12" fill="#f8d3cf" stroke="#b3261e"/></g><text x="96" y="38" class="t">g</text>',
-    product:'<text x="4" y="52" class="t" style="font-size:17px">g · W₃ · W₂ · W₁</text><path d="M156 66 L14 66" stroke="#b3261e" stroke-width="2" marker-end="url(#fa1)"/>',
-    fade:'<rect x="128" y="14" width="18" height="60" fill="#f8d3cf" stroke="#b3261e"/><rect x="96" y="44" width="18" height="30" fill="#f8d3cf" stroke="#b3261e"/><rect x="64" y="60" width="18" height="14" fill="#f8d3cf" stroke="#b3261e"/><rect x="32" y="69" width="18" height="5" fill="#f8d3cf" stroke="#b3261e"/><text x="2" y="88" class="t" style="font-size:11px">first layer</text><text x="118" y="88" class="t" style="font-size:11px">output</text>',
-    scales:'<path d="M10 30 L150 30" stroke="#9a3d16" stroke-width="4"/><path d="M10 50 L40 50" stroke="#9a3d16" stroke-width="4"/><text x="8" y="22" class="t" style="font-size:11px">two inputs, different scales</text><path d="M10 72 L70 72 M10 82 L70 82" stroke="#9a3d16" stroke-width="4"/><text x="80" y="80" class="t" style="font-size:11px">common scale</text>',
-    drift:'<path d="M10 74 C30 74 34 34 50 34 C66 34 70 74 90 74" fill="none" stroke="#9a3d16" stroke-width="2"/><path d="M60 74 C90 74 100 48 120 48 C140 48 150 74 168 74" fill="none" stroke="#9a3d16" stroke-width="2" stroke-dasharray="5 3"/><text x="34" y="26" class="t" style="font-size:11px">early</text><text x="108" y="40" class="t" style="font-size:11px">later</text>',
-    norm:'<path d="M30 74 C55 74 62 28 85 28 C108 28 115 74 140 74" fill="none" stroke="#9a3d16" stroke-width="2"/><path d="M85 22 L85 80" stroke="#1d292b" stroke-dasharray="3 3"/><text x="89" y="88" class="t" style="font-size:11px">mean 0</text>',
-    degrade:'<path d="M14 8 L14 80 L166 80" fill="none" stroke="#9aa5a3"/><path d="M18 12 C40 60 70 62 90 62 C110 62 130 40 160 24" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="7 4"/><text x="90" y="92" text-anchor="middle" class="t" style="font-size:11px">depth →</text><text x="6" y="50" class="t" style="font-size:11px" transform="rotate(-90 6 50)">error</text>',
-    copy:'<rect x="8" y="10" width="40" height="16" rx="2" fill="#f3dcae" stroke="#9a6a12"/><rect x="8" y="30" width="40" height="16" rx="2" fill="#f3dcae" stroke="#9a6a12"/><text x="58" y="34" class="t">=</text><rect x="80" y="10" width="40" height="16" rx="2" fill="#f3dcae" stroke="#9a6a12"/><rect x="80" y="30" width="40" height="16" rx="2" fill="#f3dcae" stroke="#9a6a12"/><rect x="80" y="50" width="40" height="16" rx="2" fill="#fff" stroke="#245a7a" stroke-dasharray="4 2"/><rect x="80" y="70" width="40" height="16" rx="2" fill="#fff" stroke="#245a7a" stroke-dasharray="4 2"/><text x="126" y="72" class="t" style="font-size:11px;fill:#245a7a">pass</text><text x="126" y="84" class="t" style="font-size:11px;fill:#245a7a">through</text>'
-  };
-  var MK='<defs><marker id="fa1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fa2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b6d74"/></marker><marker id="fa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4d51"/></marker></defs><style>.t{font:italic 15px Georgia,serif;fill:#1d292b}</style>';
-  Array.from(document.querySelectorAll(".intro .fig")).forEach(function(f){f.innerHTML='<svg viewBox="0 0 180 96">'+MK+(FIG[f.dataset.fig]||"")+'</svg>'});
-  var ANIM=!/[?&]anim=0/.test(location.search),STAGGER=900,played={},itimers=[];
-  function sec(k){return document.querySelectorAll(".stage")[k]}
-  function iClear(){itimers.forEach(clearTimeout);itimers=[]}
-  function introBtn(k,done){var b=sec(k).querySelector(".intro-skip");b.textContent=done?sec(k).querySelector(".intro").dataset.go:"Show all";b.className=done?"go intro-skip":"again intro-skip";sec(k).classList.toggle("told",!!done)}
-  function showAll(k){iClear();sec(k).querySelectorAll(".intro .ln").forEach(function(l){l.classList.add("on")});introBtn(k,true)}
-  function playIntro(k){var s=sec(k),ls=Array.from(s.querySelectorAll(".intro .ln"));iClear();s.classList.remove("revealed");s.classList.add("playing");s.querySelector(".replay").hidden=true;
-    if(reduce){showAll(k);return}introBtn(k,false);ls.forEach(function(l,i){l.classList.remove("on");itimers.push(setTimeout(function(){l.classList.add("on");if(i===ls.length-1)introBtn(k,true)},250+i*STAGGER))})}
-  function endIntro(k,animate){iClear();var s=sec(k);s.classList.remove("playing");s.classList.toggle("revealed",!!animate);s.querySelectorAll(".intro .ln").forEach(function(l){l.classList.add("on")});s.querySelector(".replay").hidden=false;played[k]=true}
-  function leaveIntro(k){iClear();var s=sec(k);if(s&&s.classList.contains("playing")){s.classList.remove("playing");played[k]=false}}
-  function enterFrame(k){if(!ANIM){endIntro(k,false);return}if(!played[k])playIntro(k)}
-  Array.from(document.querySelectorAll(".stage")).forEach(function(s,k){
-    s.querySelector(".intro-skip").addEventListener("click",function(){if(!s.classList.contains("told")){showAll(k);s.querySelector(".intro-skip").focus();return}endIntro(k,true);s.querySelector("h2").focus()});
-    s.querySelector(".replay").addEventListener("click",function(){playIntro(k);s.querySelector(".intro-skip").focus()});
-  });
-
   /* ---------- tabs and pager ---------- */
   var tabs=Array.from(document.querySelectorAll(".step")),panels=Array.from(document.querySelectorAll(".stage")),cur=0;
-  var NAMES=["Clip","Backprop","Initialize","Normalize","Shortcut"];
-  function show(i,focus){if(typeof cur==="number"&&cur!==i)leaveIntro(cur);cur=i;tabs.forEach(function(t,n){t.setAttribute("aria-selected",String(n===i));t.tabIndex=n===i?0:-1});panels.forEach(function(p,n){p.hidden=n!==i});
+  var NAMES=["Gradient descent","Computing the gradient","Weight initialization","Activation normalization","Residual connections"];
+  function show(i,focus){cur=i;tabs.forEach(function(t,n){t.setAttribute("aria-selected",String(n===i));t.tabIndex=n===i?0:-1});panels.forEach(function(p,n){p.hidden=n!==i});
     $("prev").disabled=i===0;$("next").disabled=i===tabs.length-1;$("pcount").textContent=(i+1)+" of "+tabs.length;
     $("next-label").textContent=i<tabs.length-1?"Next: "+NAMES[i+1]:"Next";
-    enterFrame(i);
-    if(focus)panels[i].querySelector(sec(i).classList.contains("playing")?".intro-skip":"h2").focus()}
+    if(focus)panels[i].querySelector("h2").focus()}
   tabs.forEach(function(t,i){t.addEventListener("click",function(){show(i,false)});t.addEventListener("keydown",function(e){var j=null;if(e.key==="ArrowRight")j=(i+1)%tabs.length;if(e.key==="ArrowLeft")j=(i+tabs.length-1)%tabs.length;if(e.key==="Home")j=0;if(e.key==="End")j=tabs.length-1;if(j!==null){e.preventDefault();show(j,false);tabs[j].focus()}})});
   $("prev").addEventListener("click",function(){if(cur>0)show(cur-1,true)});
   $("next").addEventListener("click",function(){if(cur<tabs.length-1)show(cur+1,true)});

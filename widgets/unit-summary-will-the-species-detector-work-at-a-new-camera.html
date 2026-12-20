@@ -31,6 +31,7 @@
   .thesis{margin:0 0 12px;color:var(--muted);font:italic var(--fs-b)/1.42 Georgia,serif}
   .problem{margin:0 0 8px;font:var(--fs-l)/1.32 Georgia,"Times New Roman",serif}
   .lbl{margin:2px 0 8px;color:var(--muted);font-size:var(--fs-m)}
+  .cap{margin:4px 0 0;color:var(--muted);font:italic var(--fs-m)/1.35 Georgia,serif}
   .illus{display:inline-block;margin:0 0 6px;padding:1px 8px;border:1px dashed var(--muted);border-radius:10px;color:var(--muted);font-size:var(--fs-s)}
   .fig{width:100%;height:auto;display:block;margin:0 0 6px}
   .changed{margin:8px 0 6px;padding:12px 14px;border-left:5px solid var(--tone);background:var(--wash);font:var(--fs-b)/1.42 Georgia,"Times New Roman",serif}
@@ -138,7 +139,6 @@
   .bench.top .plain{flex:1 1 150px;padding:4px 10px}
   .trows .trow{grid-template-columns:8em minmax(0,1fr);gap:2px 10px;padding:5px 8px}.trows .trow .te{grid-column:1/-1}
   .trows .th{width:60px;height:39px}
-  #c-how{max-width:240px}
   .bench>.fig{grid-area:fig;min-width:0}.bench>.ctl{grid-area:ctl;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}.bench>.res{grid-area:res;min-width:0}
   .bench .changed{margin-top:4px}.bench .act{margin:0}
   .ctl .cards{grid-template-columns:1fr}.ctl .card{min-height:0}
@@ -159,9 +159,45 @@
     .meter{grid-template-columns:7em minmax(0,1fr) 7em}
     .pager button{padding:8px 10px;font-size:var(--fs-m)}
     .know{font-size:var(--fs-m)}
-    #c-how{max-width:260px}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  .go.undo{background:#fff;color:var(--tone)}.go.undo::before{content:"↶ " / ""}
+  /* 1A: target rows are the controls */
+  .trows button.trow{width:100%;background:#fff;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+  .trows button.trow[aria-pressed="true"]{border:2px solid var(--tone);background:var(--wash)}
+  .trow .te{display:block}.trow .tt{display:block;grid-column:1/-1;margin:0;font-size:var(--fs-m)}.trow .tt b{color:var(--tone)}
+  .tgt{outline:3px solid var(--tone);outline-offset:2px;border-radius:3px}
+  .logm{display:block;width:100%;height:auto;margin:2px 0 4px}
+  .logv{margin:0 0 6px;font:var(--fs-b)/1.35 Georgia,serif}
+  /* 2A, 3: rows that stay */
+  .rows{display:grid;gap:6px;margin:4px 0 6px}
+  .rows .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.2em;gap:4px 10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:var(--fs-m)}
+  .rows .row.cur{border:2px solid var(--tone);background:var(--wash)}
+  .rows .bar{height:14px;background:#eef1f0;border-radius:3px;overflow:hidden}.rows .bar i{display:block;height:100%;background:var(--tone);transition:width .5s}
+  .rows .n{font:700 var(--fs-m) "Courier New",monospace;text-align:right}
+  .rows .rn{font-weight:700}
+  .crow{display:grid;grid-template-columns:22px 84px minmax(0,1fr);gap:4px 10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:var(--fs-m)}
+  .crow .sw{width:22px;height:0;border-top:4px solid}
+  .crow svg{width:84px;height:42px;display:block}
+  .crow .recipe{display:flex;flex-direction:column;gap:2px}.crow .recipe svg{width:64px;height:32px}
+  .crow code{font:400 var(--fs-m) "Courier New",monospace}
+  .crow .cn{font-weight:700;display:block}
+  /* 2B: answers with faint starting bars */
+  .ans{display:grid;gap:5px;margin:6px 0}
+  .ans .arow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em minmax(0,1fr) 3.4em;grid-template-areas:"a b p n";gap:4px 8px;align-items:center}
+  .ans .a{grid-area:a}.ans .h.a{font:700 var(--fs-s) Arial,sans-serif}.ans .badge,.ans .h.b{grid-area:b}.ans .pb,.ans .h.p{grid-area:p}.ans .n,.ans .h.n{grid-area:n}
+  .ans .h{font:700 var(--fs-s) Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ans .a{font:var(--fs-b)/1.25 Georgia,serif}
+  .ans .badge{justify-self:start;padding:2px 8px;border:1px solid var(--tone);border-radius:10px;font:700 var(--fs-s) "Courier New",monospace;color:var(--tone);background:#fff;white-space:nowrap}
+  .ans .badge.none{border-style:dashed;color:var(--muted);border-color:var(--muted);font-weight:400}
+  .ans .pb{position:relative;height:16px;background:#eef1f0;border-radius:3px;overflow:hidden}
+  .ans .pb .was{position:absolute;inset:0 auto 0 0;background:#c9d1cf}
+  .ans .pb .now{position:absolute;inset:4px auto 4px 0;background:var(--tone);transition:width .6s ease}
+  .ans .n{font:700 var(--fs-m) "Courier New",monospace;text-align:right}
+  #r-seg small{display:block;font-weight:400;font-size:var(--fs-m);color:var(--muted)}#r-seg button[aria-pressed="true"] small{color:#fff}
+  #r-seg p{margin:0;padding:6px 12px;font-size:var(--fs-m);color:var(--muted);background:#fff}
+  .src{margin:2px 0 4px;font:italic var(--fs-m)/1.35 Georgia,serif;color:var(--ink)}
+  @media(max-width:640px){.ans .arow{grid-template-columns:minmax(0,1fr) auto 3.4em;grid-template-areas:"a b n" "p p p"}.ans .arow.hd{grid-template-areas:"a b n"}.ans .h.p{display:none}.rows .row{grid-template-columns:7.4em minmax(0,1fr) 5.4em}}
 </style>
 </head>
 <body>
@@ -172,7 +208,7 @@
   <nav class="steps" role="tablist" aria-label="Five steps">
     <button class="step" role="tab" id="tab-1" aria-controls="stage-1" data-tone="pre"><b>1</b>Pretrain</button>
     <button class="step" role="tab" id="tab-2" aria-controls="stage-2" data-tone="post"><b>2</b>Post-train</button>
-    <button class="step" role="tab" id="tab-3" aria-controls="stage-3" data-tone="cost"><b>3</b>Shrink</button>
+    <button class="step" role="tab" id="tab-3" aria-controls="stage-3" data-tone="cost"><b>3</b>Inference cost</button>
     <button class="step" role="tab" id="tab-4" aria-controls="stage-4" data-tone="eval"><b>4</b>Evaluate</button>
     <button class="step" role="tab" id="tab-5" aria-controls="stage-5" data-tone="shift"><b>5</b>Deploy</button>
   </nav>
@@ -180,27 +216,22 @@
   <section class="stage" id="stage-1" role="tabpanel" aria-labelledby="tab-1" data-tone="pre">
     <p class="kicker">1 · Pretrain</p>
     <h2 tabindex="-1">Pretraining</h2>
-    <div class="lead">
       <p class="thesis">Pretraining learns reusable features from a huge amount of data, mostly without human labels, so a new task needs far fewer labelled examples.</p>
-      <div>
-        <svg class="fig" id="p-arch" viewBox="0 0 430 100" role="img" aria-labelledby="p-arch-d"></svg>
-        <p class="sr" id="p-arch-d">Generic images feed an encoder, drawn in red. Its output, the representation, drawn in green, feeds a task head, drawn in blue. Train with a head on generic images, then keep the encoder.</p>
-        
-      </div>
-    </div>
     <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · Targets</button><button type="button" data-part="B" aria-pressed="false">B · Data quality</button></div>
 
     <div class="part" data-part="A">
-      <p class="problem">ImageNet required people to label about a million images. How could we use billions of images without asking people to label every one?</p>
+      <p class="problem">A training target tells the network what to predict. For ImageNet, people supplied labels for about a million images. Where could we get targets for billions more?</p>
       <div class="bench">
-        <div class="ctl"><button type="button" class="go" id="p-go">Let the images set the target</button><button type="button" class="again" id="p-reset" hidden>Start over</button></div>
-        <div class="fig"><div class="trows" id="p-rows"></div></div>
+        <div class="fig"><div class="trows" id="p-rows" role="group" aria-label="Three kinds of target"></div></div>
         <div class="res">
-          <div class="meter"><span>Images with a target</span><span class="bar"><i id="p-m" style="width:8%"></i></span><span class="val" id="p-mv">about 1 million</span></div>
-          <div class="changed wait" id="p-ch"><b>What changed</b><p>Press the button to see.</p></div>
+          <p class="lbl" style="margin:0">Images that can get this kind of target (log scale)</p>
+          <svg class="logm" id="p-scale" viewBox="0 0 320 58" role="img" aria-labelledby="p-scale-d"></svg>
+          <p class="sr" id="p-scale-d"></p>
+          <p class="logv" id="p-mv"></p>
+          <div class="changed wait" id="p-ch"><p>Pick another kind of target.</p></div>
         </div>
       </div>
-      <details class="notes"><summary>Notes</summary><p>Two views is contrastive learning (SimCLR); hide patches is a masked autoencoder (2.3 S2). ImageNet: about a million human-labelled images; LAION-5B: billions of images with captions (2.3 S2).</p></details>
+      <details class="notes"><summary>Notes</summary><p>Two views is contrastive learning (SimCLR); hide patches is a masked autoencoder (2.3 S2). The counts describe the two example collections in the lecture: ImageNet, about a million human-labelled images, and LAION-5B, about 5 billion images gathered from the web (2.3 S2). Supervised learning has no million-image ceiling; labels are what limit it.</p></details>
     </div>
 
     <div class="part" data-part="B" hidden>
@@ -214,7 +245,7 @@
           <div class="batch" id="q-batch" role="img" aria-labelledby="q-batch-d"></div>
           <p class="sr" id="q-batch-d"></p>
         </div>
-        <div class="res"><div class="changed wait" id="q-ch"><b>What changed</b><p>Press the button to see.</p></div></div>
+        <div class="res"><div class="changed wait" id="q-ch"><p>Press the button to see.</p></div></div>
       </div>
       <details class="notes"><summary>Notes</summary><p>The lecture's tools: oversample sources you trust, filter with heuristics such as upvotes, or score quality with a smaller model (2.3 S3). Removing near-copies is one such filter. What counts as noise depends on the task: memes are useless for a species detector, not for every model.</p></details>
     </div>
@@ -224,18 +255,19 @@
   <section class="stage" id="stage-2" role="tabpanel" aria-labelledby="tab-2" data-tone="post" hidden>
     <p class="kicker">2 · Post-train</p>
     <h2 tabindex="-1">Post-training</h2>
-    <p class="thesis">Post-training turns a general model into one that does your task. The two choices are how much of the model to change, and whether to train on correct answers or on scores.</p>
-    <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · How much to change</button><button type="button" data-part="B" aria-pressed="false">B · Answers or scores</button></div>
+    <p class="thesis">Post-training turns a general model into one that does your task. The two choices are how much of the model to change, and which training signal to give it.</p>
+    <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · How much to change</button><button type="button" data-part="B" aria-pressed="false">B · Training signals</button></div>
 
     <div class="part" data-part="A">
       <p class="problem">A few hundred labelled photos. Which weights should they train?</p>
       <div class="bench">
-        <div class="ctl"><div class="seg col" role="group" aria-label="How much to train" id="t-seg"><button type="button" data-m="probe" aria-pressed="false">Linear probe</button><button type="button" data-m="lora" aria-pressed="false">Low-rank adaptation</button><button type="button" data-m="full" aria-pressed="false">Full fine-tune</button></div></div>
+        <div class="ctl"><div class="seg col" role="group" aria-label="Ways to adapt the model; each one you pick adds a row" id="t-seg"><button type="button" data-m="probe" aria-pressed="false">Linear probe</button><button type="button" data-m="lora" aria-pressed="false">Low-rank adaptation</button><button type="button" data-m="full" aria-pressed="false">Full fine-tune</button></div></div>
         <div class="fig"><svg class="fig" id="t-net" viewBox="0 0 330 240" role="img" aria-labelledby="t-net-d"></svg><p class="sr" id="t-net-d"></p></div>
         <div class="res">
-          <div class="wbar"><span class="lbl" style="margin:0">Weights trained</span><span class="bar"><i id="t-w" style="width:0"></i></span><span class="val" id="t-wv">·</span></div>
+          <p class="lbl" style="margin:0">Weights trained (log scale)</p>
+          <div class="rows" id="t-rows"></div>
           <p class="readout" id="t-read">Pick a way to adapt the model.</p>
-          <div class="changed wait" id="t-ch"><b>What changed</b><p>Try all three.</p></div>
+          <div class="changed wait" id="t-ch"><p>Pick two to compare.</p></div>
         </div>
       </div>
       <details class="notes"><summary>Notes</summary><p>2.3 S6: freezing the encoder saves compute when updating every weight would cost too much; full fine-tuning often does far better when there is enough data; low-rank adaptation works because the change in the weights is small. The bar uses a log scale. The low-rank count assumes rank 8 on 50 layers of width 512.</p></details>
@@ -246,36 +278,45 @@
       <div class="bench">
         <div class="ctl">
           <p class="lbl" style="margin:0">Training signal</p>
-          <div class="seg col" role="group" aria-label="Training signal" id="r-seg"><button type="button" data-r="label" aria-pressed="true">The typed label</button><button type="button" data-r="exact" aria-pressed="false">Reward: exact species name</button><button type="button" data-r="rubric" aria-pressed="false">Reward: rubric for unclear photos</button></div>
+          <div class="seg col" role="group" aria-label="Training signals" id="r-seg">
+            <button type="button" data-r="sft" aria-pressed="false">SFT<small>supervised fine-tuning</small></button>
+            <div role="group" aria-label="Reinforcement learning" class="seg col">
+              <p>Reinforcement learning (RL) rewards the model’s own response.</p>
+              <button type="button" data-r="rlhf" aria-pressed="false">RLHF<small>RL from human feedback</small></button>
+              <button type="button" data-r="rlaif" aria-pressed="false">RLAIF<small>RL from AI feedback</small></button>
+              <button type="button" data-r="rlvr" aria-pressed="false">RLVR<small>RL with verifiable rewards</small></button>
+            </div>
+          </div>
         </div>
         <div class="fig">
           <svg class="fig" id="r-photo" viewBox="0 0 200 130" role="img" aria-label="A blurry photo of a wild cat in fog, too blurred to tell a bobcat from a lynx."></svg>
-          <p class="lbl" id="r-what"></p>
-          <div class="resp" id="r-resp"></div>
+          <p class="src" id="r-what"></p>
+          <div class="ans" id="r-ans" role="img" aria-labelledby="r-ans-d"></div>
+          <p class="sr" id="r-ans-d"></p>
         </div>
-        <div class="res"><div class="changed wait" id="r-ch"><b>What changed</b><p>Try each training signal.</p></div></div>
+        <div class="res">
+          <div class="changed wait" id="r-ch"><p>Pick a training signal.</p></div>
+        </div>
       </div>
-      <details class="notes"><summary>Notes</summary><p>Reinforcement learning trains on a score r(x, y) for the model's own answer y instead of a correct answer per example (2.3 S9). Who gives the score: a person (RLHF), a model applying a written rubric (RLAIF), or a program that checks the answer, as when code runs (RLVR). A species name has no automatic check. Ambiguous labels and “knowing what it doesn't know”: 2.3 S8.</p></details>
+      <details class="notes"><summary>Notes</summary><p>Every signal starts from the same answers and gets the same five training steps of the same size. SFT steps toward the typed label; RL steps toward answers with higher reward, weighted by how often the detector gives them (2.3 S9). The person and the AI evaluator agree here because both prefer the hedged answer on an unclear photo; that agreement belongs to this example, and the two sources can disagree. RLVR works where a program can check the answer, as when code runs; nothing checks a species name. Grey: before training. Colour: after.</p></details>
     </div>
     <p class="sr" role="status" aria-live="polite" id="s2-status"></p>
   </section>
 
   <section class="stage" id="stage-3" role="tabpanel" aria-labelledby="tab-3" data-tone="cost" hidden>
-    <p class="kicker">3 · Shrink</p>
+    <p class="kicker">3 · Inference cost</p>
     <h2 tabindex="-1">Inference cost</h2>
     <p class="thesis">Training is paid once, but every prediction is paid again, so we shrink trained models by distilling or compressing them, giving up a little accuracy for a lot of cost.</p>
-    <p class="illus">Illustrative numbers. The order of the three lines is not a general ranking.</p>
+    <p class="problem">Running the trained model on every frame costs money. Which methods should we apply to it?</p>
     <div class="bench top">
-      <div class="ctl"><button type="button" class="plain" data-m="distill" aria-pressed="false">Distill<small>a small student copies the teacher</small></button><button type="button" class="plain" data-m="prune" aria-pressed="false">Prune<small>remove selected weights</small></button><button type="button" class="plain" data-m="quantize" aria-pressed="false">Quantize<small>fewer bits per weight</small></button><button type="button" class="again" id="c-reset" hidden>Start over</button></div>
-      <div class="fig"><svg class="fig" id="c-plot" viewBox="0 0 400 250" role="img" aria-labelledby="c-plot-d"></svg><p class="sr" id="c-plot-d"></p><div class="clines" id="c-lines" aria-hidden="true"></div></div>
+      <div class="ctl" role="group" aria-label="Methods to apply; each one you switch on is added to the same model"><button type="button" class="plain" data-m="distill" aria-pressed="false">Distill<small>a small student copies the teacher</small></button><button type="button" class="plain" data-m="prune" aria-pressed="false">Prune<small>remove selected weights</small></button><button type="button" class="plain" data-m="quantize" aria-pressed="false">Quantize<small>fewer bits per weight</small></button></div>
+      <div class="fig"><svg class="fig" id="c-plot" viewBox="0 0 400 250" role="img" aria-labelledby="c-plot-d"></svg><p class="sr" id="c-plot-d"></p><p class="lbl" id="c-key" aria-hidden="true"></p><p class="cap" id="c-cap" hidden>Illustrative numbers.</p></div>
       <div class="res">
-        <svg class="fig" id="c-how" viewBox="0 0 240 120" role="img" aria-labelledby="c-how-d" style="border:1px solid var(--line);border-radius:6px"></svg>
-        <p class="sr" id="c-how-d"></p>
-        <p class="readout" id="c-read"></p>
-        <div class="changed wait" id="c-ch"><b>What changed</b><p>Press one of the three to shrink the model.</p></div>
+        <div class="rows" id="c-rows"></div>
+        <div class="changed wait" id="c-ch"><p>Switch on a method to apply it.</p></div>
       </div>
     </div>
-    <details class="notes"><summary>Notes</summary><p>Every small model here is made from the trained large one, so its line starts higher: the large model's training plus the shrinking. The plot uses one shrinking cost for all three methods. Cost units are arbitrary (2.4 S1 to S3).</p></details>
+    <details class="notes"><summary>Notes</summary><p>The three methods do different things, so they can be combined (2.4 S3). Here each method adds the same one-time cost, the per-frame savings multiply and the accuracy losses add; all three are assumptions for this example. In practice the order matters: the lecture's example prunes and quantizes, then distills from the original model to win back some accuracy. Every compressed model is made from the trained large one, so its line starts higher. Cost units are arbitrary (2.4 S1 to S3).</p></details>
     <p class="sr" role="status" aria-live="polite" id="s3-status"></p>
   </section>
 
@@ -295,7 +336,7 @@
           <p class="sr" id="e-bar-d"></p>
           <div class="elabs" id="e-labs" aria-hidden="true"></div>
         </div>
-        <div class="res"><div class="changed wait" id="e-ch"><b>What changed</b><p>Switch the weighting to see.</p></div></div>
+        <div class="res"><div class="changed wait" id="e-ch"><p>Switch the weighting to see.</p></div></div>
       </div>
       <details class="notes"><summary>Notes</summary><p>Weighting every class equally is class-average accuracy (2.5 S3). Here the empty class counts as a class. Averaging only the three animal species would give <span id="e-animal"></span>%.</p></details>
     </div>
@@ -303,9 +344,9 @@
     <div class="part" data-part="B" hidden>
       <p class="problem">“Our new augmentation beats the baseline by 4 points.” How much of that is the augmentation?</p>
       <div class="bench">
-        <div class="ctl"><button type="button" class="go" id="f-go">Rerun with the next control</button><button type="button" class="again" id="f-reset" hidden>Start over</button></div>
-        <div class="fig"><p class="illus">Illustrative reruns</p><div class="runs" id="f-runs"></div></div>
-        <div class="res"><div class="changed wait" id="f-ch"><b>What changed</b><p>Rerun the comparison to see.</p></div></div>
+        <div class="ctl"><button type="button" class="go" id="f-go">Give the baseline the same backbone, data and tuning</button></div>
+        <div class="fig"><div class="runs" id="f-runs"></div><p class="cap" id="f-cap" hidden>Illustrative numbers.</p></div>
+        <div class="res"><div class="changed wait" id="f-ch"><p>Press the button to see.</p></div></div>
       </div>
       <details class="notes"><summary>Notes</summary><p>2.5 S4: one widely cited loss function's gain came mostly from a stronger backbone than its baselines used. The lecture's checklist asks what could be controlled for, and whether the baseline got as much tuning. Each rerun here is a new experiment; its gap is not the previous gap minus a fixed amount.</p></details>
     </div>
@@ -316,33 +357,39 @@
     <p class="kicker">5 · Deploy</p>
     <h2 tabindex="-1">Distribution shift</h2>
     <p class="thesis">Models are tested on data like their training data but deployed where the data differs, and they fail most where they relied on shortcuts.</p>
-    <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · What changed</button><button type="button" data-part="B" aria-pressed="false">B · What we can do</button><button type="button" data-part="C" aria-pressed="false">C · Back to the question</button></div>
+    <div class="parts" role="group" aria-label="Parts of this step"><button type="button" data-part="A" aria-pressed="true">A · Predictions at the new camera</button><button type="button" data-part="B" aria-pressed="false">B · What we can do</button><button type="button" data-part="C" aria-pressed="false">C · Back to the question</button></div>
 
     <div class="part" data-part="A">
       <p class="problem">The same deer passes the new camera. What does the detector call it?</p>
       <div class="bench even">
         <div class="ctl">
           <div class="seg" role="group" aria-label="Conditions at the new camera" id="d-seg"><button type="button" data-c="clear" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Clear</button><button type="button" data-c="fog" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h13M6 12h15M3 16h12M8 20h10"/></svg>Fog</button><button type="button" data-c="night" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></svg>Night</button><button type="button" data-c="snow" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg>Snow</button></div>
-          <button type="button" class="plain" id="d-mixbtn" aria-pressed="false">Use the new camera's species mix</button>
+          <div class="seg" role="group" aria-label="Frequencies used for the prediction" id="d-prior">
+            <button type="button" data-prior="train" aria-pressed="true">Training frequencies</button>
+            <button type="button" data-prior="new" aria-pressed="false">New camera frequencies</button>
+          </div>
         </div>
         <div class="fig">
           <svg class="fig" id="d-frame" viewBox="0 0 200 130" role="img" aria-labelledby="d-frame-d" style="margin:0;border-radius:4px 4px 0 0"></svg>
           <p class="sr" id="d-frame-d"></p>
           <div class="stripc"><span id="d-time"></span><span id="d-temp"></span></div>
-          <div class="mix" id="d-mix" aria-hidden="true"></div>
-          <p class="sr" id="d-mix-d"></p>
+          <div class="tablewrap"><table class="signal-table" id="d-mix">
+            <caption>True species frequencies in this example</caption>
+            <thead><tr><th scope="col">Class</th><th scope="col">Training</th><th scope="col">New camera</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
         </div>
         <div class="res">
           <p class="answer" id="d-ans"></p>
           <div class="pbars" id="d-bars"></div>
-          <div class="changed wait" id="d-ch"><b>What changed</b><p>Change the conditions, then use the species mix.</p></div>
+          <div class="changed wait" id="d-ch"><p>Change the conditions, then use the species mix.</p></div>
         </div>
       </div>
       <details class="notes"><summary>Notes</summary><p>The training deer were mostly photographed in daylight, so daylight did part of the work of saying “deer”: a shortcut (2.5 S9). Covariate shift and subpopulation shift: 2.5 S10. The toy detector scores four features of the drawn frame against each class's training average, weighted by how common each class is.</p></details>
     </div>
 
     <div class="part" data-part="B" hidden>
-      <div class="fails" aria-label="Three failures from part A"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h13M6 12h15M3 16h12M8 20h10"/></svg><span>Fog: deer barely called</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></svg><span>Night: deer called coyote</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg><span>Snow: deer called empty</span></div></div><p class="problem">Two shifts caused them. Which shift does each response cover?</p>
+      <p class="problem">Two things can change at a new camera. Animals can look different, and some species can appear more often.</p>
       <div class="bench top">
         <div class="ctl">
           <div class="cards" id="g-cards">
@@ -356,13 +403,13 @@
           <div class="shifts" id="g-shifts" style="margin-top:0"><div data-s="look"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>How each animal looks</span><span class="mini"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h13M6 12h15M3 16h12M8 20h10"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg></span><span class="tag2"></span></div><div data-s="mix"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3"/></svg><span>How often each species appears</span><span class="tag2"></span></div></div>
           <p class="readout" id="g-read"></p>
         </div>
-        <div class="res"><div class="changed wait" id="g-ch"><b>What changed</b><p>Press each response to see what it covers.</p></div></div>
+        <div class="res"><div class="changed wait" id="g-ch"><p>Press each response to see what it covers.</p></div></div>
       </div>
     </div>
 
     <div class="part" data-part="C" hidden>
       <p class="problem">Will the species detector work at a new camera?</p>
-      <p class="legend"><span><i style="border-color:#b3261e"></i>encoder</span><span><i style="border-color:#3f8f3a"></i>representation</span><span><i style="border-color:#176ca5"></i>head</span></p><ul class="ledger" aria-label="What we know and what remains uncertain, by step"><li data-tone="post"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><g stroke="#b9c2c1" stroke-width="1"><path d="M10 10L28 16M10 22L28 16M10 34L28 28M10 22L28 28M28 16L46 14M28 28L46 30M28 16L46 30M28 28L46 14"/></g><g stroke="var(--tone)" stroke-width="2"><path d="M46 14L58 22M46 30L58 22"/></g><g fill="#fff" stroke="#5b686b" stroke-width="1.5"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="22" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="28" cy="16" r="3"/><circle cx="28" cy="28" r="3"/></g><g fill="#fff" stroke="var(--tone)" stroke-width="2"><circle cx="46" cy="14" r="3"/><circle cx="46" cy="30" r="3"/><circle cx="58" cy="22" r="3"/></g></svg><div><p class="ln">2 · Post-train</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>We can adapt a pretrained encoder with a few hundred labels.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Whether the adapted detector recognizes animals reliably at this camera.</span></p></div></li><li data-tone="cost"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M6 4V38H60" fill="none" stroke="#5b686b" stroke-width="1.5"/><path d="M6 28L60 6" stroke="#b0362b" stroke-width="2.5"/><path d="M6 22L60 14" stroke="var(--tone)" stroke-width="2.5"/><circle cx="26" cy="19.5" r="3" fill="#fff" stroke="var(--tone)" stroke-width="2"/></svg><div><p class="ln">3 · Shrink</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>Shrinking the model can cut what every frame costs.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Whether the small detector keeps acceptable accuracy here.</span></p></div></li><li data-tone="eval"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M6 38H60" stroke="#5b686b" stroke-width="1.5"/><rect x="9" y="8" width="9" height="30" fill="#9aa6a4"/><rect x="22" y="11" width="9" height="27" fill="#9aa6a4"/><rect x="35" y="14" width="9" height="24" fill="#9aa6a4"/><rect x="48" y="30" width="9" height="8" fill="var(--tone)"/></svg><div><p class="ln">4 · Evaluate</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>Overall accuracy can hide failures on rare classes.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Whether those failures persist under this camera's conditions.</span></p></div></li><li data-tone="shift"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><rect x="1" y="1" width="62" height="42" rx="3" fill="#2f3d40"/><rect x="1" y="32" width="62" height="11" fill="#24302e"/><path d="M8 32L14 14L20 32z" fill="#17262a"/><ellipse cx="34" cy="27" rx="9" ry="5" fill="#141b1c"/><path d="M29 31v6M38 31v6M41 25l5-7" stroke="#141b1c" stroke-width="2.5"/><circle cx="46" cy="17" r="3" fill="#141b1c"/><circle cx="46" cy="16.5" r="1.2" fill="#f4eebd"/><circle cx="48.5" cy="16.5" r="1.2" fill="#f4eebd"/></svg><div><p class="ln">5 · Deploy</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>The same deer can be called something else at night or in snow.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Which conditions this camera will actually meet.</span></p></div></li></ul><p class="legend" aria-hidden="true"><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg> what we know &nbsp; <svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg> what remains uncertain</p>
+      <p class="legend"><span><i style="border-color:#b3261e"></i>encoder</span><span><i style="border-color:#3f8f3a"></i>representation</span><span><i style="border-color:#176ca5"></i>head</span></p><ul class="ledger" aria-label="What we know and what remains uncertain, by step"><li data-tone="post"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><g stroke="#b9c2c1" stroke-width="1"><path d="M10 10L28 16M10 22L28 16M10 34L28 28M10 22L28 28M28 16L46 14M28 28L46 30M28 16L46 30M28 28L46 14"/></g><g stroke="var(--tone)" stroke-width="2"><path d="M46 14L58 22M46 30L58 22"/></g><g fill="#fff" stroke="#5b686b" stroke-width="1.5"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="22" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="28" cy="16" r="3"/><circle cx="28" cy="28" r="3"/></g><g fill="#fff" stroke="var(--tone)" stroke-width="2"><circle cx="46" cy="14" r="3"/><circle cx="46" cy="30" r="3"/><circle cx="58" cy="22" r="3"/></g></svg><div><p class="ln">2 · Post-train</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>We can adapt a pretrained encoder with a few hundred labels.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Whether the adapted detector recognizes animals reliably at this camera.</span></p></div></li><li data-tone="cost"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M6 4V38H60" fill="none" stroke="#5b686b" stroke-width="1.5"/><path d="M6 28L60 6" stroke="#b0362b" stroke-width="2.5"/><path d="M6 22L60 14" stroke="var(--tone)" stroke-width="2.5"/><circle cx="26" cy="19.5" r="3" fill="#fff" stroke="var(--tone)" stroke-width="2"/></svg><div><p class="ln">3 · Inference cost</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>Shrinking the model can cut what every frame costs.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Whether the small detector keeps acceptable accuracy here.</span></p></div></li><li data-tone="eval"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path d="M6 38H60" stroke="#5b686b" stroke-width="1.5"/><rect x="9" y="8" width="9" height="30" fill="#9aa6a4"/><rect x="22" y="11" width="9" height="27" fill="#9aa6a4"/><rect x="35" y="14" width="9" height="24" fill="#9aa6a4"/><rect x="48" y="30" width="9" height="8" fill="var(--tone)"/></svg><div><p class="ln">4 · Evaluate</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>Overall accuracy can hide failures on rare classes.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Whether those failures persist under this camera's conditions.</span></p></div></li><li data-tone="shift"><svg class="thumb" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><rect x="1" y="1" width="62" height="42" rx="3" fill="#2f3d40"/><rect x="1" y="32" width="62" height="11" fill="#24302e"/><path d="M8 32L14 14L20 32z" fill="#17262a"/><ellipse cx="34" cy="27" rx="9" ry="5" fill="#141b1c"/><path d="M29 31v6M38 31v6M41 25l5-7" stroke="#141b1c" stroke-width="2.5"/><circle cx="46" cy="17" r="3" fill="#141b1c"/><circle cx="46" cy="16.5" r="1.2" fill="#f4eebd"/><circle cx="48.5" cy="16.5" r="1.2" fill="#f4eebd"/></svg><div><p class="ln">5 · Deploy</p><p><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg><span><b class="sr">We know: </b>The same deer can be called something else at night or in snow.</span></p><p class="unk"><svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span><b class="sr">Still uncertain: </b>Which conditions this camera will actually meet.</span></p></div></li></ul><p class="legend" aria-hidden="true"><svg class="ic st ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/></svg> what we know &nbsp; <svg class="ic st q" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.7 2.6c-.6.3-1 .8-1 1.5v.8"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg> what remains uncertain</p>
       <div class="changed"><b>Back to the question</b><p>We have a detector worth testing. We have also seen it call a deer a coyote at night. Before trusting it at this camera, we need evidence from the conditions it will actually meet.</p></div>
     </div>
     <p class="sr" role="status" aria-live="polite" id="s5-status"></p>
@@ -373,7 +420,7 @@
 <script>
 (function(){
   "use strict";
-  var D=/*DATA*/{"head":26637,"backbone":25000000,"lora":409600,"classes":13,"rep":2048,"cost":{"train":100.0,"shrink":10.0,"perM":{"large":4.0,"distill":1.0,"prune":2.0,"quantize":1.5},"acc":{"large":90.8,"distill":89.9,"prune":90.3,"quantize":90.6},"xmax":20.0,"cross":{"distill":3.33,"prune":5.0,"quantize":4.0}},"acc":{"counts":[["empty",396,400],["deer",202,220],["coyote",64,80],["bobcat",10,40]],"overall":90.8,"per":[99.0,91.8,80.0,25.0],"speciesAvg":74.0,"right":672,"total":740},"reruns":[["As reported",4.0],["Same backbone",1.6],["Same backbone and data",2.0],["Same backbone, data and tuning effort",0.3]],"pool":{"all":[["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["noise"],["noise"],["noise"],["noise"],["deer","snow"],["deer","night"],["coyote","clear"],["coyote","fog"],["bobcat","clear"],["bobcat","night"],["deer","fog"],["coyote","night"]],"clean":[["dup"],["deer","snow"],["deer","night"],["coyote","clear"],["coyote","fog"],["bobcat","clear"],["bobcat","night"],["deer","fog"],["coyote","night"]],"before":[["dup"],["dup"],["dup"],["noise"],["noise"],["dup"],["dup"],["deer","night"]],"after":[["dup"],["bobcat","night"],["coyote","fog"],["deer","night"],["coyote","night"],["deer","snow"],["bobcat","clear"],["coyote","clear"]],"viewsBefore":2,"viewsAfter":8},"animalAvg":65.6,"predsNew":{"clear":{"empty":0.0,"deer":0.999,"coyote":0.001,"bobcat":0.0},"fog":{"empty":0.024,"deer":0.854,"coyote":0.103,"bobcat":0.019},"night":{"empty":0.02,"deer":0.689,"coyote":0.207,"bobcat":0.084},"snow":{"empty":0.869,"deer":0.117,"coyote":0.01,"bobcat":0.005}},"frames":{"clear":[0.8,0.7,0.8,0.8],"fog":[0.7,0.3,0.35,0.8],"night":[0.58,0.7,0.3,0.65],"snow":[0.95,0.3,0.3,0.55]},"preds":{"clear":{"empty":0.0,"deer":0.997,"coyote":0.002,"bobcat":0.001},"fog":{"empty":0.017,"deer":0.601,"coyote":0.299,"bobcat":0.083},"night":{"empty":0.01,"deer":0.331,"coyote":0.41,"bobcat":0.249},"snow":{"empty":0.823,"deer":0.111,"coyote":0.038,"bobcat":0.028}},"strip":{"clear":["14:10","12 °C"],"fog":["06:40","4 °C"],"night":["00:24","−3 °C"],"snow":["11:05","−3 °C"]},"mix":{"train":{"empty":54,"deer":30,"coyote":11,"bobcat":5},"new":{"empty":62,"deer":34,"coyote":3,"bobcat":1}}}/*END*/;
+  var D=/*DATA*/{"head":26637,"backbone":25000000,"lora":409600,"classes":13,"rep":2048,"cost":{"train":100.0,"shrink":10.0,"perM":{"large":4.0,"distill":1.0,"prune":2.0,"quantize":1.5},"acc":{"large":90.8,"distill":89.9,"prune":90.3,"quantize":90.6},"xmax":20.0,"cross":{"distill":3.33,"prune":5.0,"quantize":4.0},"combos":{"distill":{"perM":1.0,"once":10.0,"acc":89.9,"cross":3.33},"prune":{"perM":2.0,"once":10.0,"acc":90.3,"cross":5.0},"quantize":{"perM":1.5,"once":10.0,"acc":90.6,"cross":4.0},"distill+prune":{"perM":0.5,"once":20.0,"acc":89.4,"cross":5.71},"distill+quantize":{"perM":0.375,"once":20.0,"acc":89.7,"cross":5.52},"prune+quantize":{"perM":0.75,"once":20.0,"acc":90.1,"cross":6.15},"distill+prune+quantize":{"perM":0.1875,"once":30.0,"acc":89.2,"cross":7.87}}},"acc":{"counts":[["empty",396,400],["deer",202,220],["coyote",64,80],["bobcat",10,40]],"overall":90.8,"per":[99.0,91.8,80.0,25.0],"speciesAvg":74.0,"right":672,"total":740},"reruns":[["As reported",4.0],["Same backbone",1.6],["Same backbone and data",2.0],["Same backbone, data and tuning effort",0.3]],"pool":{"all":[["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["dup"],["noise"],["noise"],["noise"],["noise"],["deer","snow"],["deer","night"],["coyote","clear"],["coyote","fog"],["bobcat","clear"],["bobcat","night"],["deer","fog"],["coyote","night"]],"clean":[["dup"],["deer","snow"],["deer","night"],["coyote","clear"],["coyote","fog"],["bobcat","clear"],["bobcat","night"],["deer","fog"],["coyote","night"]],"before":[["dup"],["dup"],["dup"],["noise"],["noise"],["dup"],["dup"],["deer","night"]],"after":[["dup"],["bobcat","night"],["coyote","fog"],["deer","night"],["coyote","night"],["deer","snow"],["bobcat","clear"],["coyote","clear"]],"viewsBefore":2,"viewsAfter":8},"animalAvg":65.6,"predsNew":{"clear":{"empty":0.0,"deer":0.999,"coyote":0.001,"bobcat":0.0},"fog":{"empty":0.024,"deer":0.854,"coyote":0.103,"bobcat":0.019},"night":{"empty":0.02,"deer":0.689,"coyote":0.207,"bobcat":0.084},"snow":{"empty":0.869,"deer":0.117,"coyote":0.01,"bobcat":0.005}},"frames":{"clear":[0.8,0.7,0.8,0.8],"fog":[0.7,0.3,0.35,0.8],"night":[0.58,0.7,0.3,0.65],"snow":[0.95,0.3,0.3,0.55]},"preds":{"clear":{"empty":0.0,"deer":0.997,"coyote":0.002,"bobcat":0.001},"fog":{"empty":0.017,"deer":0.601,"coyote":0.299,"bobcat":0.083},"night":{"empty":0.01,"deer":0.331,"coyote":0.41,"bobcat":0.249},"snow":{"empty":0.823,"deer":0.111,"coyote":0.038,"bobcat":0.028}},"strip":{"clear":["14:10","12 °C"],"fog":["06:40","4 °C"],"night":["00:24","−3 °C"],"snow":["11:05","−3 °C"]},"mix":{"train":{"empty":54,"deer":30,"coyote":11,"bobcat":5},"new":{"empty":62,"deer":34,"coyote":3,"bobcat":1}},"signals":{"answers":["bobcat","lynx","bobcat or lynx, unsure"],"start":[0.45,0.3,0.25],"steps":5,"rewards":{"rlhf":[0.2,0.2,1.0],"rlaif":[0.2,0.2,1.0],"rlvr":null},"after":{"sft":[0.923,0.04,0.037],"rlhf":[0.153,0.126,0.721],"rlaif":[0.153,0.126,0.721],"rlvr":[0.45,0.3,0.25]}}}/*END*/;
   var $=function(id){return document.getElementById(id)};
   function say(id,t){var s=$(id);s.textContent="";setTimeout(function(){s.textContent=t},30)}
   function fmt(n){return n.toLocaleString("en-US")}
@@ -403,33 +450,35 @@
   function thumb(inner,cls){return '<span class="th'+(cls?" "+cls:"")+'"><svg viewBox="0 0 200 130" aria-hidden="true">'+inner+'</svg></span>'}
   var BLUR='<defs><filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>';
 
-  /* 1 · pretraining */
-  (function(){
-    var s='';["car","dog","deer"].forEach(function(k,i){s+='<g transform="translate('+(4+i*52)+',8)"><rect width="48" height="34" fill="#e9eeec" stroke="#9aa5a3"/><g transform="translate(2,-1) scale(.44)">'+ANIMAL[k](k==="car"?"#c0392b":"#7a5a36")+'</g></g>'});
-    s+='<g transform="translate(56,50)"><rect width="48" height="34" fill="#e9eeec" stroke="#9aa5a3"/><path d="M0 34 L16 12 L28 26 L36 15 L48 34 Z" fill="#7f9384"/><circle cx="37" cy="8" r="4.5" fill="#e0b84a"/></g>';
-    s+='<path d="M162 48 L192 48" stroke="#3f4d51" stroke-width="2.5" marker-end="url(#ar)"/>';
-    var L=[[214,[12,36,60,84]],[262,[18,42,66]],[310,[24,48,72]]];
-    for(var i=0;i<L.length-1;i++)L[i][1].forEach(function(y1){L[i+1][1].forEach(function(y2){s+='<line x1="'+L[i][0]+'" y1="'+y1+'" x2="'+L[i+1][0]+'" y2="'+y2+'" stroke="#b3261e" stroke-opacity=".55"/>'})});
-    L.forEach(function(l){l[1].forEach(function(y){s+='<circle cx="'+l[0]+'" cy="'+y+'" r="6" fill="#fff" stroke="#b3261e" stroke-width="2"/>'})});
-    [36,60].forEach(function(y){[24,48,72].forEach(function(y0){s+='<line x1="310" y1="'+y0+'" x2="360" y2="'+y+'" stroke="#3f8f3a" stroke-opacity=".7"/>'})});
-    [36,60].forEach(function(y){s+='<circle cx="360" cy="'+y+'" r="6" fill="#fff" stroke="#3f8f3a" stroke-width="2"/>'});
-    [32,64].forEach(function(y){[36,60].forEach(function(y0){s+='<line x1="360" y1="'+y0+'" x2="410" y2="'+y+'" stroke="#176ca5"/>'})});
-    [32,64].forEach(function(y){s+='<circle cx="410" cy="'+y+'" r="6" fill="#fff" stroke="#176ca5" stroke-width="2"/>'});
-    $("p-arch").innerHTML='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4d51"/></marker></defs>'+s;
-  })();
-  var pDone=false;
+  /* 1 · pretraining: three kinds of target, each a control */
   function dogScene(o){o=o||{};return scene("dog","clear",{col:o.col||"#b5853f",x:o.x,y:o.y,s:o.s,mask:o.mask})}
-  function drawRows(){
-    var rows=[
-      {n:"A person labels it",v:thumb(dogScene())+'<span class="sym">→</span><span class="tag">“golden retriever”</span>',e:"A person types the answer for each image.",on:true},
-      {n:"Two views",v:thumb(dogScene({col:"#6b7fa8"}))+'<span class="sym" style="color:var(--pre)">≈</span>'+thumb(dogScene({x:10,y:-10,s:1.7}))+'<span class="sym" style="color:#b3261e">≉</span>'+thumb(scene("car","clear",{col:"#c0392b"})),e:"Learn which images belong together: two changed copies of one image, against a different image.",on:pDone},
-      {n:"Hide patches",v:thumb(dogScene({mask:[[10,10],[110,20],[60,60],[140,80],[20,80]]}))+'<span class="sym">→</span>'+thumb(dogScene()),e:"Learn to predict missing content: hide most of an image and fill it back in.",on:pDone}];
-    $("p-rows").innerHTML=rows.map(function(r){return '<div class="trow'+(r.on?"":" off")+'"><span class="tn">'+r.n+'</span><span class="tv">'+r.v+'</span><p class="te">'+r.e+'</p></div>'}).join("");
+  var TG={
+    label:{n:"A person labels it",count:1e6,v:function(){return thumb(dogScene())+'<span class="sym">→</span><span class="tag tgt">“golden retriever”</span>'},
+      t:"the label a person typed",e:"A person types the answer for each image.",cv:"about 1 million: ImageNet’s labelled images",sr:"about 1 million images, ImageNet's labelled set"},
+    views:{n:"Two views",count:5e9,v:function(){return thumb(dogScene({col:"#6b7fa8"}))+'<span class="sym tgt" style="color:var(--pre)">≈</span>'+thumb(dogScene({x:10,y:-10,s:1.7}))+'<span class="sym tgt" style="color:#b3261e">≉</span>'+thumb(scene("car","clear",{col:"#c0392b"}))},
+      t:"which copies come from the same image",e:"Two changed copies of one image should match; a different image should not.",cv:"about 5 billion: a web collection such as LAION-5B, no labels typed",sr:"about 5 billion images, a web collection such as LAION-5B"},
+    patches:{n:"Hide patches",count:5e9,v:function(){return thumb(dogScene({mask:[[10,10],[110,20],[60,60],[140,80],[20,80]]}))+'<span class="sym">→</span><span class="tgt" style="display:inline-block">'+thumb(dogScene())+'</span>'},
+      t:"the pixels that were hidden",e:"Hide most of an image and predict what was there.",cv:"about 5 billion: a web collection such as LAION-5B, no labels typed",sr:"about 5 billion images, a web collection such as LAION-5B"}};
+  var pSel="label",pSeen={label:true};
+  function drawTargets(){
+    $("p-rows").innerHTML=["label","views","patches"].map(function(k){var r=TG[k];
+      return '<button type="button" class="trow" data-t="'+k+'" aria-pressed="'+(k===pSel)+'"><span class="tn">'+r.n+'</span><span class="tv" aria-hidden="true">'+r.v()+'</span><span class="tt"><b>Target:</b> '+r.t+'</span><span class="te">'+r.e+'</span></button>'}).join("");
+    Array.from($("p-rows").querySelectorAll("button")).forEach(function(b){b.addEventListener("click",function(){pSel=b.dataset.t;pSeen[pSel]=true;drawTargets();
+      var nb=$("p-rows").querySelector('[data-t="'+pSel+'"]');if(nb)nb.focus();
+      say("s1-status",TG[pSel].n+". Target: "+TG[pSel].t+". Images: "+TG[pSel].sr+".")})});
+    var x0=14,x1=306,lo=6,hi=10;function px(c){return x0+(Math.log10(c)-lo)/(hi-lo)*(x1-x0)}
+    var g='<line x1="'+x0+'" y1="30" x2="'+x1+'" y2="30" stroke="#9aa5a3" stroke-width="2"/>';
+    [[1e6,"1 million"],[1e7,""],[1e8,"100 million"],[1e9,""],[1e10,"10 billion"]].forEach(function(t,i){var x=px(t[0]);
+      g+='<line x1="'+x+'" y1="24" x2="'+x+'" y2="36" stroke="#9aa5a3"/>'+(t[1]?'<text x="'+x+'" y="54" text-anchor="'+(i===0?"start":i===4?"end":"middle")+'" style="font-size:13px;fill:#5a676a">'+t[1]+'</text>':'')});
+    var c=TG[pSel].count;g+='<rect x="'+x0+'" y="24" width="'+(px(c)-x0)+'" height="12" rx="2" style="fill:var(--tone)"/><circle cx="'+px(c)+'" cy="30" r="8" style="fill:#fff;stroke:var(--tone);stroke-width:3"/>';
+    $("p-scale").innerHTML=g;
+    $("p-scale-d").textContent="Log scale from 1 million to 10 billion images. Marked: "+TG[pSel].sr+".";
+    $("p-mv").textContent=TG[pSel].cv[0].toUpperCase()+TG[pSel].cv.slice(1)+".";
+    if(pSel!=="label")changed("p-ch","The target now comes from the image itself, so every unlabelled image can train the encoder. No one has to type an answer.");
+    else if(pSeen.views||pSeen.patches)changed("p-ch","Here every target is typed by a person, so the count of labelled images sets the limit.");
+    else unchanged("p-ch","Pick another kind of target.");
   }
-  $("p-go").addEventListener("click",function(){pDone=true;drawRows();$("p-m").style.width="96%";$("p-mv").textContent="billions";$("p-go").hidden=true;$("p-reset").hidden=false;
-    changed("p-ch","The targets now come from the images themselves, so every unlabelled image in the pool can train the encoder.");say("s1-status","Two self-supervised targets added: learn which images belong together, and learn to predict missing content. Images with a target: billions.")});
-  $("p-reset").addEventListener("click",function(){pDone=false;drawRows();$("p-m").style.width="8%";$("p-mv").textContent="about 1 million";$("p-go").hidden=false;$("p-reset").hidden=true;unchanged("p-ch","Press the button to see.");$("p-go").focus()});
-  drawRows();
+  drawTargets();
 
   var qDone=false,P=D.pool;
   function poolItem(it,i){if(it[0]==="dup")return scene("deer","clear");if(it[0]==="noise")return noise(i+3);return scene(it[0],it[1])}
@@ -452,7 +501,6 @@
   var M2={probe:{name:"Linear probe",read:"Only the head trains. It can reweight the features the encoder already has, and cannot learn new ones."},
     lora:{name:"Low-rank adaptation",read:"Each frozen layer gets a small update, the product of two thin matrices, added to its weights. The encoder's own weights do not change."},
     full:{name:"Full fine-tune",read:"Every weight can change. With enough labelled data this often does best; with a few hundred photos it can overfit."}};
-  var tSeen={};
   function drawNet(m){var s='',X=[24,84,144,204],Y=[[66,108,150,192],[80,122,164,206],[80,122,164,206],[101,143,185]],enc=m==="full"?"#9b2f5c":"#9aa5a3",hd=m?"#9b2f5c":"#176ca5";
     for(var i=0;i<3;i++)Y[i].forEach(function(a){Y[i+1].forEach(function(b){s+='<line x1="'+X[i]+'" y1="'+a+'" x2="'+X[i+1]+'" y2="'+b+'" stroke="'+enc+'" stroke-width="'+(m==="full"?1.6:1)+'" stroke-opacity=".7"/>'})});
     [122,172].forEach(function(b){Y[3].forEach(function(a){s+='<line x1="204" y1="'+a+'" x2="280" y2="'+b+'" stroke="'+hd+'" stroke-width="2"/>'})});
@@ -462,53 +510,89 @@
     s+='<text x="114" y="234" text-anchor="middle" style="font-size:20px;fill:#5a676a">encoder</text><text x="280" y="234" text-anchor="middle" style="font-size:20px;fill:'+hd+'">head</text>';
     $("t-net").innerHTML='<defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9b2f5c"/></marker></defs>'+s;
     $("t-net-d").textContent="A network: an encoder with "+fmt(D.backbone)+" weights, then a head with "+fmt(D.head)+"."+(m==="probe"?" Coloured: the head only.":m==="lora"?" Coloured: the head, plus a pair of thin matrices above each encoder layer whose product is added to that layer's frozen weights.":m==="full"?" Coloured: every weight.":"")}
-  Array.from($("t-seg").querySelectorAll("button")).forEach(function(b){b.addEventListener("click",function(){var m=b.dataset.m;tSeen[m]=true;
-    Array.from($("t-seg").children).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});drawNet(m);
-    $("t-w").style.width=Math.max(4,(Math.log10(W[m])-LMIN)/(LMAX-LMIN)*100)+"%";$("t-wv").textContent=fmt(W[m]);$("t-read").textContent=M2[m].read;
-    if(Object.keys(tSeen).length===3)changed("t-ch","Each choice trains a very different number of weights. Training fewer saves compute; whether it costs accuracy depends on how much labelled data you have.");
-    else unchanged("t-ch","Try all three ("+Object.keys(tSeen).length+" of 3).");
-    say("s2-status",M2[m].name+": "+fmt(W[m])+" weights trained.")})});
-  drawNet(null);
+  var tOn=[],tCur=null,TORD=["probe","lora","full"];
+  function drawT(){
+    Array.from($("t-seg").children).forEach(function(x){x.setAttribute("aria-pressed",String(tOn.indexOf(x.dataset.m)>=0))});
+    drawNet(tCur);
+    $("t-rows").innerHTML=TORD.filter(function(m){return tOn.indexOf(m)>=0}).map(function(m){
+      return '<div class="row'+(m===tCur?" cur":"")+'"><span class="rn">'+M2[m].name+'</span><span class="bar"><i style="width:'+Math.max(4,(Math.log10(W[m])-LMIN)/(LMAX-LMIN)*100)+'%"></i></span><span class="n">'+fmt(W[m])+'</span></div>'}).join("");
+    $("t-read").textContent=tCur?M2[tCur].read:"Pick a way to adapt the model.";
+    if(tOn.length>=2)changed("t-ch","Each choice trains a very different number of weights. Training fewer saves compute; whether it costs accuracy depends on how much labelled data you have.");
+    else unchanged("t-ch",tOn.length?"Pick another to compare.":"Pick two to compare.");
+  }
+  Array.from($("t-seg").querySelectorAll("button")).forEach(function(b){b.addEventListener("click",function(){var m=b.dataset.m,i=tOn.indexOf(m);
+    if(i>=0){tOn.splice(i,1);if(tCur===m)tCur=tOn.length?tOn[tOn.length-1]:null}else{tOn.push(m);tCur=m}
+    drawT();
+    say("s2-status",i>=0?M2[m].name+" removed.":M2[m].name+": "+fmt(W[m])+" weights trained. "+M2[m].read)})});
+  drawT();
 
-  var RESP=["“Canada lynx.”","“Bobcat.”","“Bobcat or lynx. Not sure.”"];
-  var SIG={label:{what:"Supervised fine-tuning copies the typed label: the target is “bobcat”, said with certainty.",v:[0,1,0],unit:"target"},
-    exact:{what:"Reward 1 if the answer names the typed species exactly, 0 otherwise. Nobody can check whether “bobcat” was right.",v:[0,1,0],unit:"reward"},
-    rubric:{what:"A written rubric for unclear photos: full credit for naming the plausible species and saying it is unsure, little for a confident single name.",v:[.2,.2,1],unit:"reward"}};
-  var rSeen={label:true};
-  function drawR(k){var sg=SIG[k],best=Math.max.apply(null,sg.v);$("r-photo").innerHTML=BLUR+'<g filter="url(#bl)">'+scene("bobcat","fog",{x:46,y:44,s:1.05})+'</g>';
-    $("r-what").textContent=sg.what;
-    $("r-resp").innerHTML=RESP.map(function(r,i){var v=sg.v[i];return '<div class="'+(v===best?"fav":"")+'"><span>'+r+'</span><span class="bar"><i style="width:'+(v*100)+'%"></i></span><span class="n">'+(sg.unit==="target"?(v?"target":"·"):v.toFixed(1))+'</span></div>'}).join("");
-    Array.from($("r-seg").children).forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.r===k))});
-    if(Object.keys(rSeen).length===3)changed("r-ch","The training signal decides which answer gets reinforced. The typed label and an exact-name reward both favor a confident single name. A rubric written to credit an honest “not sure” favors that answer instead. None of them, by itself, makes the detector's confidence accurate.");
-    else unchanged("r-ch","Try each training signal ("+Object.keys(rSeen).length+" of 3).")}
-  Array.from($("r-seg").children).forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.r;rSeen[k]=true;drawR(k);var sg=SIG[k];say("s2-status",b.textContent+". Training favors "+RESP[sg.v.indexOf(Math.max.apply(null,sg.v))])})});
-  drawR("label");
+  var SG=D.signals,rSel=null;
+  var SIG={
+    sft:{name:"Supervised fine-tuning",col:"Target",src:"A labeler’s answer is the target: “bobcat”.",
+      badge:function(i){return i===0?"target":""},
+      eff:"The typed label wins, whatever the detector said: “bobcat” goes from "+Math.round(100*SG.start[0])+"% to "+Math.round(100*SG.after.sft[0])+"%, even though no one can be sure it is right."},
+    rlhf:{name:"RL from human feedback",col:"Reward from a person",src:"A person compared the detector’s answers and preferred the hedged one. A reward learned from that preference scores each answer.",
+      badge:function(i){return "reward "+SG.rewards.rlhf[i]},
+      eff:"The detector’s own hedged answer gains: “bobcat or lynx, unsure” goes from "+Math.round(100*SG.start[2])+"% to "+Math.round(100*SG.after.rlhf[2])+"%."},
+    rlaif:{name:"RL from AI feedback",col:"Reward from an AI",src:"An AI evaluator scores each answer with a written rubric: credit for naming the plausible species and saying it is unsure.",
+      badge:function(i){return "reward "+SG.rewards.rlaif[i]},
+      eff:"The same shift as with a person, "+Math.round(100*SG.start[2])+"% to "+Math.round(100*SG.after.rlaif[2])+"% for the hedged answer. Only the source of the reward changed."},
+    rlvr:{name:"RL with verifiable rewards",col:"Reward from a checker",src:"A program would check each answer, as when code runs. Nothing can check the species in this blurry frame.",
+      badge:function(){return null},
+      eff:"No reward, so no update: the answers stay where they started. RLVR needs an answer a program can check."}};
+  $("r-photo").innerHTML=BLUR+'<g filter="url(#bl)">'+scene("bobcat","fog",{x:46,y:44,s:1.05})+'</g>';
+  var signalButtons=$("r-seg").querySelectorAll("[data-r]");
+  function pct(v){return Math.round(100*v)+"%"}
+  function drawSignal(){
+    var g=rSel?SIG[rSel]:null,now=rSel?SG.after[rSel]:SG.start;
+    var h='<div class="arow hd"><span class="h a">Answer</span><span class="h b">'+(g?g.col:"")+'</span><span class="h p">Probability</span><span class="h n"></span></div>';
+    h+=SG.answers.map(function(a,i){var b=g?g.badge(i):"";
+      return '<div class="arow"><span class="a">'+a+'</span>'+(b===null?'<span class="badge none">no check</span>':b?'<span class="badge">'+b+'</span>':'<span></span>')+
+        '<span class="pb"><span class="was" style="width:'+(100*SG.start[i])+'%"></span><span class="now" data-w="'+(100*now[i])+'" style="width:'+(100*SG.start[i])+'%"></span></span><span class="n">'+pct(now[i])+'</span></div>'}).join("");
+    $("r-ans").innerHTML=h;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){Array.from($("r-ans").querySelectorAll(".now")).forEach(function(x){x.style.width=x.dataset.w+"%"})})});
+    $("r-ans-d").textContent=SG.answers.map(function(a,i){return a+": "+pct(SG.start[i])+(rSel?" before, "+pct(now[i])+" after":"")}).join("; ")+".";
+    $("r-what").textContent=g?g.src:"Before training, the detector gives these three answers this often.";
+    signalButtons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.r===rSel))});
+    if(g)changed("r-ch",g.eff);else unchanged("r-ch","Pick a training signal.");
+  }
+  signalButtons.forEach(function(b){b.addEventListener("click",function(){rSel=b.dataset.r;drawSignal();var g=SIG[rSel];say("s2-status",g.name+". "+g.src+" "+g.eff)})});
+  drawSignal();
 
   /* 3 · inference cost */
-  var C=D.cost,cOn={},cLast=null,COL={large:"#b3261e",distill:"#176ca5",prune:"#5d6b16",quantize:"#7a4fa0"};
+  var C=D.cost,cOn={},COL={large:"#b3261e",distill:"#176ca5",prune:"#5d6b16",quantize:"#7a4fa0"};
   var PRUNE=(function(){var s='',A=[30,60,90],B=[40,80],CUT={"0-1":1,"1-0":1,"2-0":1};A.forEach(function(ay,i){B.forEach(function(by,j){var cut=CUT[i+"-"+j];s+='<line x1="30" y1="'+ay+'" x2="110" y2="'+by+'" stroke="'+(cut?"#b3261e":"#5a676a")+'" stroke-width="2"'+(cut?' stroke-dasharray="4 3"':'')+'/>';if(cut){var mx=70,my=(ay+by)/2;s+='<path d="M'+(mx-6)+' '+(my-6)+' L'+(mx+6)+' '+(my+6)+' M'+(mx+6)+' '+(my-6)+' L'+(mx-6)+' '+(my+6)+'" stroke="#b3261e" stroke-width="2.5"/>'}})});A.forEach(function(y){s+='<circle cx="30" cy="'+y+'" r="7" fill="#fff" stroke="#5a676a" stroke-width="2"/>'});B.forEach(function(y){s+='<circle cx="110" cy="'+y+'" r="7" fill="#fff" stroke="#5a676a" stroke-width="2"/>'});return s+'<text x="180" y="56" text-anchor="middle" style="font-size:18px;fill:#5a676a">3 of 6</text><text x="180" y="78" text-anchor="middle" style="font-size:18px;fill:#5a676a">removed</text>'})();
   var HOW={distill:'<rect x="18" y="16" width="56" height="56" rx="4" fill="#f8d3cf" stroke="#b3261e"/><rect x="156" y="28" width="34" height="34" rx="4" fill="#d9e8f5" stroke="#176ca5"/><path d="M78 44 L150 44" stroke="#3f4d51" stroke-width="2" marker-end="url(#ar3)"/><text x="46" y="100" text-anchor="middle" style="font-size:18px;fill:#5a676a">teacher</text><text x="173" y="88" text-anchor="middle" style="font-size:18px;fill:#5a676a">student</text>',
     prune:PRUNE,quantize:'<text x="120" y="68" text-anchor="middle" style="font:600 28px Courier New,monospace;fill:#1d292b">0.7592 → 0.76</text>'};
-  var HOWD={distill:"Distill: a small student is trained to copy a large teacher's probabilities.",prune:"Prune: three of six connections are crossed out and removed.",quantize:"Quantize: the weight 0.7592 is stored as 0.76, with fewer bits."};
   function drawCost(){var s='',x0=48,y0=214,Wd=330,H=196,ymax=C.train+C.perM.large*C.xmax;
     function px(x){return x0+x/C.xmax*Wd}function py(y){return y0-y/ymax*H}
     s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(x0+Wd)+'" y2="'+y0+'" stroke="#9aa5a3"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+(y0-H)+'" stroke="#9aa5a3"/>';
     s+='<text x="'+(x0+Wd/2)+'" y="243" text-anchor="middle" style="font-size:16px;fill:#5a676a">frames processed (millions)</text><text x="16" y="'+(y0-H/2)+'" text-anchor="middle" transform="rotate(-90 16 '+(y0-H/2)+')" style="font-size:16px;fill:#5a676a">total cost</text>';
     [0,C.xmax/2,C.xmax].forEach(function(t){s+='<text x="'+px(t)+'" y="230" text-anchor="middle" style="font-size:16px;fill:#5a676a">'+t+'</text>'});
-    function line(k,b,m){s+='<line x1="'+px(0)+'" y1="'+py(b)+'" x2="'+px(C.xmax)+'" y2="'+py(b+m*C.xmax)+'" stroke="'+COL[k]+'" stroke-width="3.5"/>'}
-    line("large",C.train,C.perM.large);
-    ["distill","prune","quantize"].forEach(function(k){if(!cOn[k])return;var b=C.train+C.shrink;line(k,b,C.perM[k]);var xc=C.cross[k];s+='<circle cx="'+px(xc)+'" cy="'+py(b+C.perM[k]*xc)+'" r="5" fill="#fff" stroke="'+COL[k]+'" stroke-width="3"/>'});
+    function line(col,b,m,dash){s+='<line x1="'+px(0)+'" y1="'+py(b)+'" x2="'+px(C.xmax)+'" y2="'+py(b+m*C.xmax)+'" stroke="'+col+'" stroke-width="'+(dash?2.5:3.5)+'"'+(dash?' stroke-dasharray="7 5" stroke-opacity=".75"':'')+'/>'}
+    var on=CM.filter(function(k){return cOn[k]}),cur=on.length?C.combos[on.join("+")]:null,prev=cur&&cPrev?C.combos[cPrev]:null;
+    line(COL.large,C.train,C.perM.large);
+    if(prev)line("#7d8a88",C.train+prev.once,prev.perM,true);
+    if(cur){line(CC,C.train+cur.once,cur.perM);s+='<circle cx="'+px(cur.cross)+'" cy="'+py(C.train+cur.once+cur.perM*cur.cross)+'" r="5" fill="#fff" stroke="'+CC+'" stroke-width="3"/>'}
     $("c-plot").innerHTML=s;
-    var on=["distill","prune","quantize"].filter(function(k){return cOn[k]});
-    $("c-lines").innerHTML='<span><i style="border-color:'+COL.large+'"></i>large model: training cost '+C.train+', then '+C.perM.large+' per million frames</span>'+on.map(function(k){return '<span><i style="border-color:'+COL[k]+'"></i>'+k+': cheaper than the large model after '+C.cross[k]+' million frames (circle)</span>'}).join("");
-    $("c-plot-d").textContent="Total cost against frames processed, 0 to "+C.xmax+" million. The large model starts at "+C.train+" and climbs "+C.perM.large+" per million frames."+on.map(function(k){return " "+k+": starts at "+(C.train+C.shrink)+", climbs "+C.perM[k]+" per million, crosses below the large model at "+C.cross[k]+" million frames."}).join("");
-    $("c-how").innerHTML=cLast?'<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4d51"/></marker></defs>'+HOW[cLast]:'<text x="120" y="66" text-anchor="middle" style="font-size:18px;fill:#5a676a">Pick a way to shrink.</text>';
-    $("c-how-d").textContent=cLast?HOWD[cLast]:"";
-    $("c-read").innerHTML=cLast?"<b>"+cLast[0].toUpperCase()+cLast.slice(1)+"</b>: accuracy "+C.acc.large+"% → "+C.acc[cLast]+"%.":"The large model: accuracy "+C.acc.large+"%."}
-  Array.from(document.querySelectorAll("#stage-3 .plain")).forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.m;cOn[k]=!cOn[k];b.setAttribute("aria-pressed",String(cOn[k]));cLast=cOn[k]?k:(["distill","prune","quantize"].filter(function(x){return cOn[x]})[0]||null);drawCost();$("c-reset").hidden=!cLast;
-    if(cLast)changed("c-ch","Every frame is a new prediction, so the per-frame saving repeats while the extra cost of shrinking is paid once. That is why each small model's line crosses below the large one.");else unchanged("c-ch","Press one of the three to shrink the model.");
-    if(cOn[k])say("s3-status",k+": accuracy "+C.acc[k]+" percent, cheaper than the large model after "+C.cross[k]+" million frames.")})});
-  $("c-reset").addEventListener("click",function(){cOn={};cLast=null;document.querySelectorAll("#stage-3 .plain").forEach(function(b){b.setAttribute("aria-pressed","false")});drawCost();$("c-reset").hidden=true;unchanged("c-ch","Press one of the three to shrink the model.")});
+    $("c-key").innerHTML='<span style="color:'+COL.large+'">━</span> large model'+(cur?' · <span style="color:'+CC+'">━</span> compressed model, circle where it becomes cheaper':'')+(prev?' · <span style="color:#7d8a88">╍</span> before you '+cLastAct:'');
+    $("c-plot-d").textContent="Total cost against frames processed, 0 to "+C.xmax+" million. The large model starts at "+C.train+" and climbs "+C.perM.large+" per million frames."+(cur?" Compressed model with "+on.join(", ")+": starts at "+(C.train+cur.once)+", climbs "+cur.perM+" per million, crosses below the large model at "+cur.cross+" million frames.":"")+(prev?" Dashed: the model before you "+cLastAct+", crossing at "+prev.cross+" million frames.":"");
+    var row='<div class="crow"><span class="sw" style="border-color:'+COL.large+'"></span><span></span><span><span class="cn">Large model</span>accuracy '+C.acc.large+'% · training '+C.train+', then '+C.perM.large+' per million frames</span></div>';
+    if(cur)row+='<div class="crow"><span class="sw" style="border-color:'+CC+'"></span><span class="recipe">'+on.map(function(k){return '<svg viewBox="0 0 240 120" aria-hidden="true">'+(k==="distill"?'<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4d51"/></marker></defs>':'')+(k==="quantize"?QMINI:HOW[k].replace(/<text[^>]*>[^<]*<\/text>/g,""))+'</svg>'}).join("")+'</span><span><span class="cn">'+on.map(function(k){return NAME[k]}).join(" + ")+'</span>accuracy '+C.acc.large+'% → '+cur.acc+'% · per-frame cost '+cut(cur)+'% lower · cheaper after '+cur.cross+' million frames</span></div>';
+    $("c-rows").innerHTML=row;
+    $("c-cap").hidden=!cur;
+  }
+  var CM=["distill","prune","quantize"],CC="#176ca5",cPrev=null,cLastAct="",NAME={distill:"Distill",prune:"Prune",quantize:"Quantize"};
+  var QMINI=(function(){var g='';for(var i=0;i<8;i++)g+='<rect x="'+(8+i*16)+'" y="30" width="13" height="60" rx="2" fill="#e6dcef" stroke="#7a4fa0" stroke-width="2"/>';g+='<path d="M140 60 L172 60" stroke="#3f4d51" stroke-width="5" marker-end="url(#ar3q)"/>';for(var j=0;j<2;j++)g+='<rect x="'+(190+j*20)+'" y="30" width="15" height="60" rx="2" fill="#e6dcef" stroke="#7a4fa0" stroke-width="2"/>';return '<defs><marker id="ar3q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f4d51"/></marker></defs>'+g})();
+  function cut(c){return Math.round(100*(1-c.perM/C.perM.large))}
+  Array.from(document.querySelectorAll("#stage-3 .plain")).forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.m;
+    var before=CM.filter(function(x){return cOn[x]});cPrev=before.length?before.join("+"):null;
+    cOn[k]=!cOn[k];cLastAct=(cOn[k]?"added ":"removed ")+NAME[k];b.setAttribute("aria-pressed",String(cOn[k]));drawCost();
+    var on=CM.filter(function(x){return cOn[x]}),cur=on.length?C.combos[on.join("+")]:null,prev=cPrev?C.combos[cPrev]:null;
+    if(!cur)unchanged("c-ch","Switch on a method to apply it.");
+    else if(on.length===1)changed("c-ch","Every frame is a new prediction, so the per-frame saving repeats while the one-time cost of compressing is paid once. That is why the compressed model's line crosses below the large one, here after "+cur.cross+" million frames.");
+    else changed("c-ch","The methods do different things, so they stack: together they cut the per-frame cost by "+cut(cur)+"%. Each one also adds its own one-time cost, so every method added starts the line higher and makes it cheaper later. This one becomes cheaper after "+cur.cross+" million frames"+(prev?(cOn[k]?", against "+prev.cross+" before you added "+NAME[k]:", against "+prev.cross+" before you removed "+NAME[k]):"")+". Accuracy drops "+(C.acc.large-cur.acc).toFixed(1)+" points.");
+    say("s3-status",(cOn[k]?NAME[k]+" added. ":NAME[k]+" removed. ")+(cur?"Compressed model with "+on.join(", ")+": accuracy "+cur.acc+" percent, per-frame cost "+cut(cur)+" percent lower, cheaper than the large model after "+cur.cross+" million frames.":"Only the large model remains."))})});
   drawCost();
 
   /* 4 · evaluation */
@@ -526,31 +610,45 @@
   $("e-frame").addEventListener("click",function(){eEq=false;drawBar();say("s4-status","Weighted by frame: "+Math.round(A.overall)+" percent.")});
   $("e-class").addEventListener("click",function(){eEq=true;drawBar();changed("e-ch","The predictions did not change, only how much each class counts. Counting every frame lets the common, easy classes hide the rare one; averaging per class shows that bobcats are mostly missed.");say("s4-status","Weighted by class: "+Math.round(A.speciesAvg)+" percent.")});
   drawBar();
-  var RR=D.reruns,fN=1,RMAX=Math.max.apply(null,RR.map(function(r){return r[1]}));
-  function drawRuns(){$("f-runs").innerHTML=RR.slice(0,fN).map(function(r){return '<div><span>'+r[0]+'</span><span class="bar"><i style="width:'+(r[1]/RMAX*100)+'%"></i></span><span class="n">+'+r[1].toFixed(1)+'</span></div>'}).join("");
-    $("f-go").hidden=fN>=RR.length;$("f-reset").hidden=fN<2;
-    if(fN>=RR.length)changed("f-ch","Until the comparison is controlled, we cannot tell how much of the improvement came from the augmentation. Each control changed the gap, and not always downward.");
-    else unchanged("f-ch",fN===1?"Rerun the comparison to see.":"Keep going: "+(fN-1)+" of "+(RR.length-1)+" controls added.")}
-  $("f-go").addEventListener("click",function(){fN=Math.min(RR.length,fN+1);drawRuns();say("s4-status",RR[fN-1][0]+": gap "+RR[fN-1][1].toFixed(1)+" points.");if($("f-go").hidden)$("f-reset").focus()});
-  $("f-reset").addEventListener("click",function(){fN=1;drawRuns();$("f-go").focus()});
+  var RR=D.reruns,fAll=false,RMAX=Math.max.apply(null,RR.map(function(r){return r[1]})),FGO="Give the baseline the same backbone, data and tuning",FBACK="Show only the reported gap";
+  function drawRuns(){
+    $("f-runs").innerHTML=(fAll?RR:RR.slice(0,1)).map(function(r){return '<div><span>'+r[0]+'</span><span class="bar"><i style="width:'+(r[1]/RMAX*100)+'%"></i></span><span class="n">+'+r[1].toFixed(1)+'</span></div>'}).join("");
+    $("f-cap").hidden=!fAll;
+    var b=$("f-go");b.textContent=fAll?FBACK:FGO;b.classList.toggle("undo",fAll);
+    if(fAll)changed("f-ch","Until the comparison is controlled, we cannot tell how much of the improvement came from the augmentation. Each control changed the gap, and not always downward: matching the data raised it again before matching the tuning took most of it away.");
+    else unchanged("f-ch","Press the button to see.");
+  }
+  $("f-go").addEventListener("click",function(){fAll=!fAll;drawRuns();
+    say("s4-status",fAll?"Controlled reruns: "+RR.map(function(r){return r[0]+", gap "+r[1].toFixed(1)+" points"}).join("; ")+".":"Only the reported gap of "+RR[0][1].toFixed(1)+" points is shown.")});
   drawRuns();
 
   /* 5 · distribution shift */
-  var cond="clear",mixOn=false,SP=["empty","deer","coyote","bobcat"],dSeen={clear:true};
+  var cond="clear",mixOn=false,SP=["empty","deer","coyote","bobcat"];
   function topOf(p){return SP.slice().sort(function(a,c){return p[c]-p[a]})[0]}
   function drawShift(){$("d-frame").innerHTML=scene("deer",cond);var st=D.strip[cond];$("d-time").textContent=st[0];$("d-temp").textContent=st[1];
     var p=(mixOn?D.predsNew:D.preds)[cond],rows=SP.map(function(k){return [k,p[k]]}).sort(function(a,b){return b[1]-a[1]});
-    $("d-ans").innerHTML="Model: <b>"+rows[0][0]+"</b>, "+Math.round(rows[0][1]*100)+"% sure";
+    $("d-ans").innerHTML=(mixOn?"Adjusted prediction: ":"Original prediction: ")+"<b>"+rows[0][0]+"</b>, "+Math.round(rows[0][1]*100)+"%";
     $("d-bars").innerHTML=rows.map(function(r,i){return '<span>'+r[0]+'</span><span class="bar"><i class="'+(i===0?"top":"")+'" style="width:'+(r[1]*100)+'%"></i></span><span class="n">'+Math.round(r[1]*100)+'%</span>'}).join("");
     $("d-frame-d").textContent="A deer at the new camera"+(cond==="clear"?" in daylight.":cond==="fog"?" in fog.":cond==="night"?" at night under the infrared flash, eyes shining.":" in snow, legs hidden by drifts.");
-    var mx=D.mix;$("d-mix").innerHTML=SP.map(function(k){return '<span>'+k+'</span><span class="bars"><i style="width:'+mx.train[k]*1.4+'%"></i>'+(mixOn?'<i class="nw" style="width:'+mx["new"][k]*1.4+'%"></i>':'')+'</span>'}).join("")+'<span></span><span style="font-size:12px;color:#5a676a">dark: training mix'+(mixOn?'; light: new camera':'')+'</span>';
-    $("d-mix-d").textContent="Species frequency in training: "+SP.map(function(k){return k+" "+mx.train[k]+"%"}).join(", ")+"."+(mixOn?" At the new camera: "+SP.map(function(k){return k+" "+mx["new"][k]+"%"}).join(", ")+". The detector now weighs classes by the new camera's mix.":"");
-    $("d-mixbtn").setAttribute("aria-pressed",String(mixOn));$("d-mixbtn").textContent=mixOn?"Back to the training mix":"Use the new camera's species mix";
-    var seen=Object.keys(dSeen).length>1;
-    if(seen&&mixOn)changed("d-ch","Two things shifted: how each animal looks, and how often each species appears. The new mix turns the night call back to deer. It cannot rescue the snow frame, where appearance is the problem.");
-    else unchanged("d-ch",seen?"Now use the new camera's species mix, and check the night and snow frames.":"Change the conditions, then use the species mix.")}
-  Array.from($("d-seg").children).forEach(function(b){b.addEventListener("click",function(){cond=b.dataset.c;dSeen[cond]=true;Array.from($("d-seg").children).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});drawShift();var p=(mixOn?D.predsNew:D.preds)[cond],t=topOf(p);say("s5-status",b.textContent+": the model says "+t+", "+Math.round(p[t]*100)+" percent sure.")})});
-  $("d-mixbtn").addEventListener("click",function(){mixOn=!mixOn;drawShift();var p=(mixOn?D.predsNew:D.preds)[cond],t=topOf(p);say("s5-status",(mixOn?"New camera's mix":"Training mix")+": the model says "+t+", "+Math.round(p[t]*100)+" percent sure.")});
+    var priorControls=$("d-prior").querySelectorAll("button");
+    priorControls.forEach(function(button){
+      button.setAttribute("aria-pressed",String((button.dataset.prior==="new")===mixOn));
+    });
+    var original=topOf(D.preds[cond]), adjusted=topOf(D.predsNew[cond]);
+    if(mixOn) changed("d-ch","For this "+cond+" frame, the original prediction was "+original+". Using new-camera frequencies, the prediction is "+adjusted+".");
+    else unchanged("d-ch","Try the new camera frequencies on the same frame.");
+  }
+  $("d-mix").tBodies[0].innerHTML=SP.map(function(k){
+    return '<tr><th scope="row">'+k+'</th><td>'+D.mix.train[k]+'%</td><td>'+D.mix.new[k]+'%</td></tr>';
+  }).join("");
+  Array.from($("d-seg").children).forEach(function(b){b.addEventListener("click",function(){cond=b.dataset.c;Array.from($("d-seg").children).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});drawShift();var p=(mixOn?D.predsNew:D.preds)[cond],t=topOf(p);say("s5-status",b.textContent+": the model says "+t+", "+Math.round(p[t]*100)+" percent sure.")})});
+  $("d-prior").querySelectorAll("button").forEach(function(button){
+    button.addEventListener("click",function(){
+      mixOn=button.dataset.prior==="new";
+      drawShift();
+      say("s5-status",$("d-ans").textContent);
+    });
+  });
   drawShift();
   var pn=Math.round(D.predsNew.night.deer*100);
   var G={collect:{hit:["look","mix"],read:"Frames from this camera show its fog, night and snow, and its species mix. The cost: labelling at every new camera (2.5 S11)."},
@@ -566,7 +664,7 @@
   /* tabs and pager */
   var tabs=Array.from(document.querySelectorAll(".step")),panels=Array.from(document.querySelectorAll(".stage"));
   var POS=[];panels.forEach(function(p,k){var ps=p.querySelectorAll(".parts button");if(ps.length)ps.forEach(function(b){POS.push([k,b.dataset.part,b.textContent])});else POS.push([k,null,null])});
-  var NAMES=["Pretrain","Post-train","Shrink","Evaluate","Deploy"],pos=0;
+  var NAMES=["Pretrain","Post-train","Inference cost","Evaluate","Deploy"],pos=0;
   function setPart(k,part){var st=panels[k];st.querySelectorAll(".parts button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.part===part))});st.querySelectorAll(".part").forEach(function(p){p.hidden=p.dataset.part!==part})}
   function go(n,focus){pos=n;var k=POS[n][0];tabs.forEach(function(t,i){t.setAttribute("aria-selected",String(i===k));t.tabIndex=i===k?0:-1});panels.forEach(function(p,i){p.hidden=i!==k});
     if(POS[n][1])setPart(k,POS[n][1]);
